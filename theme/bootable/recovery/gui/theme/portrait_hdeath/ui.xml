@@ -66,6 +66,7 @@
 		<image name="hd_tab_install_on" filename="hd_tab_install_on"/>
 		<image name="hd_tab_mount_off" filename="hd_tab_mount_off"/>
 		<image name="hd_tab_mount_on" filename="hd_tab_mount_on"/>
+		<image name="hd_batt" filename="hd_batt"/>
 		<image name="logo" filename="logo" retainaspect="1"/>
 		<image name="main_button" filename="main_button"/>
 		<image name="main_button_half_height" filename="main_button_half_height"/>

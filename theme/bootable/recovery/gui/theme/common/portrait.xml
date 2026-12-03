@@ -186,9 +186,9 @@
 		<page name="main2">
 			<fill color="#0B0D12"><placement x="0" y="0" w="1080" h="2248"/></fill>
 			<fill color="#07080C"><placement x="0" y="0" w="1080" h="84"/></fill>
-			<text color="#8D96AA"><font resource="font_xs"/><placement x="40" y="20"/><text>H-Death  %tw_version%</text></text>
-			<text color="#8D96AA"><font resource="font_xs"/><placement x="780" y="20" placement="5"/><text>%tw_time%</text></text>
-			<text color="#8D96AA"><font resource="font_xs"/><placement x="1040" y="20" placement="1"/><text>%tw_battery%%</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="40" y="20"/><text>%tw_time%</text></text>
+			<image><image resource="hd_batt"/><placement x="872" y="28"/></image>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="928" y="20"/><text>%tw_battery%</text></text>
 			<fill color="#222735"><placement x="495" y="70" w="90" h="6"/></fill>
 			<button><placement x="0" y="0"/><image resource="hd_hit_status"/><actions><action function="overlay">console</action></actions></button>
 			<image><image resource="hd_mark"/><placement x="40" y="120"/></image>
@@ -417,6 +417,7 @@
 			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><font resource="font_xs"/><placement x="945" y="2158" placement="5"/><text>TOOLS</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="2"/><font resource="font_xs"/><placement x="945" y="2158" placement="5"/><text>TOOLS</text></text>
 			<button><placement x="810" y="2072"/><image resource="hd_tab_hit"/><actions><action function="set">hd_tab=3</action></actions></button>
+			<action><touch key="power+voldown"/><action function="screenshot"/></action>
 		</page>
 
 		<page name="install">
@@ -6030,6 +6031,7 @@
 			<text color="#ECEFF6"><font resource="font_m"/><placement x="506" y="1798" placement="5"/><text>Status</text></text>
 			<button><condition var1="tw_busy" var2="0"/><highlight color="#FFFFFF1A"/><placement x="672" y="1770"/><image resource="hd_act_dng"/><actions><action function="terminalcommand">/system/bin/hdeath-ota clean</action></actions></button>
 			<text color="#FF4D6A"><font resource="font_m"/><placement x="822" y="1798" placement="5"/><text>Clean</text></text>
+			<action><touch key="power+voldown"/><action function="screenshot"/></action>
 		</page>
 	</pages>
 </recovery>

@@ -44,6 +44,9 @@ def gen_assets():
     save(G.icon_img("wipe", 52, G.hx("FF4D6A"), 7), "hd_ic_wipe_red")
     save(G.icon_img("reboot", 56, G.hx("ECEFF6"), 7), "hd_pwr")
     save(G.icon_img("chev_r", 40, G.hx("8D96AA"), 8), "hd_chev")
+    bi = Image.new("RGBA", (44, 24), (0, 0, 0, 0)); bd = ImageDraw.Draw(bi)
+    bd.rounded_rectangle((0, 1, 39, 22), 6, outline=G.hx("8D96AA"), width=3); bd.rectangle((41, 8, 43, 15), fill=G.hx("8D96AA")); bd.rounded_rectangle((6, 7, 33, 16), 2, fill=G.hx("8D96AA"))
+    save(bi, "hd_batt")
     # slot toggle (192x96): selected half is accent, flat, 16px corners, hairline outline
     f = G.font(36)
     for sel in ("a", "b"):
@@ -137,13 +140,15 @@ ROWS = {  # tab -> [(kind, ...)]
 }
 def T(n): return [("hd_tab", str(n))]
 
+SHOT = chr(10)+chr(9)*3+'<action><touch key="power+voldown"/><action function="screenshot"/></action>'
+
 def build_page():
     EL.clear()
     fill(0, 0, W, H, BG)
     fill(0, 0, W, 84, STATUS)
-    txt(40, 20, "H-Death  %tw_version%", "font_xs", MUTED)
-    txt(780, 20, "%tw_time%", "font_xs", MUTED, place=5)
-    txt(1040, 20, "%tw_battery%%", "font_xs", MUTED, place=1)
+    txt(40, 20, "%tw_time%", "font_xs", MUTED)
+    img(872, 28, "hd_batt")
+    txt(928, 20, "%tw_battery%", "font_xs", MUTED)
     fill(495, 70, 90, 6, LINE)
     btn(0, 0, "hd_hit_status", [A("overlay", "console")], hl=False)
     # app bar
@@ -236,7 +241,7 @@ def build_page():
         for j in range(4):
             if j != i: txt(cx, 2158, lab, "font_xs", MUTED, place=5, c=T(j))
         btn(270 * i, 2072, "hd_tab_hit", [A("set", "hd_tab=%d" % i)], hl=False)
-    return to_xml()
+    return to_xml() + SHOT
 
 
 def ota_page():
@@ -252,7 +257,7 @@ def ota_page():
         x = 40 + (i % 3) * 316; y = ys[i // 3]
         btn(x, y, "hd_act_" + kind, ax, c=[("tw_busy", "0")])
         txt(x + 150, y + 28, lab, "font_m", "#FFFFFF" if kind == "pri" else (DNG if kind == "dng" else TEXT), place=5)
-    body = to_xml()
+    body = to_xml() + SHOT
     NL = chr(10) + chr(9) * 3
     head = ('<template name="page"/>' + NL +
             '<text style="text_l"><placement x="%col1_x_header%" y="%row3_header_y%"/><text>Updates</text></text>' + NL +
@@ -265,10 +270,11 @@ def patch():
     p = os.path.join(THEME, "ui.xml"); s = open(p, encoding="utf-8").read()
     if "font_brand" not in s:
         s = s.replace('<font name="fixed"', '<font name="font_brand" filename="Orbitron.ttf" size="42"/>\n\t\t<font name="font_lbl" filename="Orbitron.ttf" size="28"/>\n\t\t<font name="font_xs" filename="Rajdhani-SemiBold.ttf" size="32"/>\n\t\t<font name="fixed"', 1)
-    if 'name="hd_prow"' not in s:
-        names = sorted(f[:-4] for f in os.listdir(IMG) if f.startswith("hd_") and f.endswith(".png"))
-        res = "".join('\t\t<image name="%s" filename="%s"/>\n' % (n, n) for n in names)
-        s = s.replace('\t\t<image name="logo"', res + '\t\t<image name="logo"', 1)
+    names = sorted(f[:-4] for f in os.listdir(IMG) if f.startswith("hd_") and f.endswith(".png"))
+    TT = chr(9) * 2; NLC = chr(10)
+    res = "".join(TT + '<image name="%s" filename="%s"/>' % (n, n) + NLC for n in names if 'name="%s"' % n not in s)
+    if res:
+        s = s.replace('		<image name="logo"', res + '		<image name="logo"', 1)
     if 'name="hd_tab"' not in s:
         s = s.replace('<variable name="tw_samsung_navbar" value="0" persist="1"/>', '<variable name="tw_samsung_navbar" value="0" persist="1"/>\n\t\t<variable name="hd_tab" value="0"/>\n\t\t<variable name="hd_sel" value="4"/>', 1)
     open(p, "w", encoding="utf-8", newline="\n").write(s)
@@ -299,7 +305,7 @@ def render(state, out):
             p = os.path.join(IMG, k["res"] + ".png")
             if os.path.exists(p): t = Image.open(p).convert("RGBA"); im.alpha_composite(t, (k["x"], k["y"]))
         elif kind == "txt":
-            f = fnt(k["font"]); text = k["text"].replace("%tw_version%", "3.7.0").replace("%tw_time%", "12:47").replace("%tw_battery%%", "86%").replace("%tw_active_slot%", state["tw_active_slot"])
+            f = fnt(k["font"]); text = k["text"].replace("%tw_version%", "3.7.0").replace("%tw_time%", "12:47 PM").replace("%tw_battery%", "86%+").replace("%tw_active_slot%", state["tw_active_slot"])
             w = d.textlength(text, font=f); x = k["x"]
             if k["place"] == 1: x -= w
             elif k["place"] == 5: x -= w / 2
