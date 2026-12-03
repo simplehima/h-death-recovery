@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo/hdeath-wordmark.png" alt="H-Death Recovery" width="640"></p>
+
 # H-Death Recovery
 
 TWRP 12.1 based recovery for the **Samsung Galaxy A55 5G (SM-A556E, `a55x`)**, made for the DeathUI 9 port ROM (Android 17 system on the A55 Android 14 vendor, firmware BYI4).
@@ -29,7 +31,7 @@ Needs a TWRP 12.1 minimal manifest checkout (about 35 GB, 60 to 90 minutes first
 ```bash
 repo init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1 --depth=1
 repo sync -c -j4 --no-tags --no-clone-bundle
-git clone https://github.com/simplehima/h-death-recovery.git -b twrp-12.1 device/samsung/a55x
+git clone https://github.com/simplehima/h-death-recovery.git -b main device/samsung/a55x
 source build/envsetup.sh
 export ALLOW_MISSING_DEPENDENCIES=true
 lunch twrp_a55x-eng
