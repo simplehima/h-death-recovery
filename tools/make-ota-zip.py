@@ -13,13 +13,17 @@ SCRIPT = r'''#!/sbin/sh
 # H-Death Recovery self-update. TWRP passes: $1=api $2=fd $3=zip
 OUT=/proc/self/fd/$2
 ZIP="$3"
+# recovery has no applet links: build them from busybox so dd, unzip, sha256sum, ... resolve
+BB=$(command -v busybox || echo /system/bin/busybox)
+"$BB" mkdir -p /tmp/hdbb && "$BB" --install -s /tmp/hdbb 2>/dev/null
+PATH=/tmp/hdbb:$PATH
 ui() { echo "ui_print $1" > "$OUT"; echo "ui_print" > "$OUT"; }
 T=/tmp/hd_update
 rm -rf "$T"; mkdir -p "$T"
 unzip -o "$ZIP" vendor_boot.img vendor_boot.sha256 -d "$T" >/dev/null 2>&1 || { ui "unzip failed"; exit 1; }
 WANT=$(cat "$T/vendor_boot.sha256")
 GOT=$(sha256sum "$T/vendor_boot.img" | cut -d' ' -f1)
-[ "$WANT" = "$GOT" ] || { ui "Image hash mismatch, aborting"; exit 1; }
+[ -n "$GOT" ] && [ "$WANT" = "$GOT" ] || { ui "Image hash mismatch, aborting"; exit 1; }
 N=$(wc -c < "$T/vendor_boot.img")
 ui "H-Death Recovery @VERSION@"
 for S in a b; do
@@ -29,7 +33,7 @@ for S in a b; do
   dd if="$T/vendor_boot.img" of="$DEV" bs=1M 2>/dev/null || { ui "Write to $DEV failed"; exit 1; }
   sync
   CHK=$(head -c "$N" "$DEV" | sha256sum | cut -d' ' -f1)
-  [ "$CHK" = "$WANT" ] || { ui "Verify of $DEV failed"; exit 1; }
+  [ -n "$CHK" ] && [ "$CHK" = "$WANT" ] || { ui "Verify of $DEV failed"; exit 1; }
 done
 rm -rf "$T"
 ui "Done. Reboot to recovery to load the new version."

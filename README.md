@@ -37,7 +37,7 @@ The theme files live in `theme/` and install into a TWRP tree with `theme/instal
 
 ## OTA
 
-Recovery builds are published on the A55X OTA platform under the device name `a55x-recovery`. The Updates screen checks, downloads, verifies and flashes. The flashable zip comes from `tools/make-ota-zip.py` and is registered with `tools/publish-recovery.sh`. Full contract and the ROM-side steps: [docs/OTA.md](docs/OTA.md).
+Recovery builds are published on the A55X OTA platform under the device name `a55x-recovery`. The Updates screen checks, downloads, verifies and flashes. The flashable zip comes from `tools/make-ota-zip.py` and is registered with `tools/publish-recovery.sh`. Full contract: [docs/OTA.md](docs/OTA.md). Setting up the ported ROM so Settings checks for updates: [OTA on the ported ROM](docs/wiki/OTA-on-the-ported-ROM.md).
 
 ## Why not plain TWRP
 
