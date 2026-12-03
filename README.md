@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/logo/hdeath-wordmark.png" alt="H-Death Recovery" width="640"></p>
+<p align="center"><img src="docs/logo/hdeath-splash.gif" alt="H-Death Recovery boot animation" width="360"></p>
 
 # H-Death Recovery
 
