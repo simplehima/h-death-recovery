@@ -1,4 +1,5 @@
 import /init.recovery.samsung.rc
+import /init.recovery.teegris.rc
 
 on init
     start watchdogd
@@ -9,8 +10,6 @@ on init
 
 on boot
     start health-hal-2-1
-    start fkeymaster
-    start gatekeeper
 
 on post-fs-data
     mkdir /data/vendor/gatekeeper 0770 root root
@@ -20,19 +19,6 @@ service watchdogd /system/bin/watchdogd 10 20
     class core
     oneshot
     seclabel u:r:watchdogd:s0
-
-service fkeymaster /system/bin/vendor.samsung.hardware.security.fkeymaster-service
-    interface aidl vendor.samsung.hardware.security.fkeymaster.ISehFkeymaster/default
-    class early_hal
-    user root
-    group root
-    seclabel u:r:recovery:s0
-
-service gatekeeper /system/bin/hw/android.hardware.gatekeeper-service
-    class hal
-    user root
-    group root 5678
-    seclabel u:r:recovery:s0
 
 service health /vendor/bin/hw/vendor.samsung.hardware.health-service
     class hal
