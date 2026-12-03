@@ -16,6 +16,8 @@ os.makedirs(PREV, exist_ok=True)
 sys.argv = [sys.argv[0], IMG]          # gen_assets reads OUT from argv
 sys.path.insert(0, HERE)
 import gen_assets as G
+import hd_extra as X
+X.init(G, IMG, FONTS)
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1080, 2248
@@ -153,12 +155,11 @@ def gen_assets2():
     I = G.Ico(d, 0, 0, 160, G.hx("B48CFF"), 6); I.line([(50, 6), (88, 28), (88, 72), (50, 94), (12, 72), (12, 28)], close=True)
     I2 = G.Ico(d, 0, 0, 160, G.hx("FFFFFF"), 6); I2.line([(34, 30), (34, 70)]); I2.line([(66, 30), (66, 70)]); I2.line([(34, 50), (66, 50)])
     G.done(im, 160, 160, "hd_mark_big")
+    X.gen_all()
 
 KIND_SUF = {"pri": "w", "out": "b", "dng": "r"}
 def abtn(x, y, lab, kind, ax, ic, c=None):
-    btn(x, y, "hd_act_" + kind, ax, c=c)
-    img(x + 30, y + 32, "hd_ai_%s_%s" % (ic, KIND_SUF[kind]), c)
-    txt(x + 174, y + 28, lab, "font_m", "#FFFFFF" if kind == "pri" else (DNG if kind == "dng" else TEXT), place=5, c=c)
+    btn(x, y, X.bake(lab, kind, ic), ax, c=c)
 
 def status_bar():
     fill(0, 0, W, 84, STATUS)
@@ -223,7 +224,7 @@ def build_page():
     txt(160, 112, "H-DEATH", "font_brand", TEXT)
     txt(160, 172, "Recovery 2.4  ·  SM-A556E", "font_xs", MUTED)
     img(840, 120, "hd_slot_a", [("tw_active_slot", "A")]); img(840, 120, "hd_slot_b", [("tw_active_slot", "B")])
-    btn(840, 120, "hd_hit_slot", [A("setbootslot", "A")], hl=False); btn(936, 120, "hd_hit_slot", [A("setbootslot", "B")], hl=False)
+    btn(840, 120, "hd_hit_slot", [A("page", "hd_slot_a")], c=[("tw_active_slot", "B")], hl=False); btn(936, 120, "hd_hit_slot", [A("page", "hd_slot_b")], c=[("tw_active_slot", "A")], hl=False)
     fill(0, 252, W, 2, LINE); fill(0, 254, W, 90, SURF)
     fill(0, 342, W, 2, LINE)
     enc = [("tw_is_encrypted", "1")]; dec = [("tw_is_encrypted", "0")]
@@ -324,8 +325,7 @@ def ota_page():
     for (lab, kind, ax), y in zip((("Install update", "pri", [A("queueclear"), A("set", "tw_filename=/sdcard/H-Death/ota/update.zip"), A("queuezip"), A("page", "flash_confirm")]),
                                    ("Verify files", "out", [A("terminalcommand", "/system/bin/hdeath-ota verify")]),
                                    ("Discard update", "dng", [A("terminalcommand", "/system/bin/hdeath-ota clean"), A("page", "main2")])), ys):
-        btn(40, y, "hd_wide_" + kind, ax, c=[("tw_busy", "0")])
-        txt(540, y + 30, lab, "font_m", "#FFFFFF" if kind == "pri" else (DNG if kind == "dng" else TEXT), place=5, c=[("tw_busy", "0")])
+        btn(40, y, X.bake(lab, kind, None, 1000, 116, 46, "hd_w_"), ax, c=[("tw_busy", "0")])
     body = to_xml()
     NL = chr(10) + chr(9) * 3
     con = ('<console><placement x="64" y="684" w="952" h="650"/></console>' + NL +
@@ -342,6 +342,13 @@ INTRO_PAGES = (
     '<animation><placement x="290" y="850"/><resource name="hdsplash"/><speed fps="20" render="1"/><loop frame="25"/></animation>' + chr(10) + chr(9) * 3 +
     '<action><actions><action function="set">hd_intro_done=1</action><action function="sleep">2600000</action><action function="set">tw_clear_destination=main2</action><action function="page">clear_vars</action></actions></action>' + chr(10) + chr(9) * 2 + '</page>')
 
+def patch_splash():
+    p = os.path.join(THEME, "splash.xml"); s = open(p, encoding="utf-8").read()
+    if "<animation>" not in s: return
+    a = s.index("<animation>"); b = s.index("</animation>") + len("</animation>")
+    s = s[:a] + '<image><image resource="splashlogo"/><placement x="540" y="1040" placement="4"/></image>' + s[b:]
+    open(p, "w", encoding="utf-8", newline="\n").write(s)
+
 def dec_overlay():
     return (chr(10) + chr(9) * 3 + '<!--hd-dec-->' + '<fill color="%surface_color%"><placement x="0" y="84" w="%screen_width%" h="212"/></fill>' + chr(10) + chr(9) * 3 +
             '<fill color="%accent_color%"><placement x="0" y="294" w="%screen_width%" h="4"/></fill>' + chr(10) + chr(9) * 3 +
@@ -349,7 +356,9 @@ def dec_overlay():
             '<text color="%text_muted%"><font resource="font_xs"/><placement x="540" y="256" placement="5"/><text>Unlock data</text></text>' + chr(10) + chr(9) * 2)
 
 def patch():
+    build_page(); ota_page()
     p = os.path.join(THEME, "ui.xml"); s = open(p, encoding="utf-8").read()
+    s = X.patch_templates(s)
     if "font_brand" not in s:
         s = s.replace('<font name="fixed"', '<font name="font_brand" filename="Orbitron.ttf" size="42"/>\n\t\t<font name="font_lbl" filename="Orbitron.ttf" size="28"/>\n\t\t<font name="font_xs" filename="Rajdhani-SemiBold.ttf" size="32"/>\n\t\t<font name="fixed"', 1)
     names = sorted(f[:-4] for f in os.listdir(IMG) if f.startswith("hd_") and f.endswith(".png"))
@@ -370,7 +379,9 @@ def patch():
     assert n == 1
     s2 = re.sub(r'[ \t]*<page name="hd_ota">.*?</page>\n?', '', s2, flags=re.S)
     s2 = re.sub(r'[ \t]*<page name="hd_intro">.*?</page>\n?', '', s2, flags=re.S)
-    s2 = s2.replace("</pages>", "\t" + ota_page() + "\n\t</pages>", 1)
+    s2 = re.sub(r'[ \t]*<page name="hd_slot_[ab]">.*?</page>\n?', '', s2, flags=re.S)
+    EL.clear(); status_bar(); stx = to_xml()
+    s2 = s2.replace("</pages>", "\t" + ota_page() + "\n\t" + X.slot_pages(lambda: stx) + "\n\t</pages>", 1)
     s2, n = re.subn(r'<page name="main">.*?</page>', lambda m: INTRO_PAGES, s2, count=1, flags=re.S)
     assert n == 1
     # centred brand mark on the unlock pages
@@ -409,7 +420,7 @@ def render(state, out):
     im.convert("RGB").save(out)
 
 if __name__ == "__main__":
-    gen_assets(); gen_assets2(); patch(); build_page()
+    gen_assets(); gen_assets2(); patch(); patch_splash(); build_page()
     base = {"hd_sel": 4, "tw_is_encrypted": 1, "tw_active_slot": "A", "fileexists": "none"}
     for t in range(5):
         render(dict(base, hd_tab=t), os.path.join(PREV, "map_home_%d.png" % t))
