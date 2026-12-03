@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<recovery>
+	<details>
+		<resolution width="1080" height="2248"/>
+		<author>H-Death</author>
+		<title>H-Death</title>
+		<description>splash screen</description>
+		<themeversion>{themeversion}</themeversion>
+	</details>
+
+	<resources>
+		<font name="font_l" filename="Orbitron.ttf" size="40"/>
+		<animation name="hdsplash" filename="hdsplash"/>
+		<image name="splashlogo" filename="splashlogo" retainaspect="1"/>
+		<image name="splashteamwin" filename="splashteamwin" retainaspect="1"/>
+	</resources>
+
+	<variables>
+		<variable name="screen_width" value="1080"/>
+		<variable name="screen_height" value="2248"/>
+		<variable name="background_color" value="#0A0C11"/>
+		<variable name="header_color" value="#8D96AA"/>
+		<variable name="accent_color" value="#8A4BFF"/>
+	</variables>
+
+	<pages>
+		<page name="splash">
+			<background color="%background_color%"/>
+
+			<animation>
+				<placement x="290" y="850"/>
+				<resource name="hdsplash"/>
+				<speed fps="20" render="1"/>
+				<loop frame="25"/>
+			</animation>
+
+			<image>
+				<image resource="splashteamwin"/>
+				<placement x="540" y="1420" placement="4"/>
+			</image>
+
+			<text color="%header_color%">
+				<font resource="font_l"/>
+				<placement x="540" y="1500" placement="5"/>
+				<text>%tw_version%</text>
+			</text>
+		</page>
+	</pages>
+</recovery>
+

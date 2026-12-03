@@ -1,4 +1,6 @@
-<p align="center"><img src="docs/logo/hdeath-splash.gif" alt="H-Death Recovery boot animation" width="360"></p>
+<p align="center"><img src="docs/logo/banner.png" alt="H-Death Recovery for Galaxy A55" width="100%"></p>
+
+<p align="center"><img src="docs/logo/hdeath-splash.gif" alt="H-Death Recovery boot animation" width="220"></p>
 
 # H-Death Recovery
 
@@ -7,18 +9,35 @@ TWRP 12.1 based recovery for the **Samsung Galaxy A55 5G (SM-A556E, `a55x`)**, m
 Made by **Hima** ([@Hima_Simple](https://t.me/Hima_Simple)) and **Death** ([@Death_s2](https://t.me/Death_s2)).
 Support group: https://t.me/GalaxyA55Global
 
+## Screenshots
+
+Design previews rendered from the same layout data that generates the TWRP theme.
+
+![Map home, Flash, Backup and Tools tabs](docs/screenshots/map_sheet.png)
+
 ## Status
 
 | Feature | State |
 |---|---|
-| Boots, touch, USB/adb, MTP | Working (v1) |
-| Crypto / FBE code built in (`keystore2`, `Decrypt_*`) | Working (v1) |
-| Data decrypt with PIN (TEEGRIS keymint and gatekeeper) | **In progress.** `/data` does not mount yet on v1 |
-| Branded splash and credits | Working |
-| Modern UI theme | In progress |
-| In-recovery OTA updater | Planned |
+| Boots, touch, USB/adb, MTP | Working |
+| Crypto / FBE code built in (`keystore2`, `Decrypt_*`) | Working |
+| Data decrypt through TEEGRIS (keymint, gatekeeper, Weaver bridge) | Working on v2.3 |
+| Branded animated splash and credits | Working |
+| Partition map UI (`portrait_hdeath` theme) | In v2.4, needs wider device testing |
+| In-recovery OTA client and Updates screen | Done in v2.4, see [docs/OTA.md](docs/OTA.md) |
+| ROM-side Updater integration (stages the update, reboots to recovery) | Open, owned by the ROM developer |
 
-v1 is a test build. Do not rely on it for backups of encrypted `/data` until decrypt is finished.
+Back up before using any build. Decrypt depends on your device keeping its TEE state intact.
+
+## UI
+
+The theme is called `portrait_hdeath`. It is a partition map: the home tab lists partitions with their live state (locked, mounted, protected), tapping one shows its actions, and the slot A/B switch sits at the top. Flash, Backup and Tools tabs sit under a bottom bar, with an Install button always in reach. The boot logo is a 48 frame animation.
+
+The theme files live in `theme/` and install into a TWRP tree with `theme/install_theme.sh`. `BoardConfig.mk` sets `TW_THEME := portrait_hdeath`. The generators (layout, icons, splash, banner) are in `docs/ui-tools/`. Run `build_map.py` to regenerate the theme XML and previews.
+
+## OTA
+
+Recovery builds are published on the A55X OTA platform under the device name `a55x-recovery`. The Updates screen checks, downloads, verifies and flashes. The flashable zip comes from `tools/make-ota-zip.py` and is registered with `tools/publish-recovery.sh`. Full contract and the ROM-side steps: [docs/OTA.md](docs/OTA.md).
 
 ## Why not plain TWRP
 
@@ -45,6 +64,8 @@ The output `vendor_boot.img` replaces only the recovery ramdisk. It must be repa
 ## Flash
 
 Download mode, Odin, put the tar in the **AP** slot. Back up first. You flash at your own risk.
+
+After the first flash, later versions can be installed from inside the recovery through the Updates screen.
 
 ## Credits
 

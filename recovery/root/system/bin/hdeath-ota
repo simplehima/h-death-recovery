@@ -1,0 +1,87 @@
+#!/system/bin/sh
+# H-Death Recovery OTA client. Commands: status | check | fetch | verify | clean
+# Package contract (the same files whether the ROM Updater or this script put them there):
+#   $DIR/update.zip   recovery-flashable zip
+#   $DIR/update.json  {"id":"<sha256>","version":"..","build_id":"..","size":N,"url":"..","filename":"..","changelog":".."}
+B=/system/bin/busybox
+. /system/etc/hdeath-ota.conf 2>/dev/null
+[ -n "$HDEATH_OTA_CONF" ] && . "$HDEATH_OTA_CONF"
+ZIP="$DIR/update.zip"; META="$DIR/update.json"; TMP=/tmp/hdota
+$B mkdir -p "$DIR" "$TMP" 2>/dev/null
+
+say() { echo "$@"; }
+# first JSON object of the {"response":[...]} list, one field
+first_item() { $B sed 's/},[ ]*{/}\n{/g' | $B head -n1; }
+field() { $B sed -n "s/.*\"$1\":[ ]*\"\([^\"]*\)\".*/\1/p" | $B head -n1; }
+numfield() { $B sed -n "s/.*\"$1\":[ ]*\([0-9][0-9]*\).*/\1/p" | $B head -n1; }
+# newer A B -> exit 0 when dotted version A is newer than B
+newer() { $B awk -v a="$1" -v b="$2" 'BEGIN{n=split(a,x,".");m=split(b,y,".");k=(n>m)?n:m;for(i=1;i<=k;i++){p=x[i]+0;q=y[i]+0;if(p>q)exit 0;if(p<q)exit 1}exit 1}'; }
+mb() { $B awk -v s="$1" 'BEGIN{printf "%.1f MB", s/1048576}'; }
+
+get_list() {
+  $B wget -q -T 10 -O "$TMP/list.json" "$OTA_URL/api/v1/updates/$DEVICE/$CHANNEL" 2>"$TMP/wget.err" && [ -s "$TMP/list.json" ]
+}
+
+cmd_status() {
+  say "H-Death Recovery $VERSION"
+  say "Server  : $OTA_URL  ($DEVICE/$CHANNEL)"
+  if [ -f "$ZIP" ] && [ -f "$META" ]; then
+    say "Staged  : $(field version < "$META") ($(mb "$($B wc -c < "$ZIP")"))"
+    say "Next    : Verify, then Flash."
+  elif [ -f "$ZIP" ]; then
+    say "Staged  : update.zip without update.json (cannot verify)"
+  else
+    say "Staged  : nothing in $DIR"
+  fi
+}
+
+cmd_check() {
+  say "Installed: $VERSION"
+  case "$OTA_URL" in *example.com*) say "OTA_URL is not configured (/system/etc/hdeath-ota.conf)."; return 2;; esac
+  if ! get_list; then
+    say "Cannot reach $OTA_URL."
+    say "Recovery usually has no network. Use the ROM Updater to download"
+    say "the update, then reboot to recovery: it appears as 'Staged'."
+    return 3
+  fi
+  ITEM=$(first_item < "$TMP/list.json")
+  [ -z "$ITEM" ] && { say "Server has no published recovery build."; return 4; }
+  LV=$(echo "$ITEM" | field version); LS=$(echo "$ITEM" | numfield size)
+  say "Latest   : $LV ($(mb "${LS:-0}"))"
+  CL=$(echo "$ITEM" | field changelog); [ -n "$CL" ] && say "Changes  : $CL"
+  if newer "$LV" "$VERSION"; then
+    say "Update available."; echo "$ITEM" > "$TMP/latest.json"; return 0
+  fi
+  say "Up to date."; return 1
+}
+
+cmd_verify() {
+  [ -f "$ZIP" ] || { say "No update.zip in $DIR"; return 2; }
+  [ -f "$META" ] || { say "No update.json: refusing unverified package."; return 3; }
+  WANT=$(field id < "$META"); SZ=$(numfield size < "$META")
+  say "Hashing update.zip..."
+  GOT=$($B sha256sum "$ZIP" | $B cut -d' ' -f1)
+  if [ -n "$SZ" ] && [ "$($B wc -c < "$ZIP")" != "$SZ" ]; then say "FAILED: size mismatch."; return 4; fi
+  if [ "$GOT" = "$WANT" ]; then say "OK  sha256 $GOT"; return 0; fi
+  say "FAILED: sha256 mismatch."; say " expected $WANT"; say " got      $GOT"; return 5
+}
+
+cmd_fetch() {
+  cmd_check || { [ $? -eq 1 ] && return 0; return 1; }
+  ITEM=$($B cat "$TMP/latest.json"); URL=$(echo "$ITEM" | field url); LV=$(echo "$ITEM" | field version)
+  [ -z "$URL" ] && { say "Server sent no download url."; return 2; }
+  say "Downloading $LV..."
+  $B rm -f "$ZIP.part"
+  $B wget -T 20 -O "$ZIP.part" "$URL" 2>&1 | $B tr '\r' '\n' | $B tail -n 3
+  [ -s "$ZIP.part" ] || { say "Download failed."; return 3; }
+  $B mv "$ZIP.part" "$ZIP"; echo "$ITEM" > "$META"
+  cmd_verify || { say "Removing bad download."; $B rm -f "$ZIP" "$META"; return 4; }
+  say "Ready. Tap Flash."
+}
+
+cmd_clean() { $B rm -f "$ZIP" "$ZIP.part" "$META" "$TMP"/*; say "Staging folder cleared."; }
+
+case "$1" in
+  status) cmd_status;; check) cmd_check;; fetch) cmd_fetch;; verify) cmd_verify;; clean) cmd_clean;;
+  *) say "usage: hdeath-ota status|check|fetch|verify|clean";;
+esac
