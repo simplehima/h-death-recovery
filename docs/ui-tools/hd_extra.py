@@ -87,6 +87,9 @@ def bake_rings(size=520):
 def gen_all():
     bake_fab(); bake_nav(); bake_rings()
     im, d = G.canvas(1000, 720); G.rr(d, (0, 0, 1000, 720), 30, fill=G.hx("06070B"), outline=G.hx("222735"), width=2); G.done(im, 1000, 720, "hd_con_box2")
+    im, d = G.canvas(1000, 1560); G.rr(d, (0, 0, 1000, 1560), 30, fill=G.hx("06070B"), outline=G.hx("222735"), width=2); G.done(im, 1000, 1560, "hd_con_big")
+    im, d = G.canvas(1000, 124); G.rr(d, (0, 0, 1000, 124), 30, fill=G.hx("11141C"), outline=G.hx("262D3E"), width=2); G.done(im, 1000, 124, "hd_card_name")
+    _save(Image.new("RGBA", (1000, 124), (0, 0, 0, 0)), "hd_hit_name")
 
 # ------------------------------------------------------------------ XML
 TT = chr(9) * 3; NL = chr(10)

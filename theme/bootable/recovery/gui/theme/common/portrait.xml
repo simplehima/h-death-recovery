@@ -176,12 +176,13 @@
 	<pages>
 		<page name="main">
 			<action><condition var1="hd_intro_done" var2="0"/><action function="page">hd_intro</action></action>
-			<action><condition var1="hd_intro_done" var2="1"/><actions><action function="set">tw_clear_destination=main2</action><action function="page">clear_vars</action></actions></action>
+			<action><condition var1="hd_intro_done" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json" op="!="/><actions><action function="set">tw_clear_destination=main2</action><action function="page">clear_vars</action></actions></action>
+			<action><condition var1="hd_intro_done" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><actions><action function="set">tw_clear_destination=hd_ota</action><action function="page">clear_vars</action></actions></action>
 		</page>
 		<page name="hd_intro">
 			<background color="#0A0C11"/>
 			<animation><placement x="290" y="850"/><resource name="hdsplash"/><speed fps="20" render="1"/><loop frame="25"/></animation>
-			<action><actions><action function="set">hd_intro_done=1</action><action function="sleep">2600000</action><action function="set">tw_clear_destination=main2</action><action function="page">clear_vars</action></actions></action>
+			<action><actions><action function="set">hd_intro_done=1</action><action function="sleep">2600000</action><action function="page">main</action></actions></action>
 		</page>
 
 		<page name="main2">
@@ -191,7 +192,7 @@
 			<image><image resource="hd_batt"/><placement x="872" y="28"/></image>
 			<text color="#8D96AA"><font resource="font_xs"/><placement x="928" y="20"/><text>%tw_battery%</text></text>
 			<fill color="#222735"><placement x="495" y="70" w="90" h="6"/></fill>
-			<button><placement x="0" y="0"/><image resource="hd_hit_status"/><actions><action function="overlay">console</action></actions></button>
+			<button><placement x="0" y="0"/><image resource="hd_hit_status"/><actions><action function="overlay">slideout</action></actions></button>
 			<image><image resource="hd_mark"/><placement x="40" y="120"/></image>
 			<text color="#ECEFF6"><font resource="font_brand"/><placement x="160" y="112"/><text>H-DEATH</text></text>
 			<text color="#8D96AA"><font resource="font_xs"/><placement x="160" y="172"/><text>Recovery 2.4  ·  SM-A556E</text></text>
@@ -300,7 +301,7 @@
 			<text color="#ECEFF6"><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><font resource="font_m"/><placement x="132" y="368"/><text>Update ready</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><font resource="font_xs"/><placement x="132" y="426"/><text>Staged by the system updater</text></text>
 			<image><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><image resource="hd_chev"/><placement x="1000" y="394"/></image>
-			<button><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><highlight color="#FFFFFF1A"/><placement x="0" y="344"/><image resource="hd_row"/><actions><action function="page">hd_ota</action><action function="terminalcommand">/system/bin/hdeath-ota status</action></actions></button>
+			<button><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><highlight color="#FFFFFF1A"/><placement x="0" y="344"/><image resource="hd_row"/><actions><action function="page">hd_ota</action></actions></button>
 			<image><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><image resource="hd_ic_install"/><placement x="40" y="528"/></image>
 			<text color="#ECEFF6"><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><font resource="font_m"/><placement x="132" y="508"/><text>Install zip</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><font resource="font_xs"/><placement x="132" y="566"/><text>ROM, Magisk, KernelSU</text></text>
@@ -1835,130 +1836,21 @@
 		</page>
 
 		<page name="backup">
+			<action><conditions><condition var1="tw_is_fbe" var2="1"/><condition var1="tw_all_users_decrypted" var2="0"/><condition var1="tw_multiuser_warning_accepted" op="!=" var2="1"/></conditions><actions><action function="set">tw_multiuser_warning_destination=backup</action><action function="page">multiuser_warning</action></actions></action>
 			<template name="page"/>
-
-			<action>
-				<conditions>
-					<condition var1="tw_is_fbe" var2="1"/>
-					<condition var1="tw_all_users_decrypted" var2="0"/>
-					<condition var1="tw_multiuser_warning_accepted" op="!=" var2="1"/>
-				</conditions>
-				<actions>
-					<action function="set">tw_multiuser_warning_destination=backup</action>
-					<action function="page">multiuser_warning</action>
-				</actions>
-			</action>
-
-			<text style="text_l">
-				<placement x="%col1_x_header%" y="%row3_header_y%"/>
-				<text>{@backup_hdr=Backup}</text>
-			</text>
-
-			<text style="text_m">
-				<placement x="%col1_x_header%" y="%row4_header_y%"/>
-				<text>{@storage_hdr=Storage: %tw_storage_display_name% (%tw_storage_free_size% MB)}</text>
-			</text>
-
-			<template name="tabs_backup"/>
-
-			<fill color="%accent_bright%">
-				<placement x="0" y="%row_tab_y%" w="%tab3_width%" h="%tab_indicator_height%"/>
-			</fill>
-
-			<button style="tab">
-				<conditions>
-					<condition var1="tw_include_encrypted_backup" var2="1"/>
-					<condition var1="tw_encrypt_backup" var2="0"/>
-					<condition var1="tw_enable_adb_backup" op="!=" var2="1"/>
-				</conditions>
-				<placement x="%tab3_col3_x%" y="%row1_y%" w="%tab3_width%" h="%tab_height%"/>
-				<text>{@encryption_tab=ENCRYPTION}</text>
-				<font resource="font_s" color="%text_color%"/>
-				<actions>
-					<action function="set">tw_password_not_match=0</action>
-					<action function="page">backupencryption</action>
-				</actions>
-			</button>
-
-			<button style="tab">
-				<conditions>
-					<condition var1="tw_include_encrypted_backup" var2="1"/>
-					<condition var1="tw_encrypt_backup" var2="1"/>
-					<condition var1="tw_enable_adb_backup" op="!=" var2="1"/>
-				</conditions>
-				<placement x="%tab3_col3_x%" y="%row1_y%" w="%tab3_width%" h="%tab_height%"/>
-				<text>{@encryption_tab=ENCRYPTION}</text>
-				<font resource="font_s" color="%text_success_color%"/>
-				<actions>
-					<action function="set">tw_password_not_match=0</action>
-					<action function="page">backupencryption</action>
-				</actions>
-			</button>
-
-			<text style="text_m_accent">
-				<placement x="%indent%" y="%row3a_y%"/>
-				<text>{@name=Name:}</text>
-			</text>
-
-			<text style="text_m">
-				<placement x="%indent%" y="%row4a_y%"/>
-				<text>%tw_backup_name%</text>
-			</text>
-
-			<fill color="%fileselector_linecolor%">
-				<placement x="%indent%" y="row5a_y" w="%content_width%" h="input_line_width"/>
-			</fill>
-
-			<button>
-				<condition var1="tw_enable_adb_backup" op="!=" var2="1"/>
-				<placement x="indent" y="%row3a_y%" w="%content_width%" h="%navbar_height%"/>
-				<fill color="%transparent%"/>
-				<actions>
-					<action function="set">tw_fileexists=0</action>
-					<action function="page">backupname1</action>
-				</actions>
-			</button>
-
-			<partitionlist>
-				<placement x="%indent%" y="%row6_y%" w="%content_width%" h="%partitionlist_backup_height%"/>
-				<text>{@sel_part_backup=Select Partitions to Backup:}</text>
-				<data name="tw_backup_list"/>
-				<listtype name="backup"/>
-			</partitionlist>
-
-			<button style="main_button_half_height">
-				<condition var1="tw_enable_adb_backup" op="!=" var2="1"/>
-				<placement x="%indent%" y="%row18a_y%"/>
-				<text>{@select_storage_btn=Select Storage}</text>
-				<actions>
-					<action function="set">tw_back=backup</action>
-					<action function="overlay">select_storage</action>
-				</actions>
-			</button>
-
-			<button style="main_button_half_height">
-				<placement x="%center_x%" y="%row18a_y%"/>
-				<text>{@refresh_sizes_btn=Refresh Sizes}</text>
-				<actions>
-					<action function="refreshsizes"/>
-					<action function="page">backup</action>
-				</actions>
-			</button>
-
-			<slider>
-				<text>{@swipe_backup=Swipe to Backup}</text>
-				<action function="page">backup_run</action>
-			</slider>
-
-			<action>
-				<touch key="home"/>
-				<action function="page">main</action>
-			</action>
-
-			<action>
-				<touch key="back"/>
-				<action function="page">main</action>
-			</action>
+			<text style="text_l"><placement x="%col1_x_header%" y="%row3_header_y%"/><text>Backup</text></text>
+			<text style="text_m"><placement x="%col1_x_header%" y="%row4_header_y%"/><text>{@storage_hdr=Storage: %tw_storage_display_name% (%tw_storage_free_size% MB)}</text></text>
+			<image><image resource="hd_card_name"/><placement x="40" y="316"/></image>
+			<text color="#8D96AA"><font resource="font_lbl"/><placement x="72" y="334"/><text>NAME</text></text>
+			<text color="#ECEFF6"><font resource="font_m"/><placement x="72" y="374"/><text>%tw_backup_name%</text></text>
+			<button><condition var1="tw_enable_adb_backup" op="!=" var2="1"/><highlight color="#FFFFFF1A"/><placement x="40" y="316"/><image resource="hd_hit_name"/><actions><action function="set">tw_fileexists=0</action><action function="page">backupname1</action></actions></button>
+			<button><condition var1="tw_enable_adb_backup" op="!=" var2="1"/><highlight color="#FFFFFF1A"/><placement x="40" y="1690"/><image resource="hd_b_out_select_storage"/><actions><action function="set">tw_back=backup</action><action function="overlay">select_storage</action></actions></button>
+			<button><highlight color="#FFFFFF1A"/><placement x="380" y="1690"/><image resource="hd_b_out_refresh_sizes"/><actions><action function="refreshsizes"></action><action function="page">backup</action></actions></button>
+			<button><condition var1="tw_include_encrypted_backup" var2="1"/><condition var1="tw_enable_adb_backup" op="!=" var2="1"/><highlight color="#FFFFFF1A"/><placement x="720" y="1690"/><image resource="hd_b_out_encrypt"/><actions><action function="set">tw_password_not_match=0</action><action function="page">backupencryption</action></actions></button>
+			<partitionlist><placement x="40" y="470" w="1000" h="1190"/><text>Select partitions to back up</text><data name="tw_backup_list"/><listtype name="backup"/></partitionlist>
+			<slider><text>{@swipe_backup=Swipe to Backup}</text><action function="page">backup_run</action></slider>
+			<action><touch key="back"/><action function="page">main2</action></action>
+			<action><touch key="home"/><action function="page">main</action></action>
 		</page>
 
 		<page name="multiuser_warning">
@@ -4057,189 +3949,42 @@
 
 		<page name="advanced">
 			<template name="page"/>
-
-			<text style="text_l">
-				<placement x="%col1_x_header%" y="%row3_header_y%"/>
-				<text>{@advanced_hdr=Advanced}</text>
-			</text>
-
-			<button style="main_button">
-				<placement x="%indent%" y="%row2a_y%"/>
-				<text>{@copy_log_btn=Copy Log}</text>
-				<action function="page">copylog</action>
-			</button>
-
-			<button style="main_button">
-				<condition var1="tw_has_data_media" var2="1"/>
-				<placement x="%center_x%" y="%row2a_y%"/>
-				<text>{@adb_sideload_btn=ADB Sideload}</text>
-				<action function="page">sideload</action>
-			</button>
-
-			<button style="main_button">
-				<placement x="%indent%" y="%row8_y%"/>
-				<text>{@terminal_btn=Terminal}</text>
-				<action function="page">terminalcommand</action>
-			</button>
-
-			<button style="main_button">
-				<placement x="%center_x%" y="%row8_y%"/>
-				<text>{@file_manager_btn=File Manager}</text>
-				<action function="page">filemanagerlist</action>
-			</button>
-
-			<listbox style="advanced_listbox">
-				<placement x="%indent%" y="%row13a_y%" w="%content_width%" h="%listbox_advanced_height%"/>
-				<listitem name="{@change_twrp_folder_btn=Change TWRP folder}">
-					<condition var1="tw_is_decrypted" var2="1"/>
-					<action function="page">changeTwrpFolder</action>
-				</listitem>
-				<listitem name="{@decrypt_users=Decrypt Users}">
-					<conditions>
-						<condition var1="tw_is_fbe" var2="1"/>
-						<condition var1="tw_all_users_decrypted" var2="0"/>
-					</conditions>
-					<actions>
-						<action function="set">tw_crypto_user_id=</action>
-						<action function="page">decrypt_users</action>
-					</actions>
-				</listitem>
-				<listitem name="{@reload_theme_btn=Reload Theme}">
-					<action function="reload"/>
-				</listitem>
-				<listitem name="{@part_sd_btn=Partition SD Card}">
-					<condition var1="tw_allow_partition_sdcard" var2="1"/>
-					<actions>
-						<action function="set">partitionlisterror=0</action>
-						<action function="page">partsdcardsel</action>
-					</actions>
-				</listitem>
-				<listitem name="{@fix_context_btn=Fix Contexts}">
-					<condition var1="tw_has_data_media" var2="1"/>
-					<action function="page">fixcontexts</action>
-				</listitem>
-				<listitem name="{@inject_twrp_btn=Inject TWRP}">
-					<condition var1="tw_has_injecttwrp" var2="1"/>
-					<actions>
-						<action function="set">tw_back=advanced</action>
-						<action function="set">tw_action=reinjecttwrp</action>
-						<action function="set">tw_text1={@inject_twrp_confirm=Re-Inject TWRP?}</action>
-						<action function="set">tw_action_text1={@injecting_twrp=Re-Injecting TWRP...}</action>
-						<action function="set">tw_complete_text1={@inject_twrp_complete=TWRP Injection Complete}</action>
-						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
-						<action function="page">confirm_action</action>
-					</actions>
-				</listitem>
-				<listitem name="{@install_twrp_ramdisk=Install Recovery Ramdisk}">
-					<conditions>
-						<condition var1="tw_has_boot_slots" var2="1"/>
-						<condition var1="tw_has_repack_tools" var2="1"/>
-						<condition var1="tw_include_install_recovery_ramdisk" var2="1"/>
-					</conditions>
-					<actions>
-						<action function="set">tw_repack_kernel=0</action>
-						<action function="page">repackselect</action>
-					</actions>
-				</listitem>
-				<listitem name="{@reflash_twrp=Flash Current TWRP}">
-					<conditions>
-						<condition var1="tw_has_boot_slots" var2="1"/>
-						<condition var1="tw_has_repack_tools" var2="1"/>
-						<condition var1="tw_no_flash_current_twrp" var2="0"/>
-						<condition var1="tw_is_vendor_boot_header_v3" var2="0"/>
-					</conditions>
-					<actions>
-						<action function="set">tw_repack_kernel=0</action>
-						<action function="set">tw_back=advanced</action>
-						<action function="set">tw_action=reflashtwrp</action>
-						<action function="set">tw_text1={@reflash_twrp_confirm=Flash Current TWRP?}</action>
-						<action function="set">tw_action_text1={@reflashing_twrp=Flashing TWRP...}</action>
-						<action function="set">tw_complete_text1={@reflash_twrp_complete=Done Flashing TWRP}</action>
-						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
-						<action function="page">confirm_action</action>
-						</actions>
-				</listitem>
-				<listitem name="{@install_kernel=Install Kernel}">
-					<conditions>
-						<condition var1="tw_has_boot_slots" var2="1"/>
-						<condition var1="tw_has_repack_tools" var2="1"/>
-					</conditions>
-					<actions>
-						<action function="set">tw_repack_kernel=1</action>
-						<action function="page">repackselect</action>
-					</actions>
-				</listitem>
-				<listitem name="{@fix_recovery_loop=Fix Recovery Bootloop}">
-					<conditions>
-						<condition var1="tw_has_boot_slots" var2="1"/>
-						<condition var1="tw_has_repack_tools" var2="1"/>
-						<condition var1="tw_uses_initramfs" var2="1"/>
-					</conditions>
-					<actions>
-						<action function="set">tw_back=advanced</action>
-						<action function="set">tw_action=fixabrecoverybootloop</action>
-						<action function="set">tw_text1={@fix_recovery_loop_confirm=Fix Recovery Bootloop?}</action>
-						<action function="set">tw_action_text1={@fixing_recovery_loop=Fixing Recovery Bootloop...}</action>
-						<action function="set">tw_complete_text1={@fix_recovery_loop_complete=Fix Recovery Bootloop Complete}</action>
-						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
-						<action function="page">confirm_action</action>
-					</actions>
-				</listitem>
-				<listitem name="{@reboot_install_app_hdr=Install TWRP App}">
-					<condition var1="tw_app_install_status" var2="1"/>
-					<actions>
-						<action function="set">tw_back=advanced</action>
-						<action function="set">tw_appinstall_title={@advanced_hdr=Advanced}</action>
-						<action function="page">installapp</action>
-					</actions>
-				</listitem>
-				<listitem name="{@uninstall_twrp_system_app=Uninstall TWRP App from System}">
-					<condition var1="tw_app_installed_in_system" var2="1"/>
-					<actions>
-						<action function="set">tw_back=advanced</action>
-						<action function="set">tw_action=uninstalltwrpsystemapp</action>
-						<action function="set">tw_text1={@uninstall_twrp_system_app_confirm=Uninstall TWRP App from System?}</action>
-						<action function="set">tw_action_text1={@uninstalling_twrp_system_app=Uninstalling TWRP App from System...}</action>
-						<action function="set">tw_complete_text1={@uninstall_twrp_system_app_complete=Uninstall TWRP App from System Complete}</action>
-						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
-						<action function="page">confirm_action</action>
-					</actions>
-				</listitem>
-				<listitem name="{@unmap_super_devices=Unmap Super Devices}">
-					<condition var1="tw_is_super" op="=" var2="1"/>
-					<actions>
-						<action function="set">tw_back=advanced</action>
-						<action function="set">tw_action=unmapsuperdevices</action>
-						<action function="set">tw_text1={@unmap_super_devices_confirm=Unmap all Super Devices?}</action>
-						<action function="set">tw_action_text1={@unmapping_super_devices=Unmapping Super Devices...}</action>
-						<action function="set">tw_complete_text1={@unmap_super_devices_complete=Unmapped all Super Devices}</action>
-						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
-						<action function="page">confirm_action</action>
-					</actions>
-				</listitem>
-				<listitem name="{@merges_snapshots=Merge Snapshots}">
-					<condition var1="tw_virtual_ab.enabled" op="=" var2="1"/>
-					<actions>
-						<action function="set">tw_back=advanced</action>
-						<action function="set">tw_action=mergesnapshots</action>
-						<action function="set">tw_text1={@merge_snapshots_confirm=Merge Snapshots?}</action>
-						<action function="set">tw_action_text1={@merging_snapshots=Merging Snapshots...}</action>
-						<action function="set">tw_complete_text1={@merging_snapshots_complete=Merged Snapshots}</action>
-						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
-						<action function="page">confirm_action</action>
-					</actions>
-				</listitem>
-			</listbox>
-
-			<action>
-				<touch key="home"/>
-				<action function="page">main</action>
-			</action>
-
-			<action>
-				<touch key="back"/>
-				<action function="page">main</action>
-			</action>
+			<text style="text_l"><placement x="%col1_x_header%" y="%row3_header_y%"/><text>Advanced</text></text>
+			<text style="text_m"><placement x="%col1_x_header%" y="%row4_header_y%"/><text>Tools for power users</text></text>
+			<text color="#8D96AA"><font resource="font_lbl"/><placement x="40" y="342"/><text>SYSTEM</text></text>
+			<image><image resource="hd_ic_file"/><placement x="40" y="436"/></image>
+			<text color="#ECEFF6"><font resource="font_m"/><placement x="132" y="416"/><text>Copy log</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="132" y="474"/><text>save the recovery log to /sdcard</text></text>
+			<image><image resource="hd_chev"/><placement x="1000" y="442"/></image>
+			<button><highlight color="#FFFFFF1A"/><placement x="0" y="392"/><image resource="hd_row"/><actions><action function="page">copylog</action></actions></button>
+			<image><image resource="hd_ic_lock"/><placement x="40" y="576"/></image>
+			<text color="#ECEFF6"><font resource="font_m"/><placement x="132" y="556"/><text>Fix contexts</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="132" y="614"/><text>restore SELinux labels on /data</text></text>
+			<image><image resource="hd_chev"/><placement x="1000" y="582"/></image>
+			<button><highlight color="#FFFFFF1A"/><placement x="0" y="532"/><image resource="hd_row"/><actions><action function="page">fixcontexts</action></actions></button>
+			<image><image resource="hd_ic_restore"/><placement x="40" y="716"/></image>
+			<text color="#ECEFF6"><font resource="font_m"/><placement x="132" y="696"/><text>Reload theme</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="132" y="754"/><text>apply theme file changes</text></text>
+			<image><image resource="hd_chev"/><placement x="1000" y="722"/></image>
+			<button><highlight color="#FFFFFF1A"/><placement x="0" y="672"/><image resource="hd_row"/><actions><action function="reload"></action></actions></button>
+			<text color="#8D96AA"><font resource="font_lbl"/><placement x="40" y="834"/><text>FILES AND SHELL</text></text>
+			<image><image resource="hd_ic_console"/><placement x="40" y="928"/></image>
+			<text color="#ECEFF6"><font resource="font_m"/><placement x="132" y="908"/><text>Terminal</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="132" y="966"/><text>root shell</text></text>
+			<image><image resource="hd_chev"/><placement x="1000" y="934"/></image>
+			<button><highlight color="#FFFFFF1A"/><placement x="0" y="884"/><image resource="hd_row"/><actions><action function="page">terminalcommand</action></actions></button>
+			<image><image resource="hd_ic_folder"/><placement x="40" y="1068"/></image>
+			<text color="#ECEFF6"><font resource="font_m"/><placement x="132" y="1048"/><text>File manager</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="132" y="1106"/><text>browse, copy, chmod</text></text>
+			<image><image resource="hd_chev"/><placement x="1000" y="1074"/></image>
+			<button><highlight color="#FFFFFF1A"/><placement x="0" y="1024"/><image resource="hd_row"/><actions><action function="page">filemanagerlist</action></actions></button>
+			<image><image resource="hd_ic_console"/><placement x="40" y="1208"/></image>
+			<text color="#ECEFF6"><font resource="font_m"/><placement x="132" y="1188"/><text>ADB sideload</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="132" y="1246"/><text>install a zip from a PC</text></text>
+			<image><image resource="hd_chev"/><placement x="1000" y="1214"/></image>
+			<button><highlight color="#FFFFFF1A"/><placement x="0" y="1164"/><image resource="hd_row"/><actions><action function="page">sideload</action></actions></button>
+			<action><touch key="back"/><action function="page">main2</action></action>
+			<action><touch key="home"/><action function="page">main</action></action>
 		</page>
 
 		<page name="partsdcardsel">
@@ -5681,29 +5426,20 @@
 		</page>
 
 		<page name="slideout">
-			<fill color="%background_color%">
-				<placement x="0" y="%row2_header_y%" w="%screen_width%" h="%slideout_bg_height%"/>
-			</fill>
-
-			<console>
-				<placement x="%indent%" y="%row3_header_y%" w="%content_width%" h="%slideout_height%"/>
-			</console>
-
-			<button>
-				<fill color="%transparent%"/>
-				<placement x="0" y="%navbar_y%" w="%screen_width%" h="%navbar_height%"/>
-				<action function="overlay"/>
-			</button>
-
-			<action>
-				<touch key="power"/>
-				<action function="togglebacklight"/>
-			</action>
-
-			<action>
-				<touch key="power+voldown"/>
-				<action function="screenshot"/>
-			</action>
+			<fill color="#0B0D12"><placement x="0" y="0" w="1080" h="2248"/></fill>
+			<fill color="#07080C"><placement x="0" y="0" w="1080" h="84"/></fill>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="40" y="20"/><text>%tw_time%</text></text>
+			<image><image resource="hd_batt"/><placement x="872" y="28"/></image>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="928" y="20"/><text>%tw_battery%</text></text>
+			<image><image resource="hd_mark"/><placement x="40" y="120"/></image>
+			<text color="#ECEFF6"><font resource="font_brand"/><placement x="160" y="112"/><text>CONSOLE</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="160" y="172"/><text>Live recovery output</text></text>
+			<fill color="#222735"><placement x="0" y="252" w="1080" h="2"/></fill>
+			<image><image resource="hd_con_big"/><placement x="40" y="290"/></image>
+			<console><placement x="68" y="314" w="944" h="1512"/></console>
+			<button><highlight color="#FFFFFF1A"/><placement x="40" y="1900"/><image resource="hd_w_pri_close"/><actions><action function="overlay"></action></actions></button>
+			<action><touch key="power"/><action function="togglebacklight"/></action>
+			<action><touch key="back"/><action function="overlay"/></action>
 		</page>
 
 		<page name="select_storage">
@@ -6092,7 +5828,7 @@
 			<image><image resource="hd_batt"/><placement x="872" y="28"/></image>
 			<text color="#8D96AA"><font resource="font_xs"/><placement x="928" y="20"/><text>%tw_battery%</text></text>
 			<fill color="#222735"><placement x="495" y="70" w="90" h="6"/></fill>
-			<button><placement x="0" y="0"/><image resource="hd_hit_status"/><actions><action function="overlay">console</action></actions></button>
+			<button><placement x="0" y="0"/><image resource="hd_hit_status"/><actions><action function="overlay">slideout</action></actions></button>
 			<button><highlight color="#FFFFFF1A"/><placement x="24" y="112"/><image resource="hd_hit_96"/><actions><action function="page">main2</action></actions></button>
 			<image><image resource="hd_back"/><placement x="44" y="132"/></image>
 			<text color="#ECEFF6"><font resource="font_brand"/><placement x="150" y="118"/><text>UPDATES</text></text>
@@ -6108,6 +5844,7 @@
 			<image><image resource="hd_con_box"/><placement x="40" y="660"/></image>
 			<console><placement x="64" y="684" w="952" h="650"/></console>
 			<action><touch key="back"/><action function="page">main2</action></action>
+			<action><action function="terminalcommand">/system/bin/hdeath-ota status</action></action>
 			
 			<button><condition var1="tw_busy" var2="0"/><highlight color="#FFFFFF1A"/><placement x="40" y="1420"/><image resource="hd_w_pri_install_update"/><actions><action function="queueclear"></action><action function="set">tw_filename=/sdcard/H-Death/ota/update.zip</action><action function="queuezip"></action><action function="page">flash_confirm</action></actions></button>
 			<button><condition var1="tw_busy" var2="0"/><highlight color="#FFFFFF1A"/><placement x="40" y="1556"/><image resource="hd_w_out_verify_files"/><actions><action function="terminalcommand">/system/bin/hdeath-ota verify</action></actions></button>
@@ -6120,7 +5857,7 @@
 			<image><image resource="hd_batt"/><placement x="872" y="28"/></image>
 			<text color="#8D96AA"><font resource="font_xs"/><placement x="928" y="20"/><text>%tw_battery%</text></text>
 			<fill color="#222735"><placement x="495" y="70" w="90" h="6"/></fill>
-			<button><placement x="0" y="0"/><image resource="hd_hit_status"/><actions><action function="overlay">console</action></actions></button>
+			<button><placement x="0" y="0"/><image resource="hd_hit_status"/><actions><action function="overlay">slideout</action></actions></button>
 			<image><image resource="hd_back"/><placement x="44" y="132"/></image>
 			<button><placement x="24" y="112"/><image resource="hd_hit_96"/><action function="page">main2</action></button>
 			<text color="%text_color%"><font resource="font_brand"/><placement x="150" y="118"/><text>@@TIaE@@</text></text>
@@ -6141,7 +5878,7 @@
 			<image><image resource="hd_batt"/><placement x="872" y="28"/></image>
 			<text color="#8D96AA"><font resource="font_xs"/><placement x="928" y="20"/><text>%tw_battery%</text></text>
 			<fill color="#222735"><placement x="495" y="70" w="90" h="6"/></fill>
-			<button><placement x="0" y="0"/><image resource="hd_hit_status"/><actions><action function="overlay">console</action></actions></button>
+			<button><placement x="0" y="0"/><image resource="hd_hit_status"/><actions><action function="overlay">slideout</action></actions></button>
 			<image><image resource="hd_back"/><placement x="44" y="132"/></image>
 			<button><placement x="24" y="112"/><image resource="hd_hit_96"/><action function="page">main2</action></button>
 			<text color="%text_color%"><font resource="font_brand"/><placement x="150" y="118"/><text>@@TIbE@@</text></text>

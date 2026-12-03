@@ -167,7 +167,7 @@ def status_bar():
     img(872, 28, "hd_batt")
     txt(928, 20, "%tw_battery%", "font_xs", MUTED)
     fill(495, 70, 90, 6, LINE)
-    btn(0, 0, "hd_hit_status", [A("overlay", "console")], hl=False)
+    btn(0, 0, "hd_hit_status", [A("overlay", "slideout")], hl=False)
 
 INST_ZIP = [A("queueclear"), A("set", "tw_selectimage=0"), A("page", "install")]
 INST_IMG = [A("queueclear"), A("set", "tw_selectimage=1"), A("page", "install")]
@@ -189,7 +189,7 @@ REBOOT_TILES = [
     ("download", "Download", "Odin mode", rb("download", "Reboot to download mode?", "", "Swipe to Reboot", "Rebooting...")),
     ("poweroff", "Power off", "Shut the phone down", rb("poweroff", "Power off the phone?", "", "Swipe to Power Off", "Turning Off...")),
 ]
-UPD_ROW = ("row", "backup", "Update ready", "Staged by the system updater", [A("page", "hd_ota"), A("terminalcommand", "/system/bin/hdeath-ota status")])
+UPD_ROW = ("row", "backup", "Update ready", "Staged by the system updater", [A("page", "hd_ota")])
 ROWS = {
     1: [("row", "install", "Install zip", "ROM, Magisk, KernelSU", INST_ZIP), ("row", "folder", "Install image", "boot, vendor_boot, vbmeta", INST_IMG), ("row", "console", "ADB sideload", "from a PC over USB", [A("page", "sideload")])],
     2: [("row", "backup", "Create backup", "choose partitions", [A("page", "backup")]), ("row", "restore", "Restore", "pick a saved backup", [A("page", "restore")])],
@@ -329,7 +329,8 @@ def ota_page():
     body = to_xml()
     NL = chr(10) + chr(9) * 3
     con = ('<console><placement x="64" y="684" w="952" h="650"/></console>' + NL +
-           '<action><touch key="back"/><action function="page">main2</action></action>' + NL)
+           '<action><touch key="back"/><action function="page">main2</action></action>' + NL +
+           '<action><action function="terminalcommand">/system/bin/hdeath-ota status</action></action>' + NL)
     # console must sit above the dark box (drawn in body), so split: box first, console after
     idx = body.index("</image>", body.index("hd_con_box")) + len("</image>")
     body = body[:idx] + NL + con + body[idx:]
@@ -337,16 +338,85 @@ def ota_page():
 
 INTRO_PAGES = (
     '<page name="main">' + chr(10) + chr(9) * 3 + '<action><condition var1="hd_intro_done" var2="0"/><action function="page">hd_intro</action></action>' + chr(10) + chr(9) * 3 +
-    '<action><condition var1="hd_intro_done" var2="1"/><actions><action function="set">tw_clear_destination=main2</action><action function="page">clear_vars</action></actions></action>' + chr(10) + chr(9) * 2 + '</page>' + chr(10) + chr(9) * 2 +
+    '<action><condition var1="hd_intro_done" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json" op="!="/><actions><action function="set">tw_clear_destination=main2</action><action function="page">clear_vars</action></actions></action>' + chr(10) + chr(9) * 3 +
+    '<action><condition var1="hd_intro_done" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><actions><action function="set">tw_clear_destination=hd_ota</action><action function="page">clear_vars</action></actions></action>' + chr(10) + chr(9) * 2 + '</page>' + chr(10) + chr(9) * 2 +
     '<page name="hd_intro">' + chr(10) + chr(9) * 3 + '<background color="#0A0C11"/>' + chr(10) + chr(9) * 3 +
     '<animation><placement x="290" y="850"/><resource name="hdsplash"/><speed fps="20" render="1"/><loop frame="25"/></animation>' + chr(10) + chr(9) * 3 +
-    '<action><actions><action function="set">hd_intro_done=1</action><action function="sleep">2600000</action><action function="set">tw_clear_destination=main2</action><action function="page">clear_vars</action></actions></action>' + chr(10) + chr(9) * 2 + '</page>')
+    '<action><actions><action function="set">hd_intro_done=1</action><action function="sleep">2600000</action><action function="page">main</action></actions></action>' + chr(10) + chr(9) * 2 + '</page>')
+
+ADV_ROWS = [
+    ("lbl", "SYSTEM"),
+    ("row", "file", "Copy log", "save the recovery log to /sdcard", [A("page", "copylog")]),
+    ("row", "lock", "Fix contexts", "restore SELinux labels on /data", [A("page", "fixcontexts")]),
+    ("row", "restore", "Reload theme", "apply theme file changes", [A("reload")]),
+    ("lbl", "FILES AND SHELL"),
+    ("row", "console", "Terminal", "root shell", [A("page", "terminalcommand")]),
+    ("row", "folder", "File manager", "browse, copy, chmod", [A("page", "filemanagerlist")]),
+    ("row", "console", "ADB sideload", "install a zip from a PC", [A("page", "sideload")]),
+]
+
+PAGE_KEYS = chr(10) + chr(9) * 3 + '<action><touch key="back"/><action function="page">main2</action></action>' + chr(10) + chr(9) * 3 + '<action><touch key="home"/><action function="page">main</action></action>'
+
+def head_xml(title, sub):
+    NL = chr(10) + chr(9) * 3
+    return ('<template name="page"/>' + NL +
+            '<text style="text_l"><placement x="%col1_x_header%" y="%row3_header_y%"/><text>' + title + '</text></text>' + NL +
+            '<text style="text_m"><placement x="%col1_x_header%" y="%row4_header_y%"/><text>' + sub + '</text></text>' + NL)
+
+def adv_page():
+    EL.clear()
+    emit_rows(9, ADV_ROWS, 320, None)
+    return '<page name="advanced">' + chr(10) + chr(9) * 3 + head_xml("Advanced", "Tools for power users") + to_xml() + PAGE_KEYS + chr(10) + chr(9) * 2 + "</page>"
+
+def backup_page():
+    EL.clear()
+    img(40, 316, "hd_card_name")
+    txt(72, 334, "NAME", "font_lbl", MUTED)
+    txt(72, 374, "%tw_backup_name%", "font_m", TEXT)
+    noadb = [("tw_enable_adb_backup", "1", "!=")]
+    btn(40, 316, "hd_hit_name", [A("set", "tw_fileexists=0"), A("page", "backupname1")], c=noadb)
+    for i, (lab, ax, c) in enumerate((("Select storage", [A("set", "tw_back=backup"), A("overlay", "select_storage")], noadb),
+                                      ("Refresh sizes", [A("refreshsizes"), A("page", "backup")], None),
+                                      ("Encrypt", [A("set", "tw_password_not_match=0"), A("page", "backupencryption")], [("tw_include_encrypted_backup", "1"), ("tw_enable_adb_backup", "1", "!=")]))):
+        btn(40 + i * 340, 1690, X.bake(lab, "out", None, 320, 104), ax, c=c)
+    body = to_xml()
+    NL = chr(10) + chr(9) * 3
+    multi = ('<action><conditions><condition var1="tw_is_fbe" var2="1"/><condition var1="tw_all_users_decrypted" var2="0"/><condition var1="tw_multiuser_warning_accepted" op="!=" var2="1"/></conditions>'
+             '<actions><action function="set">tw_multiuser_warning_destination=backup</action><action function="page">multiuser_warning</action></actions></action>')
+    plist = ('<partitionlist><placement x="40" y="470" w="1000" h="1190"/><text>Select partitions to back up</text><data name="tw_backup_list"/><listtype name="backup"/></partitionlist>')
+    slider = '<slider><text>{@swipe_backup=Swipe to Backup}</text><action function="page">backup_run</action></slider>'
+    return ('<page name="backup">' + NL + multi + NL + head_xml("Backup", "{@storage_hdr=Storage: %tw_storage_display_name% (%tw_storage_free_size% MB)}") +
+            body + NL + plist + NL + slider + PAGE_KEYS + chr(10) + chr(9) * 2 + "</page>")
+
+def slideout_page():
+    EL.clear()
+    fill(0, 0, W, H, BG)
+    fill(0, 0, W, 84, STATUS)
+    txt(40, 20, "%tw_time%", "font_xs", MUTED)
+    img(872, 28, "hd_batt"); txt(928, 20, "%tw_battery%", "font_xs", MUTED)
+    img(40, 120, "hd_mark")
+    txt(160, 112, "CONSOLE", "font_brand", TEXT)
+    txt(160, 172, "Live recovery output", "font_xs", MUTED)
+    fill(0, 252, W, 2, LINE)
+    img(40, 290, "hd_con_big")
+    btn(40, 1900, X.bake("Close", "pri", None, 1000, 116, 46, "hd_w_"), [A("overlay")])
+    body = to_xml()
+    NL = chr(10) + chr(9) * 3
+    idx = body.index("</image>", body.index("hd_con_big")) + len("</image>")
+    body = body[:idx] + NL + '<console><placement x="68" y="314" w="944" h="1512"/></console>' + body[idx:]
+    return ('<page name="slideout">' + NL + body + NL + '<action><touch key="power"/><action function="togglebacklight"/></action>' + NL +
+            '<action><touch key="back"/><action function="overlay"/></action>' + chr(10) + chr(9) * 2 + "</page>")
+
+def swap_page(s, name, new):
+    s2, n = re.subn(r'<page name="%s">.*?</page>' % name, lambda m: new, s, count=1, flags=re.S)
+    assert n == 1, name
+    return s2
 
 def patch_splash():
     p = os.path.join(THEME, "splash.xml"); s = open(p, encoding="utf-8").read()
-    if "<animation>" not in s: return
-    a = s.index("<animation>"); b = s.index("</animation>") + len("</animation>")
-    s = s[:a] + '<image><image resource="splashlogo"/><placement x="540" y="1040" placement="4"/></image>' + s[b:]
+    anim = '<animation><placement x="290" y="850"/><resource name="hdsplash"/><speed fps="20" render="1"/><loop frame="25"/></animation>'
+    s = re.sub(r'<animation>.*?</animation>', lambda m: anim, s, flags=re.S)
+    s = re.sub(r'<image>\s*<image resource="splashlogo"/>.*?</image>', lambda m: anim, s, flags=re.S)
     open(p, "w", encoding="utf-8", newline="\n").write(s)
 
 def dec_overlay():
@@ -384,6 +454,9 @@ def patch():
     s2 = s2.replace("</pages>", "\t" + ota_page() + "\n\t" + X.slot_pages(lambda: stx) + "\n\t</pages>", 1)
     s2, n = re.subn(r'<page name="main">.*?</page>', lambda m: INTRO_PAGES, s2, count=1, flags=re.S)
     assert n == 1
+    s2 = swap_page(s2, "advanced", adv_page())
+    s2 = swap_page(s2, "backup", backup_page())
+    s2 = swap_page(s2, "slideout", slideout_page())
     # centred brand mark on the unlock pages
     for pg in ("decrypt", "decrypt_pin", "decrypt_pattern", "trydecrypt"):
         m = re.search(r'<page name="%s">.*?</page>' % pg, s2, flags=re.S)

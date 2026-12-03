@@ -144,6 +144,9 @@
 		<image name="hd_w_out_cancel" filename="hd_w_out_cancel"/>
 		<image name="hd_w_pri_switch_to_slot_a" filename="hd_w_pri_switch_to_slot_a"/>
 		<image name="hd_w_pri_switch_to_slot_b" filename="hd_w_pri_switch_to_slot_b"/>
+		<image name="hd_card_name" filename="hd_card_name"/>
+		<image name="hd_con_big" filename="hd_con_big"/>
+		<image name="hd_hit_name" filename="hd_hit_name"/>
 		<image name="logo" filename="logo" retainaspect="1"/>
 		<image name="main_button" filename="main_button"/>
 		<image name="main_button_half_height" filename="main_button_half_height"/>

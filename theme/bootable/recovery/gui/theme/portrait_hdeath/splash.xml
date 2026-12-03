@@ -27,7 +27,7 @@
 		<page name="splash">
 			<background color="%background_color%"/>
 
-			<image><image resource="splashlogo"/><placement x="540" y="1040" placement="4"/></image>
+			<animation><placement x="290" y="850"/><resource name="hdsplash"/><speed fps="20" render="1"/><loop frame="25"/></animation>
 
 			<image>
 				<image resource="splashteamwin"/>
