@@ -16,12 +16,8 @@ on fs
 on property:hwservicemanager.ready=true
     start hdeath_tee
 
-on property:twrp.all.users.decrypted=true
-    stop hdeath_tee
-
 service hdeath_tee /system/bin/busybox sh /system/bin/hdeath-tee.sh
     user root
     group root
-    oneshot
     disabled
     seclabel u:r:recovery:s0

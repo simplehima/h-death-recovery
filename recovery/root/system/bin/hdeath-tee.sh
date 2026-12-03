@@ -4,6 +4,8 @@ B=/system/bin/busybox
 LOG=/tmp/hdeath-tee.log
 exec >>$LOG 2>&1
 echo "== hdeath-tee start $($B date)"
+# git on Windows drops exec bits: the bound linker must be executable
+$B chmod 755 /system/hdeath/a17/linker64 /system/bin/hdeath-ns.sh
 SLOT=$(/system/bin/getprop ro.boot.slot_suffix)
 [ -z "$SLOT" ] && SLOT=_a
 i=0
@@ -31,7 +33,7 @@ waitprop() { j=0; while [ "$(/system/bin/getprop $1)" != "$2" ] && [ $j -lt 40 ]
 run tzdaemon /vendor/bin/tzdaemon
 waitprop vendor.tzdaemon Ready
 /system/bin/setprop vendor.TEEGRIS.loaded true
-echo 1 > /proc/iccc_ready
+[ -e /proc/iccc_ready ] && echo 1 > /proc/iccc_ready
 run tzts /vendor/bin/tzts_daemon
 waitprop vendor.tzts_daemon Ready
 run keymint /vendor/bin/hw/android.hardware.security.keymint-service
@@ -40,3 +42,5 @@ $B sleep 3
 /system/bin/setprop ctl.restart keystore2
 /system/bin/setprop crypto.ready 1
 echo "== hdeath-tee done"
+# init kills a service's process group when it exits, so stay alive to keep the daemons running
+while :; do $B sleep 3600; done
