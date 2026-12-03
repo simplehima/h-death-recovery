@@ -124,6 +124,7 @@ def _ring_images():
     return out
 
 TEMPLATE_PROGRESS = _j('<template name="progress_bar">', *(_ring_images() + [
+    '<progressbar><placement x="0" y="0"/><resource empty="hd_hit_96" full="hd_hit_96"/><data name="ui_progress"/></progressbar>',
     '<text color="%text_color%"><font resource="font_xl"/><placement x="540" y="525" placement="5"/><text>%ui_progress%%</text></text>',
     '</template>']))
 

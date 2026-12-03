@@ -11,9 +11,28 @@ Support group: https://t.me/GalaxyA55Global
 
 ## Screenshots
 
-Design previews rendered from the same layout data that generates the TWRP theme: Home, Flash (with a staged update), Tools, Reboot and the Updates page.
+These are mock-ups, not photos of the phone. They are composed from the theme's own images, fonts and layout numbers, so positions and artwork match the build.
+
+Home, Flash, Backup and Tools tabs:
 
 ![Map home, Flash, Backup and Tools tabs](docs/screenshots/map_sheet.png)
+
+Wipe, confirm, install progress and install result, with the new swipe slider:
+
+![Wipe, confirm, install progress and result pages](docs/screenshots/pages_sheet.png)
+
+## Download
+
+Get the files from the [latest release](https://github.com/simplehima/h-death-recovery/releases/latest):
+
+| File | Use |
+|---|---|
+| `H-Death_Recovery_v2.4_odin.tar` | Odin: put it in the **AP** slot (Auto Reboot off), flash, then boot straight into recovery with Power + Volume Up |
+| `H-Death_Recovery_v2.4_installer.zip` | Flash from an already installed TWRP or H-Death Recovery. It checks the image hash, writes both vendor_boot slots and reads them back |
+| `H-Death_Recovery_v2.4_vendor_boot.img` | Raw image for `fastboot flash vendor_boot` or `dd` |
+| `SHA256SUMS.txt` | Hashes of the three files |
+
+An unlocked bootloader is required. Back up first.
 
 ## Status
 
@@ -31,7 +50,7 @@ Back up before using any build. Decrypt depends on your device keeping its TEE s
 
 ## UI
 
-The theme is called `portrait_hdeath`. It is a partition map: the home tab lists partitions with their live state (locked, mounted, protected), tapping one shows its actions, and the slot A/B switch sits at the top. Home, Flash, Backup, Tools and Reboot tabs sit in a bottom bar, with an Install button always in reach. The Updates row on the Flash tab appears only when the ROM updater has staged an update. The Reboot tab has four tiles, each asking for a swipe to confirm. The Tools tab adds copy log, fix contexts, screenshot and reload theme. The boot logo is a 48 frame animation.
+The theme is called `portrait_hdeath`. It is a partition map: the home tab lists partitions with their live state (locked, mounted, protected), tapping one shows its actions, and the slot A/B switch sits at the top. Home, Flash, Backup, Tools and Reboot tabs sit in a bottom bar, with an Install button always in reach. The Updates row on the Flash tab appears only when the ROM updater has staged an update. The Reboot tab has four tiles, each asking for a swipe to confirm. The Tools tab adds copy log, fix contexts, screenshot and reload theme. Install, Wipe, Backup and Restore share the same cards, round list frames and a swipe slider with a filled track. Zip installs show a progress ring with a live percentage, and a green check or red cross when they finish. The boot logo is a 48 frame animation.
 
 The theme files live in `theme/` and install into a TWRP tree with `theme/install_theme.sh`. `BoardConfig.mk` sets `TW_THEME := portrait_hdeath`. The generators (layout, icons, splash, banner) are in `docs/ui-tools/`. Run `build_map.py` to regenerate the theme XML and previews.
 

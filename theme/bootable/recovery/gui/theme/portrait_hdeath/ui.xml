@@ -151,6 +151,72 @@
 		<image name="hd_b_out_refresh_sizes" filename="hd_b_out_refresh_sizes"/>
 		<image name="hd_b_out_select_storage" filename="hd_b_out_select_storage"/>
 		<image name="hd_w_pri_close" filename="hd_w_pri_close"/>
+		<image name="hd_cd_1008x520_11141C" filename="hd_cd_1008x520_11141C"/>
+		<image name="hd_cd_1008x540_11141C" filename="hd_cd_1008x540_11141C"/>
+		<image name="hd_cd_1008x600_11141C" filename="hd_cd_1008x600_11141C"/>
+		<image name="hd_fr_1000x1190" filename="hd_fr_1000x1190"/>
+		<image name="hd_fr_1008x1258" filename="hd_fr_1008x1258"/>
+		<image name="hd_fr_1008x1332" filename="hd_fr_1008x1332"/>
+		<image name="hd_fr_1008x1591" filename="hd_fr_1008x1591"/>
+		<image name="hd_fr_1008x629" filename="hd_fr_1008x629"/>
+		<image name="hd_fr_1008x962" filename="hd_fr_1008x962"/>
+		<image name="hd_fr_1008x990" filename="hd_fr_1008x990"/>
+		<image name="hd_g_dng_clear_zip_queue" filename="hd_g_dng_clear_zip_queue"/>
+		<image name="hd_g_dng_delete" filename="hd_g_dng_delete"/>
+		<image name="hd_g_dng_delete_backup" filename="hd_g_dng_delete_backup"/>
+		<image name="hd_g_dng_format_data" filename="hd_g_dng_format_data"/>
+		<image name="hd_g_dng_wipe_cache_dalvik" filename="hd_g_dng_wipe_cache_dalvik"/>
+		<image name="hd_g_dng_wipe_dalvik" filename="hd_g_dng_wipe_dalvik"/>
+		<image name="hd_g_dng_wipe_encryption" filename="hd_g_dng_wipe_encryption"/>
+		<image name="hd_g_out_add_more_zips" filename="hd_g_out_add_more_zips"/>
+		<image name="hd_g_out_advanced_wipe" filename="hd_g_out_advanced_wipe"/>
+		<image name="hd_g_out_append_date" filename="hd_g_out_append_date"/>
+		<image name="hd_g_out_back" filename="hd_g_out_back"/>
+		<image name="hd_g_out_cancel" filename="hd_g_out_cancel"/>
+		<image name="hd_g_out_change_file_system" filename="hd_g_out_change_file_system"/>
+		<image name="hd_g_out_chmod" filename="hd_g_out_chmod"/>
+		<image name="hd_g_out_chmod_755" filename="hd_g_out_chmod_755"/>
+		<image name="hd_g_out_copy_file" filename="hd_g_out_copy_file"/>
+		<image name="hd_g_out_copy_folder" filename="hd_g_out_copy_folder"/>
+		<image name="hd_g_out_decrypt_data" filename="hd_g_out_decrypt_data"/>
+		<image name="hd_g_out_decrypt_users" filename="hd_g_out_decrypt_users"/>
+		<image name="hd_g_out_disable_mtp" filename="hd_g_out_disable_mtp"/>
+		<image name="hd_g_out_do_not_install" filename="hd_g_out_do_not_install"/>
+		<image name="hd_g_out_edit_file" filename="hd_g_out_edit_file"/>
+		<image name="hd_g_out_enable_adb" filename="hd_g_out_enable_adb"/>
+		<image name="hd_g_out_enable_fastboot" filename="hd_g_out_enable_fastboot"/>
+		<image name="hd_g_out_enable_mtp" filename="hd_g_out_enable_mtp"/>
+		<image name="hd_g_out_exfat" filename="hd_g_out_exfat"/>
+		<image name="hd_g_out_ext2" filename="hd_g_out_ext2"/>
+		<image name="hd_g_out_ext3" filename="hd_g_out_ext3"/>
+		<image name="hd_g_out_ext4" filename="hd_g_out_ext4"/>
+		<image name="hd_g_out_f2fs" filename="hd_g_out_f2fs"/>
+		<image name="hd_g_out_fat" filename="hd_g_out_fat"/>
+		<image name="hd_g_out_install_image" filename="hd_g_out_install_image"/>
+		<image name="hd_g_out_install_zip" filename="hd_g_out_install_zip"/>
+		<image name="hd_g_out_keep_read_only" filename="hd_g_out_keep_read_only"/>
+		<image name="hd_g_out_mount_usb_storage" filename="hd_g_out_mount_usb_storage"/>
+		<image name="hd_g_out_move" filename="hd_g_out_move"/>
+		<image name="hd_g_out_ok" filename="hd_g_out_ok"/>
+		<image name="hd_g_out_open_terminal_here" filename="hd_g_out_open_terminal_here"/>
+		<image name="hd_g_out_rename_file" filename="hd_g_out_rename_file"/>
+		<image name="hd_g_out_rename_folder" filename="hd_g_out_rename_folder"/>
+		<image name="hd_g_out_repair_file_system" filename="hd_g_out_repair_file_system"/>
+		<image name="hd_g_out_repair_or_change_file_system" filename="hd_g_out_repair_or_change_file_system"/>
+		<image name="hd_g_out_resize_file_system" filename="hd_g_out_resize_file_system"/>
+		<image name="hd_g_out_restore_defaults" filename="hd_g_out_restore_defaults"/>
+		<image name="hd_g_out_select_language" filename="hd_g_out_select_language"/>
+		<image name="hd_g_out_select_storage" filename="hd_g_out_select_storage"/>
+		<image name="hd_g_out_set_language" filename="hd_g_out_set_language"/>
+		<image name="hd_g_out_slot_a" filename="hd_g_out_slot_a"/>
+		<image name="hd_g_out_slot_b" filename="hd_g_out_slot_b"/>
+		<image name="hd_g_out_unmount" filename="hd_g_out_unmount"/>
+		<image name="hd_g_pri_reboot" filename="hd_g_pri_reboot"/>
+		<image name="hd_g_pri_reboot_system" filename="hd_g_pri_reboot_system"/>
+		<image name="hd_res_fail" filename="hd_res_fail"/>
+		<image name="hd_res_ok" filename="hd_res_ok"/>
+		<image name="hd_cd_1008x330_11141C" filename="hd_cd_1008x330_11141C"/>
+		<image name="hd_cd_1008x560_11141C" filename="hd_cd_1008x560_11141C"/>
 		<image name="logo" filename="logo" retainaspect="1"/>
 		<image name="main_button" filename="main_button"/>
 		<image name="main_button_half_height" filename="main_button_half_height"/>
@@ -428,6 +494,7 @@
 			<image><condition var1="ui_progress" op="&gt;=" var2="90"/><condition var1="ui_progress" op="&lt;" var2="95"/><image resource="hd_ring_18"/><placement x="280" y="330"/></image>
 			<image><condition var1="ui_progress" op="&gt;=" var2="95"/><condition var1="ui_progress" op="&lt;" var2="100"/><image resource="hd_ring_19"/><placement x="280" y="330"/></image>
 			<image><condition var1="ui_progress" op="&gt;=" var2="100"/><image resource="hd_ring_20"/><placement x="280" y="330"/></image>
+			<progressbar><placement x="0" y="0"/><resource empty="hd_hit_96" full="hd_hit_96"/><data name="ui_progress"/></progressbar>
 			<text color="%text_color%"><font resource="font_xl"/><placement x="540" y="525" placement="5"/><text>%ui_progress%%</text></text>
 			</template>
 

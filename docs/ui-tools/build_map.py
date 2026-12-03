@@ -17,7 +17,9 @@ sys.argv = [sys.argv[0], IMG]          # gen_assets reads OUT from argv
 sys.path.insert(0, HERE)
 import gen_assets as G
 import hd_extra as X
+import stock_extra as S
 X.init(G, IMG, FONTS)
+S.init(sys.modules[__name__])
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1080, 2248
@@ -156,6 +158,7 @@ def gen_assets2():
     I2 = G.Ico(d, 0, 0, 160, G.hx("FFFFFF"), 6); I2.line([(34, 30), (34, 70)]); I2.line([(66, 30), (66, 70)]); I2.line([(34, 50), (66, 50)])
     G.done(im, 160, 160, "hd_mark_big")
     X.gen_all()
+    S.gen_assets()
 
 KIND_SUF = {"pri": "w", "out": "b", "dng": "r"}
 def abtn(x, y, lab, kind, ax, ic, c=None):
@@ -430,6 +433,7 @@ def dec_overlay():
 def patch():
     build_page(); ota_page(); adv_page(); backup_page(); slideout_page()   # bake every button image before images are registered
     EL.clear(); status_bar(); X.slot_pages(lambda: to_xml())
+    S.restyle(open(os.path.join(ROOT, "common", "portrait.xml"), encoding="utf-8").read())   # bake its images too
     p = os.path.join(THEME, "ui.xml"); s = open(p, encoding="utf-8").read()
     s = X.patch_templates(s)
     if "font_brand" not in s:
@@ -446,7 +450,7 @@ def patch():
     if 'name="hd_intro_done"' not in s:
         s = s.replace('<variable name="hd_tab" value="0"/>', '<variable name="hd_tab" value="0"/>\n\t\t<variable name="hd_intro_done" value="0"/>', 1)
     open(p, "w", encoding="utf-8", newline="\n").write(s)
-    p = os.path.join(ROOT, "common", "portrait.xml"); s = open(p, encoding="utf-8").read()
+    p = os.path.join(ROOT, "common", "portrait.xml"); s = S.restyle(open(p, encoding="utf-8").read())
     page = '<page name="main2">\n\t\t\t' + build_page() + '\n\t\t</page>'
     s2, n = re.subn(r'<page name="main2">.*?</page>', lambda m: page, s, count=1, flags=re.S)
     assert n == 1
