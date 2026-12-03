@@ -34,6 +34,10 @@ Get the files from the [latest release](https://github.com/simplehima/h-death-re
 
 An unlocked bootloader is required. Back up first.
 
+## Disclaimer
+
+Flashing recoveries, firmware and bootloaders can permanently brick a phone, erase data, trip Knox and void the warranty. You use everything in this repository at your own risk. The authors and contributors of H-Death Recovery and DeathUI are not responsible for any hardbrick, bootloop, data loss, damaged hardware or other harm. Back up first and read every step before you start.
+
 ## Status
 
 | Feature | State |
@@ -56,7 +60,7 @@ The theme files live in `theme/` and install into a TWRP tree with `theme/instal
 
 ## OTA
 
-Recovery builds are published on the A55X OTA platform under the device name `a55x-recovery`. The Updates screen checks, downloads, verifies and flashes. The flashable zip comes from `tools/make-ota-zip.py` and is registered with `tools/publish-recovery.sh`. Full contract: [docs/OTA.md](docs/OTA.md). Setting up the ported ROM so Settings checks for updates: [OTA on the ported ROM](docs/wiki/OTA-on-the-ported-ROM.md).
+Recovery builds are published on the A55X OTA platform under the device name `a55x-recovery`. The Updates screen checks, downloads, verifies and flashes. The flashable zip comes from `tools/make-ota-zip.py` and is registered with `tools/publish-recovery.sh`. Full contract: [docs/OTA.md](docs/OTA.md). Setting up the ported ROM so Settings checks for updates: [OTA on the ported ROM](docs/wiki/OTA-on-the-ported-ROM.md). Moving stock firmware from BYH4 to BYI4: [BYH4 to BYI4 OTA](docs/wiki/BYH4-to-BYI4-OTA.md).
 
 ## Why not plain TWRP
 

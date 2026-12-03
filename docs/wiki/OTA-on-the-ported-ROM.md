@@ -2,6 +2,8 @@
 
 This page explains how to make the ROM's **Settings → Software update** check for updates, download them, and install them, optionally through H-Death Recovery.
 
+**Risk:** flashing can hardbrick a phone. We are not responsible for any hardbrick, data loss or other damage. See the full disclaimer in [BYH4 to BYI4 OTA](BYH4-to-BYI4-OTA.md).
+
 Status labels used below: **Verified** means tested on the phone. **Reference** means the steps follow the documented LineageOS and AOSP behaviour but have not been run on this ROM. **Untested** means it may not work as written.
 
 ## Two update paths
@@ -130,3 +132,5 @@ Keep the ingest token in your shell environment or a secrets store. Never commit
 | Stuck in the console | Tap **Close** at the bottom, tap the title bar, or press back. |
 
 Support: https://t.me/GalaxyA55Global
+
+Stock firmware update (BYH4 to BYI4): [BYH4 to BYI4 OTA](BYH4-to-BYI4-OTA.md)
