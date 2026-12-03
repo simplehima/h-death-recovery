@@ -147,6 +147,10 @@
 		<image name="hd_card_name" filename="hd_card_name"/>
 		<image name="hd_con_big" filename="hd_con_big"/>
 		<image name="hd_hit_name" filename="hd_hit_name"/>
+		<image name="hd_b_out_encrypt" filename="hd_b_out_encrypt"/>
+		<image name="hd_b_out_refresh_sizes" filename="hd_b_out_refresh_sizes"/>
+		<image name="hd_b_out_select_storage" filename="hd_b_out_select_storage"/>
+		<image name="hd_w_pri_close" filename="hd_w_pri_close"/>
 		<image name="logo" filename="logo" retainaspect="1"/>
 		<image name="main_button" filename="main_button"/>
 		<image name="main_button_half_height" filename="main_button_half_height"/>

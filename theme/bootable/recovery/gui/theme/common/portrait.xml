@@ -5434,6 +5434,9 @@
 			<image><image resource="hd_mark"/><placement x="40" y="120"/></image>
 			<text color="#ECEFF6"><font resource="font_brand"/><placement x="160" y="112"/><text>CONSOLE</text></text>
 			<text color="#8D96AA"><font resource="font_xs"/><placement x="160" y="172"/><text>Live recovery output</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="1040" y="120" placement="1"/><text>Tap here to close</text></text>
+			<button><placement x="0" y="0"/><image resource="hd_hit_status"/><actions><action function="overlay"></action></actions></button>
+			<button><placement x="0" y="84"/><image resource="hd_hit_note"/><actions><action function="overlay"></action></actions></button>
 			<fill color="#222735"><placement x="0" y="252" w="1080" h="2"/></fill>
 			<image><image resource="hd_con_big"/><placement x="40" y="290"/></image>
 			<console><placement x="68" y="314" w="944" h="1512"/></console>

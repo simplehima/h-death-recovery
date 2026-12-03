@@ -397,6 +397,8 @@ def slideout_page():
     img(40, 120, "hd_mark")
     txt(160, 112, "CONSOLE", "font_brand", TEXT)
     txt(160, 172, "Live recovery output", "font_xs", MUTED)
+    txt(1040, 120, "Tap here to close", "font_xs", MUTED, place=1)
+    btn(0, 0, "hd_hit_status", [A("overlay")], hl=False); btn(0, 84, "hd_hit_note", [A("overlay")], hl=False)
     fill(0, 252, W, 2, LINE)
     img(40, 290, "hd_con_big")
     btn(40, 1900, X.bake("Close", "pri", None, 1000, 116, 46, "hd_w_"), [A("overlay")])
@@ -426,7 +428,8 @@ def dec_overlay():
             '<text color="%text_muted%"><font resource="font_xs"/><placement x="540" y="256" placement="5"/><text>Unlock data</text></text>' + chr(10) + chr(9) * 2)
 
 def patch():
-    build_page(); ota_page()
+    build_page(); ota_page(); adv_page(); backup_page(); slideout_page()   # bake every button image before images are registered
+    EL.clear(); status_bar(); X.slot_pages(lambda: to_xml())
     p = os.path.join(THEME, "ui.xml"); s = open(p, encoding="utf-8").read()
     s = X.patch_templates(s)
     if "font_brand" not in s:
