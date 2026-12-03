@@ -38,7 +38,11 @@ run tzts /vendor/bin/tzts_daemon
 waitprop vendor.tzts_daemon Ready
 run keymint /vendor/bin/hw/android.hardware.security.keymint-service
 run gatekeeper /vendor/bin/hw/android.hardware.gatekeeper-service
+$B mkdir -p /tmp/hgk
+/system/bin/setprop ctl.start hdeath_hermes
 $B sleep 3
+/system/bin/setprop ctl.start hdeath_weaver
+$B sleep 2
 /system/bin/setprop ctl.restart keystore2
 /system/bin/setprop crypto.ready 1
 echo "== hdeath-tee done"

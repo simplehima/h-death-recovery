@@ -50,3 +50,7 @@ PRODUCT_SHIPPING_API_LEVEL := 32
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
+
+# H-Death: HIDL->AIDL weaver bridge for TWRP decrypt
+TARGET_RECOVERY_DEVICE_MODULES += hdeath-weaver-shim android.hardware.weaver-V1-ndk_platform
+PRODUCT_PACKAGES += hdeath-weaver-shim

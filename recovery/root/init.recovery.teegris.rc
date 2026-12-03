@@ -21,3 +21,17 @@ service hdeath_tee /system/bin/busybox sh /system/bin/hdeath-tee.sh
     group root
     disabled
     seclabel u:r:recovery:s0
+
+# Weaver: vendor hermesd serves AIDL IWeaver; the shim re-exports it as HIDL weaver@1.0 for TWRP
+service hdeath_hermes /system/bin/busybox unshare -m /system/bin/busybox sh /system/bin/hdeath-ns.sh /vendor/bin/hermesd /tmp/hgk
+    user root
+    group root
+    socket hermes_secnvm stream 660 root root
+    disabled
+    seclabel u:r:recovery:s0
+
+service hdeath_weaver /system/bin/hdeath-weaver-shim
+    user root
+    group root
+    disabled
+    seclabel u:r:recovery:s0
