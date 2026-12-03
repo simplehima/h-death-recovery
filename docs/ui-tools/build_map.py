@@ -85,7 +85,10 @@ EL = []
 def el(kind, **k): EL.append((kind, k))
 
 def cond_xml(c):
-    return "".join('<condition var1="%s" var2="%s"/>' % (a, b) for a, b in (c or []))
+    out = ""
+    for t in (c or []):
+        out += '<condition var1="%s" var2="%s"/>' % (t[0], t[1]) if len(t) == 2 else '<condition var1="%s" op="%s" var2="%s"/>' % (t[0], t[2], t[1])
+    return out
 
 def fill(x, y, w, h, color, c=None): el("fill", x=x, y=y, w=w, h=h, color=color, c=c)
 def img(x, y, res, c=None): el("img", x=x, y=y, res=res, c=c)
@@ -121,44 +124,106 @@ PARTS = [  # name, suffix?, desc, state(text, color), fs, actions[(label, kind, 
     ("metadata", 0, "dm-default-key", ("ok", MUTED), "ext4"),
     ("efs", 0, "sec_efs, IMEI and Wi-Fi", ("protected", BRIGHT), "ext4"),
 ]
-INST_ZIP = [A("queueclear"), A("set", "tw_selectimage=0"), A("page", "install")]
-INST_IMG = [A("queueclear"), A("set", "tw_selectimage=1"), A("page", "install")]
-PA = {
-    0: [("Flash image", "pri", INST_IMG), ("Back up", "out", [A("page", "backup")])],
-    1: [("Flash image", "pri", INST_IMG), ("Back up", "out", [A("page", "backup")])],
-    2: [("Flash ROM", "pri", INST_ZIP), ("Back up", "out", [A("page", "backup")]), ("Mount", "out", [A("page", "mount")])],
-    3: [("Back up", "out", [A("page", "backup")]), ("Mount", "out", [A("page", "mount")])],
-    5: [("Mount", "out", [A("page", "mount")])],
-    6: [("Back up EFS", "pri", [A("page", "backup")])],
-}
-ROWS = {  # tab -> [(kind, ...)]
-    1: [("row", "backup", "Updates", "H-Death OTA: check, download, flash", [A("page", "hd_ota")]), ("row", "install", "Install zip", "ROM, Magisk, KernelSU", INST_ZIP), ("row", "folder", "Install image", "boot, vendor_boot, vbmeta", INST_IMG), ("row", "console", "ADB sideload", "from a PC over USB", [A("page", "sideload")])],
-    2: [("row", "backup", "Create backup", "choose partitions", [A("page", "backup")]), ("row", "restore", "Restore", "pick a saved backup", [A("page", "restore")])],
-    3: [("lbl", "TOOLS"), ("row", "console", "Terminal", "root shell", [A("page", "terminalcommand")]), ("row", "folder", "File manager", "", [A("page", "filemanagerlist")]),
-        ("row", "mount", "Mount", "system, vendor, data", [A("page", "mount")]), ("row", "settings", "Settings", "haptics, display, time", [A("page", "settings")]),
-        ("row", "advanced", "Advanced", "log copy, partitions", [A("page", "advanced")]), ("lbl", "DANGER"), ("row", "wipe_red", "Wipe", "cache, data, internal", [A("page", "wipe")])],
-}
-def T(n): return [("hd_tab", str(n))]
+UPDF = "/sdcard/H-Death/ota/update.json"
+NAVY = "#141821"
+OPEN_UPD = [("fileexists", UPDF)]
+NO_UPD = [("fileexists", UPDF, "!=")]
 
-SHOT = chr(10)+chr(9)*3+'<action><touch key="power+voldown"/><action function="screenshot"/></action>'
+def gen_assets2():
+    for n, fill, out in (("pri", "8A4BFF", "8A4BFF"), ("out", "141821", "2A3144"), ("dng", "1A1218", "7A2F3C")):
+        im, d = G.canvas(300, 104); G.rr(d, (0, 0, 300, 104), 26, fill=G.hx(fill), outline=G.hx(out), width=2); G.done(im, 300, 104, "hd_act_" + n)
+        im, d = G.canvas(1000, 116); G.rr(d, (0, 0, 1000, 116), 30, fill=G.hx(fill), outline=G.hx(out), width=2); G.done(im, 1000, 116, "hd_wide_" + n)
+    for ic in ("install", "backup", "lock", "mount", "folder", "wipe", "restore"):
+        for suf, col in (("w", "FFFFFF"), ("b", "B48CFF"), ("r", "FF4D6A")):
+            save(G.icon_img(ic, 40, G.hx(col), 7), "hd_ai_%s_%s" % (ic, suf))
+    for ic in ("mount", "install", "backup", "advanced", "reboot"):
+        save(G.icon_img(ic, 58, G.hx("8D96AA"), 7), "hd_tab_%s_off" % ic)
+        save(G.icon_img(ic, 58, G.hx("ECEFF6"), 7), "hd_tab_%s_on" % ic)
+    im, d = G.canvas(128, 64); G.rr(d, (0, 0, 128, 64), 32, fill=G.hx("2E1F5C")); G.done(im, 128, 64, "hd_tab_pill")
+    solid(216, 176, "hd_tab_hit")
+    save(G.icon_img("back", 56, G.hx("ECEFF6"), 8), "hd_back")
+    TW, TH = 488, 290
+    for key, icon, tint, fg, border in (("system", "home", "261A4B", "B48CFF", "262D3E"), ("recovery", "restore", "261A4B", "B48CFF", "262D3E"),
+                                         ("download", "arrow_d", "261A4B", "B48CFF", "262D3E"), ("poweroff", "reboot", "3F1C28", "FF4D6A", "5A2634")):
+        im, d = G.canvas(TW, TH); G.rr(d, (0, 0, TW, TH), 34, fill=G.hx("11141C"), outline=G.hx(border), width=2)
+        G.rr(d, (28, 28, 132, 132), 28, fill=G.hx(tint)); G.draw_icon(icon, G.Ico(d, 52, 52, 56, G.hx(fg), 8)); G.done(im, TW, TH, "hd_rb_" + key)
+    im, d = G.canvas(1000, 330); G.rr(d, (0, 0, 1000, 330), 34, fill=G.hx("11141C"), outline=G.hx("262D3E"), width=2); G.done(im, 1000, 330, "hd_card_ota")
+    im, d = G.canvas(1000, 700); G.rr(d, (0, 0, 1000, 700), 30, fill=G.hx("06070B"), outline=G.hx("222735"), width=2); G.done(im, 1000, 700, "hd_con_box")
+    im, d = G.canvas(160, 160)
+    I = G.Ico(d, 0, 0, 160, G.hx("B48CFF"), 6); I.line([(50, 6), (88, 28), (88, 72), (50, 94), (12, 72), (12, 28)], close=True)
+    I2 = G.Ico(d, 0, 0, 160, G.hx("FFFFFF"), 6); I2.line([(34, 30), (34, 70)]); I2.line([(66, 30), (66, 70)]); I2.line([(34, 50), (66, 50)])
+    G.done(im, 160, 160, "hd_mark_big")
 
-def build_page():
-    EL.clear()
-    fill(0, 0, W, H, BG)
+KIND_SUF = {"pri": "w", "out": "b", "dng": "r"}
+def abtn(x, y, lab, kind, ax, ic, c=None):
+    btn(x, y, "hd_act_" + kind, ax, c=c)
+    img(x + 30, y + 32, "hd_ai_%s_%s" % (ic, KIND_SUF[kind]), c)
+    txt(x + 174, y + 28, lab, "font_m", "#FFFFFF" if kind == "pri" else (DNG if kind == "dng" else TEXT), place=5, c=c)
+
+def status_bar():
     fill(0, 0, W, 84, STATUS)
     txt(40, 20, "%tw_time%", "font_xs", MUTED)
     img(872, 28, "hd_batt")
     txt(928, 20, "%tw_battery%", "font_xs", MUTED)
     fill(495, 70, 90, 6, LINE)
     btn(0, 0, "hd_hit_status", [A("overlay", "console")], hl=False)
-    # app bar
+
+INST_ZIP = [A("queueclear"), A("set", "tw_selectimage=0"), A("page", "install")]
+INST_IMG = [A("queueclear"), A("set", "tw_selectimage=1"), A("page", "install")]
+PA = {  # part index -> [(label, kind, actions, icon)]
+    0: [("Flash image", "pri", INST_IMG, "install"), ("Back up", "out", [A("page", "backup")], "backup")],
+    1: [("Flash image", "pri", INST_IMG, "install"), ("Back up", "out", [A("page", "backup")], "backup")],
+    2: [("Flash ROM", "pri", INST_ZIP, "install"), ("Back up", "out", [A("page", "backup")], "backup"), ("Mount", "out", [A("page", "mount")], "mount")],
+    3: [("Back up", "out", [A("page", "backup")], "backup"), ("Mount", "out", [A("page", "mount")], "mount")],
+    5: [("Mount", "out", [A("page", "mount")], "mount")],
+    6: [("Back up EFS", "pri", [A("page", "backup")], "backup")],
+}
+def rb(param, t1, text, slider, done):
+    return [A("set", "tw_back=main2"), A("set", "tw_action=reboot"), A("set", "tw_action_param=" + param), A("set", "tw_reboot_param=" + param),
+            A("set", "tw_has_action2=0"), A("set", "tw_text1=" + t1), A("set", "tw_text2="), A("set", "tw_action_text1=" + done),
+            A("set", "tw_complete_text1=" + done), A("set", "tw_slider_text=" + slider), A("page", "confirm_action")]
+REBOOT_TILES = [
+    ("system", "System", "Boot Android", rb("system", "Reboot to system?", "", "Swipe to Reboot", "Rebooting...")),
+    ("recovery", "Recovery", "Restart this recovery", rb("recovery", "Reboot to recovery?", "", "Swipe to Reboot", "Rebooting...")),
+    ("download", "Download", "Odin mode", rb("download", "Reboot to download mode?", "", "Swipe to Reboot", "Rebooting...")),
+    ("poweroff", "Power off", "Shut the phone down", rb("poweroff", "Power off the phone?", "", "Swipe to Power Off", "Turning Off...")),
+]
+UPD_ROW = ("row", "backup", "Update ready", "Staged by the system updater", [A("page", "hd_ota"), A("terminalcommand", "/system/bin/hdeath-ota status")])
+ROWS = {
+    1: [("row", "install", "Install zip", "ROM, Magisk, KernelSU", INST_ZIP), ("row", "folder", "Install image", "boot, vendor_boot, vbmeta", INST_IMG), ("row", "console", "ADB sideload", "from a PC over USB", [A("page", "sideload")])],
+    2: [("row", "backup", "Create backup", "choose partitions", [A("page", "backup")]), ("row", "restore", "Restore", "pick a saved backup", [A("page", "restore")])],
+    3: [("lbl", "TOOLS"), ("row", "console", "Terminal", "root shell", [A("page", "terminalcommand")]), ("row", "folder", "File manager", "browse and edit files", [A("page", "filemanagerlist")]),
+        ("row", "mount", "Mount", "system, vendor, data", [A("page", "mount")]), ("row", "settings", "Settings", "haptics, display, time", [A("page", "settings")]),
+        ("row", "advanced", "Advanced", "partitions, ADB, more", [A("page", "advanced")]),
+        ("lbl", "UTILITIES"), ("row", "file", "Copy log", "save the recovery log to /sdcard", [A("page", "copylog")]), ("row", "lock", "Fix contexts", "restore SELinux labels", [A("page", "fixcontexts")]),
+        ("row", "console", "Screenshot", "saved to Pictures", [A("screenshot")]), ("row", "restore", "Reload theme", "apply theme changes", [A("reload")]),
+        ("lbl", "DANGER"), ("row", "wipe_red", "Wipe", "cache, data, internal", [A("page", "wipe")])],
+}
+def T(n): return [("hd_tab", str(n))]
+
+def emit_rows(t, items, y, c):
+    for it in items:
+        if it[0] == "lbl":
+            txt(40, y + 22, it[1], "font_lbl", MUTED, c=c); y += 72
+        else:
+            _, ic, title, sub, ax = it
+            img(40, y + 44, "hd_ic_" + ic, c)
+            txt(132, y + 24 if sub else y + 46, title, "font_m", DNG if "red" in ic else TEXT, c=c)
+            if sub: txt(132, y + 82, sub, "font_xs", MUTED, c=c)
+            img(1000, y + 50, "hd_chev", c); btn(0, y, "hd_row", ax, c=c); y += 140
+    return y
+
+SHOT = chr(10) + chr(9) * 3 + '<action><touch key="power+voldown"/><action function="screenshot"/></action>'
+
+def build_page():
+    EL.clear()
+    fill(0, 0, W, H, BG)
+    status_bar()
     img(40, 120, "hd_mark")
     txt(160, 112, "H-DEATH", "font_brand", TEXT)
     txt(160, 172, "Recovery 2.4  ·  SM-A556E", "font_xs", MUTED)
-    img(744, 120, "hd_slot_a", [("tw_active_slot", "A")]); img(744, 120, "hd_slot_b", [("tw_active_slot", "B")])
-    btn(744, 120, "hd_hit_slot", [A("setbootslot", "A")], hl=False); btn(840, 120, "hd_hit_slot", [A("setbootslot", "B")], hl=False)
-    btn(952, 120, "hd_pwr", [A("page", "reboot")])
-    # note row
+    img(840, 120, "hd_slot_a", [("tw_active_slot", "A")]); img(840, 120, "hd_slot_b", [("tw_active_slot", "B")])
+    btn(840, 120, "hd_hit_slot", [A("setbootslot", "A")], hl=False); btn(936, 120, "hd_hit_slot", [A("setbootslot", "B")], hl=False)
     fill(0, 252, W, 2, LINE); fill(0, 254, W, 90, SURF)
     fill(0, 342, W, 2, LINE)
     enc = [("tw_is_encrypted", "1")]; dec = [("tw_is_encrypted", "0")]
@@ -187,85 +252,102 @@ def build_page():
             txt(1040, y + 22, "locked", "font_m", DNG, place=1, c=c0 + enc); txt(1040, y + 22, "decrypted", "font_m", OK, place=1, c=c0 + dec)
         txt(1040, y + 82, fs, "font_xs", MUTED, place=1, c=c0)
         btn(0, y, "hd_prow", [A("set", "hd_sel=%d" % i)], c=c0)
-    # action panel
     py = Y0 + 7 * RH + 24
     fill(0, py, W, 2, LINE, T(0))
     for i, (nm, sfx, *_r) in enumerate(PARTS):
-        label = nm + "_%tw_active_slot%" if sfx else nm
-        txt(40, py + 26, "ACTIONS", "font_lbl", MUTED, c=T(0) + [("hd_sel", str(i))])
+        cs = T(0) + [("hd_sel", str(i))]
+        txt(40, py + 26, "ACTIONS", "font_lbl", MUTED, c=cs)
         if sfx:
             for sl in ("A", "B"):
-                txt(240, py + 26, "%s_%s" % (nm, sl.lower()), "font_lbl", BRIGHT, c=T(0) + [("hd_sel", str(i)), ("tw_active_slot", sl)])
+                txt(240, py + 26, "%s_%s" % (nm, sl.lower()), "font_lbl", BRIGHT, c=cs + [("tw_active_slot", sl)])
         else:
-            txt(240, py + 26, nm, "font_lbl", BRIGHT, c=T(0) + [("hd_sel", str(i))])
-        acts = PA.get(i)
+            txt(240, py + 26, nm, "font_lbl", BRIGHT, c=cs)
         if i == 4:
-            btn(40, py + 90, "hd_act_pri", [A("page", "decrypt")], c=T(0) + [("hd_sel", "4")] + enc)
-            txt(190, py + 118, "Decrypt", "font_m", "#FFFFFF", place=5, c=T(0) + [("hd_sel", "4")] + enc)
-            btn(40, py + 90, "hd_act_out", [A("page", "filemanagerlist")], c=T(0) + [("hd_sel", "4")] + dec)
-            txt(190, py + 118, "Browse files", "font_m", TEXT, place=5, c=T(0) + [("hd_sel", "4")] + dec)
-            btn(356, py + 90, "hd_act_out", [A("page", "backup")], c=T(0) + [("hd_sel", "4")])
-            txt(506, py + 118, "Back up", "font_m", TEXT, place=5, c=T(0) + [("hd_sel", "4")])
-            btn(672, py + 90, "hd_act_dng", [A("page", "wipe")], c=T(0) + [("hd_sel", "4")])
-            txt(822, py + 118, "Wipe", "font_m", DNG, place=5, c=T(0) + [("hd_sel", "4")])
+            abtn(40, py + 90, "Decrypt", "pri", [A("page", "decrypt")], "lock", cs + enc)
+            abtn(40, py + 90, "Browse", "out", [A("page", "filemanagerlist")], "folder", cs + dec)
+            abtn(356, py + 90, "Back up", "out", [A("page", "backup")], "backup", cs)
+            abtn(672, py + 90, "Wipe", "dng", [A("page", "wipe")], "wipe", cs)
             continue
-        for j, (lab, kind, ax) in enumerate(acts):
-            x = 40 + j * 316; cc = T(0) + [("hd_sel", str(i))]
-            btn(x, py + 90, "hd_act_" + kind, ax, c=cc)
-            txt(x + 150, py + 118, lab, "font_m", "#FFFFFF" if kind == "pri" else TEXT, place=5, c=cc)
-    # --- tabs 1..3 ---
-    for t, items in ROWS.items():
-        y = Y0
-        for it in items:
-            if it[0] == "lbl":
-                txt(40, y + 22, it[1], "font_lbl", MUTED, c=T(t)); y += 72
-            else:
-                _, ic, title, sub, ax = it
-                img(40, y + 44, "hd_ic_" + ic, T(t))
-                txt(132, y + 24 if sub else y + 46, title, "font_m", DNG if "red" in ic else TEXT, c=T(t))
-                if sub: txt(132, y + 82, sub, "font_xs", MUTED, c=T(t))
-                img(1000, y + 50, "hd_chev", T(t)); btn(0, y, "hd_row", ax, c=T(t)); y += 140
+        for j, (lab, kind, ax, ic) in enumerate(PA[i]):
+            abtn(40 + j * 316, py + 90, lab, kind, ax, ic, cs)
+    # --- tab 1: flash (Updates row only when the system updater staged one) ---
+    y1 = emit_rows(1, [UPD_ROW], Y0, T(1) + OPEN_UPD)
+    emit_rows(1, ROWS[1], y1, T(1) + OPEN_UPD)
+    emit_rows(1, ROWS[1], Y0, T(1) + NO_UPD)
+    for t in (2, 3):
+        emit_rows(t, ROWS[t], Y0, T(t))
+    # --- tab 4: reboot ---
+    txt(40, Y0 + 28, "REBOOT TO", "font_lbl", MUTED, c=T(4))
+    for k, (key, label, sub, ax) in enumerate(REBOOT_TILES):
+        x = 40 + (k % 2) * 512; y = Y0 + 92 + (k // 2) * 322
+        btn(x, y, "hd_rb_" + key, ax, c=T(4))
+        txt(x + 30, y + 160, label, "font_m", DNG if key == "poweroff" else TEXT, c=T(4))
+        txt(x + 30, y + 218, sub, "font_xs", MUTED, c=T(4))
+    txt(40, Y0 + 92 + 2 * 322 + 14, "Every reboot asks for a swipe to confirm.", "font_xs", MUTED, c=T(4))
     # --- fab ---
     for t in (0, 1, 2):
         btn(740, 1892, "hd_fab", INST_ZIP, c=T(t), hl=False)
     # --- tab bar ---
     fill(0, 2072, W, 176, NAV); fill(0, 2072, W, 2, LINE)
-    names = [("mount", "MAP"), ("install", "FLASH"), ("backup", "BACKUP"), ("advanced", "TOOLS")]
+    names = [("mount", "HOME"), ("install", "FLASH"), ("backup", "BACKUP"), ("advanced", "TOOLS"), ("reboot", "REBOOT")]
     for i, (ic, lab) in enumerate(names):
-        cx = 135 + 270 * i
-        fill(270 * i, 2070, 270, 6, ACC, T(i))
-        img(cx - 29, 2092, "hd_tab_%s_on" % ic, T(i))
-        for j in range(4):
-            if j != i: img(cx - 29, 2092, "hd_tab_%s_off" % ic, T(j))
-        txt(cx, 2158, lab, "font_xs", BRIGHT, place=5, c=T(i))
-        for j in range(4):
-            if j != i: txt(cx, 2158, lab, "font_xs", MUTED, place=5, c=T(j))
-        btn(270 * i, 2072, "hd_tab_hit", [A("set", "hd_tab=%d" % i)], hl=False)
+        cx = 108 + 216 * i
+        img(cx - 64, 2092, "hd_tab_pill", T(i))
+        img(cx - 29, 2095, "hd_tab_%s_on" % ic, T(i))
+        for j in range(5):
+            if j != i: img(cx - 29, 2095, "hd_tab_%s_off" % ic, T(j))
+        txt(cx, 2170, lab, "font_xs", TEXT, place=5, c=T(i))
+        for j in range(5):
+            if j != i: txt(cx, 2170, lab, "font_xs", MUTED, place=5, c=T(j))
+        btn(216 * i, 2072, "hd_tab_hit", [A("set", "hd_tab=%d" % i)], hl=False)
     return to_xml() + SHOT
 
 
 def ota_page():
     EL.clear()
-    ys = (1640, 1770)
-    labs = [("Check", "pri", [A("terminalcommand", "/system/bin/hdeath-ota check")]),
-            ("Download", "out", [A("terminalcommand", "/system/bin/hdeath-ota fetch")]),
-            ("Flash", "pri", [A("queueclear"), A("set", "tw_filename=/sdcard/H-Death/ota/update.zip"), A("queuezip"), A("page", "flash_confirm")]),
-            ("Verify", "out", [A("terminalcommand", "/system/bin/hdeath-ota verify")]),
-            ("Status", "out", [A("terminalcommand", "/system/bin/hdeath-ota status")]),
-            ("Clean", "dng", [A("terminalcommand", "/system/bin/hdeath-ota clean")])]
-    for i, (lab, kind, ax) in enumerate(labs):
-        x = 40 + (i % 3) * 316; y = ys[i // 3]
-        btn(x, y, "hd_act_" + kind, ax, c=[("tw_busy", "0")])
-        txt(x + 150, y + 28, lab, "font_m", "#FFFFFF" if kind == "pri" else (DNG if kind == "dng" else TEXT), place=5)
-    body = to_xml() + SHOT
+    fill(0, 0, W, H, BG)
+    status_bar()
+    btn(24, 112, "hd_hit_96", [A("page", "main2")])
+    img(44, 132, "hd_back")
+    txt(150, 118, "UPDATES", "font_brand", TEXT)
+    txt(150, 176, "Staged by the system updater", "font_xs", MUTED)
+    fill(0, 252, W, 2, LINE)
+    img(40, 300, "hd_card_ota")
+    img(72, 336, "hd_ic_backup")
+    txt(150, 330, "H-Death Recovery update", "font_m", TEXT)
+    txt(150, 388, "Checked before anything is flashed", "font_xs", MUTED)
+    txt(72, 480, "1  Verify checks the size and sha256", "font_xs", MUTED)
+    txt(72, 530, "2  Install writes both vendor_boot slots", "font_xs", MUTED)
+    txt(72, 580, "3  Recovery reboots into the new version", "font_xs", MUTED)
+    img(40, 660, "hd_con_box")
+    ys = (1420, 1556, 1692)
+    for (lab, kind, ax), y in zip((("Install update", "pri", [A("queueclear"), A("set", "tw_filename=/sdcard/H-Death/ota/update.zip"), A("queuezip"), A("page", "flash_confirm")]),
+                                   ("Verify files", "out", [A("terminalcommand", "/system/bin/hdeath-ota verify")]),
+                                   ("Discard update", "dng", [A("terminalcommand", "/system/bin/hdeath-ota clean"), A("page", "main2")])), ys):
+        btn(40, y, "hd_wide_" + kind, ax, c=[("tw_busy", "0")])
+        txt(540, y + 30, lab, "font_m", "#FFFFFF" if kind == "pri" else (DNG if kind == "dng" else TEXT), place=5, c=[("tw_busy", "0")])
+    body = to_xml()
     NL = chr(10) + chr(9) * 3
-    head = ('<template name="page"/>' + NL +
-            '<text style="text_l"><placement x="%col1_x_header%" y="%row3_header_y%"/><text>Updates</text></text>' + NL +
-            '<text color="%accent_bright%"><font resource="font_m"/><placement x="%col1_x_header%" y="%row4_header_y%"/><text>H-Death OTA  |  recovery builds</text></text>' + NL +
-            '<template name="console"/>' + NL + '<template name="progress_bar"/>' + NL)
-    return '<page name="hd_ota">' + NL + head + body + chr(10) + chr(9) * 2 + "</page>"
+    con = ('<console><placement x="64" y="684" w="952" h="650"/></console>' + NL +
+           '<action><touch key="back"/><action function="page">main2</action></action>' + NL)
+    # console must sit above the dark box (drawn in body), so split: box first, console after
+    idx = body.index("</image>", body.index("hd_con_box")) + len("</image>")
+    body = body[:idx] + NL + con + body[idx:]
+    return '<page name="hd_ota">' + NL + body + chr(10) + chr(9) * 2 + "</page>"
 
-# ------------------------------------------------------------------ patch XML
+INTRO_PAGES = (
+    '<page name="main">' + chr(10) + chr(9) * 3 + '<action><condition var1="hd_intro_done" var2="0"/><action function="page">hd_intro</action></action>' + chr(10) + chr(9) * 3 +
+    '<action><condition var1="hd_intro_done" var2="1"/><actions><action function="set">tw_clear_destination=main2</action><action function="page">clear_vars</action></actions></action>' + chr(10) + chr(9) * 2 + '</page>' + chr(10) + chr(9) * 2 +
+    '<page name="hd_intro">' + chr(10) + chr(9) * 3 + '<background color="#0A0C11"/>' + chr(10) + chr(9) * 3 +
+    '<animation><placement x="290" y="850"/><resource name="hdsplash"/><speed fps="20" render="1"/><loop frame="25"/></animation>' + chr(10) + chr(9) * 3 +
+    '<action><actions><action function="set">hd_intro_done=1</action><action function="sleep">2600000</action><action function="set">tw_clear_destination=main2</action><action function="page">clear_vars</action></actions></action>' + chr(10) + chr(9) * 2 + '</page>')
+
+def dec_overlay():
+    return (chr(10) + chr(9) * 3 + '<!--hd-dec-->' + '<fill color="%surface_color%"><placement x="0" y="84" w="%screen_width%" h="212"/></fill>' + chr(10) + chr(9) * 3 +
+            '<fill color="%accent_color%"><placement x="0" y="294" w="%screen_width%" h="4"/></fill>' + chr(10) + chr(9) * 3 +
+            '<image><image resource="hd_mark_big"/><placement x="540" y="172" placement="4"/></image>' + chr(10) + chr(9) * 3 +
+            '<text color="%text_muted%"><font resource="font_xs"/><placement x="540" y="256" placement="5"/><text>Unlock data</text></text>' + chr(10) + chr(9) * 2)
+
 def patch():
     p = os.path.join(THEME, "ui.xml"); s = open(p, encoding="utf-8").read()
     if "font_brand" not in s:
@@ -273,17 +355,30 @@ def patch():
     names = sorted(f[:-4] for f in os.listdir(IMG) if f.startswith("hd_") and f.endswith(".png"))
     TT = chr(9) * 2; NLC = chr(10)
     res = "".join(TT + '<image name="%s" filename="%s"/>' % (n, n) + NLC for n in names if 'name="%s"' % n not in s)
+    if 'name="hdsplash"' not in s:
+        res += TT + '<animation name="hdsplash" filename="hdsplash"/>' + NLC
     if res:
-        s = s.replace('		<image name="logo"', res + '		<image name="logo"', 1)
+        s = s.replace(TT + '<image name="logo"', res + TT + '<image name="logo"', 1)
     if 'name="hd_tab"' not in s:
         s = s.replace('<variable name="tw_samsung_navbar" value="0" persist="1"/>', '<variable name="tw_samsung_navbar" value="0" persist="1"/>\n\t\t<variable name="hd_tab" value="0"/>\n\t\t<variable name="hd_sel" value="4"/>', 1)
+    if 'name="hd_intro_done"' not in s:
+        s = s.replace('<variable name="hd_tab" value="0"/>', '<variable name="hd_tab" value="0"/>\n\t\t<variable name="hd_intro_done" value="0"/>', 1)
     open(p, "w", encoding="utf-8", newline="\n").write(s)
     p = os.path.join(ROOT, "common", "portrait.xml"); s = open(p, encoding="utf-8").read()
     page = '<page name="main2">\n\t\t\t' + build_page() + '\n\t\t</page>'
     s2, n = re.subn(r'<page name="main2">.*?</page>', lambda m: page, s, count=1, flags=re.S)
     assert n == 1
     s2 = re.sub(r'[ \t]*<page name="hd_ota">.*?</page>\n?', '', s2, flags=re.S)
+    s2 = re.sub(r'[ \t]*<page name="hd_intro">.*?</page>\n?', '', s2, flags=re.S)
     s2 = s2.replace("</pages>", "\t" + ota_page() + "\n\t</pages>", 1)
+    s2, n = re.subn(r'<page name="main">.*?</page>', lambda m: INTRO_PAGES, s2, count=1, flags=re.S)
+    assert n == 1
+    # centred brand mark on the unlock pages
+    for pg in ("decrypt", "decrypt_pin", "decrypt_pattern", "trydecrypt"):
+        m = re.search(r'<page name="%s">.*?</page>' % pg, s2, flags=re.S)
+        if not m or "<!--hd-dec-->" in m.group(0): continue
+        blk = m.group(0); new = blk[:-len("</page>")].rstrip() + dec_overlay() + "</page>"
+        s2 = s2.replace(blk, new, 1)
     open(p, "w", encoding="utf-8", newline="\n").write(s2)
 
 # ------------------------------------------------------------------ preview renderer
@@ -292,8 +387,9 @@ def fnt(name):
     return ImageFont.truetype(os.path.join(FONTS, base[0]), base[1])
 
 def holds(c, state):
-    for a, b in (c or []):
-        if str(state.get(a)) != b: return False
+    for t in (c or []):
+        eq = str(state.get(t[0])) == t[1]
+        if (len(t) == 3 and eq) or (len(t) == 2 and not eq): return False
     return True
 
 def render(state, out):
@@ -313,8 +409,11 @@ def render(state, out):
     im.convert("RGB").save(out)
 
 if __name__ == "__main__":
-    gen_assets(); patch(); build_page()
-    for t in range(4):
-        render({"hd_tab": t, "hd_sel": 4, "tw_is_encrypted": 1, "tw_active_slot": "A"}, os.path.join(PREV, "map_home_%d.png" % t))
-    render({"hd_tab": 0, "hd_sel": 2, "tw_is_encrypted": 0, "tw_active_slot": "B"}, os.path.join(PREV, "map_home_dec_b.png"))
+    gen_assets(); gen_assets2(); patch(); build_page()
+    base = {"hd_sel": 4, "tw_is_encrypted": 1, "tw_active_slot": "A", "fileexists": "none"}
+    for t in range(5):
+        render(dict(base, hd_tab=t), os.path.join(PREV, "map_home_%d.png" % t))
+    render(dict(base, hd_tab=1, fileexists="/sdcard/H-Death/ota/update.json"), os.path.join(PREV, "map_flash_staged.png"))
+    render({"hd_tab": 0, "hd_sel": 2, "tw_is_encrypted": 0, "tw_active_slot": "B", "fileexists": "none"}, os.path.join(PREV, "map_home_dec_b.png"))
+    ota_page(); render(dict(base, tw_busy=0), os.path.join(PREV, "map_ota.png"))
     print("ok", len(EL), "elements")

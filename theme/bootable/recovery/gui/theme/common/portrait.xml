@@ -175,12 +175,13 @@
 
 	<pages>
 		<page name="main">
-			<action>
-				<actions>
-					<action function="set">tw_clear_destination=main2</action>
-					<action function="page">clear_vars</action>
-				</actions>
-			</action>
+			<action><condition var1="hd_intro_done" var2="0"/><action function="page">hd_intro</action></action>
+			<action><condition var1="hd_intro_done" var2="1"/><actions><action function="set">tw_clear_destination=main2</action><action function="page">clear_vars</action></actions></action>
+		</page>
+		<page name="hd_intro">
+			<background color="#0A0C11"/>
+			<animation><placement x="290" y="850"/><resource name="hdsplash"/><speed fps="20" render="1"/><loop frame="25"/></animation>
+			<action><actions><action function="set">hd_intro_done=1</action><action function="sleep">2600000</action><action function="set">tw_clear_destination=main2</action><action function="page">clear_vars</action></actions></action>
 		</page>
 
 		<page name="main2">
@@ -194,11 +195,10 @@
 			<image><image resource="hd_mark"/><placement x="40" y="120"/></image>
 			<text color="#ECEFF6"><font resource="font_brand"/><placement x="160" y="112"/><text>H-DEATH</text></text>
 			<text color="#8D96AA"><font resource="font_xs"/><placement x="160" y="172"/><text>Recovery 2.4  ·  SM-A556E</text></text>
-			<image><condition var1="tw_active_slot" var2="A"/><image resource="hd_slot_a"/><placement x="744" y="120"/></image>
-			<image><condition var1="tw_active_slot" var2="B"/><image resource="hd_slot_b"/><placement x="744" y="120"/></image>
-			<button><placement x="744" y="120"/><image resource="hd_hit_slot"/><actions><action function="setbootslot">A</action></actions></button>
-			<button><placement x="840" y="120"/><image resource="hd_hit_slot"/><actions><action function="setbootslot">B</action></actions></button>
-			<button><highlight color="#FFFFFF1A"/><placement x="952" y="120"/><image resource="hd_pwr"/><actions><action function="page">reboot</action></actions></button>
+			<image><condition var1="tw_active_slot" var2="A"/><image resource="hd_slot_a"/><placement x="840" y="120"/></image>
+			<image><condition var1="tw_active_slot" var2="B"/><image resource="hd_slot_b"/><placement x="840" y="120"/></image>
+			<button><placement x="840" y="120"/><image resource="hd_hit_slot"/><actions><action function="setbootslot">A</action></actions></button>
+			<button><placement x="936" y="120"/><image resource="hd_hit_slot"/><actions><action function="setbootslot">B</action></actions></button>
 			<fill color="#222735"><placement x="0" y="252" w="1080" h="2"/></fill>
 			<fill color="#11141C"><placement x="0" y="254" w="1080" h="90"/></fill>
 			<fill color="#222735"><placement x="0" y="342" w="1080" h="2"/></fill>
@@ -267,70 +267,100 @@
 			<text color="#B48CFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="0"/><condition var1="tw_active_slot" var2="A"/><font resource="font_lbl"/><placement x="240" y="1430"/><text>boot_a</text></text>
 			<text color="#B48CFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="0"/><condition var1="tw_active_slot" var2="B"/><font resource="font_lbl"/><placement x="240" y="1430"/><text>boot_b</text></text>
 			<button><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="0"/><highlight color="#FFFFFF1A"/><placement x="40" y="1494"/><image resource="hd_act_pri"/><actions><action function="queueclear"></action><action function="set">tw_selectimage=1</action><action function="page">install</action></actions></button>
-			<text color="#FFFFFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="0"/><font resource="font_m"/><placement x="190" y="1522" placement="5"/><text>Flash image</text></text>
+			<image><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="0"/><image resource="hd_ai_install_w"/><placement x="70" y="1526"/></image>
+			<text color="#FFFFFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="0"/><font resource="font_m"/><placement x="214" y="1522" placement="5"/><text>Flash image</text></text>
 			<button><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="0"/><highlight color="#FFFFFF1A"/><placement x="356" y="1494"/><image resource="hd_act_out"/><actions><action function="page">backup</action></actions></button>
-			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="0"/><font resource="font_m"/><placement x="506" y="1522" placement="5"/><text>Back up</text></text>
+			<image><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="0"/><image resource="hd_ai_backup_b"/><placement x="386" y="1526"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="0"/><font resource="font_m"/><placement x="530" y="1522" placement="5"/><text>Back up</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="1"/><font resource="font_lbl"/><placement x="40" y="1430"/><text>ACTIONS</text></text>
 			<text color="#B48CFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="1"/><condition var1="tw_active_slot" var2="A"/><font resource="font_lbl"/><placement x="240" y="1430"/><text>vendor_boot_a</text></text>
 			<text color="#B48CFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="1"/><condition var1="tw_active_slot" var2="B"/><font resource="font_lbl"/><placement x="240" y="1430"/><text>vendor_boot_b</text></text>
 			<button><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="1"/><highlight color="#FFFFFF1A"/><placement x="40" y="1494"/><image resource="hd_act_pri"/><actions><action function="queueclear"></action><action function="set">tw_selectimage=1</action><action function="page">install</action></actions></button>
-			<text color="#FFFFFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="1"/><font resource="font_m"/><placement x="190" y="1522" placement="5"/><text>Flash image</text></text>
+			<image><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="1"/><image resource="hd_ai_install_w"/><placement x="70" y="1526"/></image>
+			<text color="#FFFFFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="1"/><font resource="font_m"/><placement x="214" y="1522" placement="5"/><text>Flash image</text></text>
 			<button><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="1"/><highlight color="#FFFFFF1A"/><placement x="356" y="1494"/><image resource="hd_act_out"/><actions><action function="page">backup</action></actions></button>
-			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="1"/><font resource="font_m"/><placement x="506" y="1522" placement="5"/><text>Back up</text></text>
+			<image><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="1"/><image resource="hd_ai_backup_b"/><placement x="386" y="1526"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="1"/><font resource="font_m"/><placement x="530" y="1522" placement="5"/><text>Back up</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="2"/><font resource="font_lbl"/><placement x="40" y="1430"/><text>ACTIONS</text></text>
 			<text color="#B48CFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="2"/><condition var1="tw_active_slot" var2="A"/><font resource="font_lbl"/><placement x="240" y="1430"/><text>system_a</text></text>
 			<text color="#B48CFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="2"/><condition var1="tw_active_slot" var2="B"/><font resource="font_lbl"/><placement x="240" y="1430"/><text>system_b</text></text>
 			<button><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="2"/><highlight color="#FFFFFF1A"/><placement x="40" y="1494"/><image resource="hd_act_pri"/><actions><action function="queueclear"></action><action function="set">tw_selectimage=0</action><action function="page">install</action></actions></button>
-			<text color="#FFFFFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="2"/><font resource="font_m"/><placement x="190" y="1522" placement="5"/><text>Flash ROM</text></text>
+			<image><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="2"/><image resource="hd_ai_install_w"/><placement x="70" y="1526"/></image>
+			<text color="#FFFFFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="2"/><font resource="font_m"/><placement x="214" y="1522" placement="5"/><text>Flash ROM</text></text>
 			<button><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="2"/><highlight color="#FFFFFF1A"/><placement x="356" y="1494"/><image resource="hd_act_out"/><actions><action function="page">backup</action></actions></button>
-			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="2"/><font resource="font_m"/><placement x="506" y="1522" placement="5"/><text>Back up</text></text>
+			<image><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="2"/><image resource="hd_ai_backup_b"/><placement x="386" y="1526"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="2"/><font resource="font_m"/><placement x="530" y="1522" placement="5"/><text>Back up</text></text>
 			<button><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="2"/><highlight color="#FFFFFF1A"/><placement x="672" y="1494"/><image resource="hd_act_out"/><actions><action function="page">mount</action></actions></button>
-			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="2"/><font resource="font_m"/><placement x="822" y="1522" placement="5"/><text>Mount</text></text>
+			<image><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="2"/><image resource="hd_ai_mount_b"/><placement x="702" y="1526"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="2"/><font resource="font_m"/><placement x="846" y="1522" placement="5"/><text>Mount</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="3"/><font resource="font_lbl"/><placement x="40" y="1430"/><text>ACTIONS</text></text>
 			<text color="#B48CFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="3"/><condition var1="tw_active_slot" var2="A"/><font resource="font_lbl"/><placement x="240" y="1430"/><text>vendor_a</text></text>
 			<text color="#B48CFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="3"/><condition var1="tw_active_slot" var2="B"/><font resource="font_lbl"/><placement x="240" y="1430"/><text>vendor_b</text></text>
 			<button><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="3"/><highlight color="#FFFFFF1A"/><placement x="40" y="1494"/><image resource="hd_act_out"/><actions><action function="page">backup</action></actions></button>
-			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="3"/><font resource="font_m"/><placement x="190" y="1522" placement="5"/><text>Back up</text></text>
+			<image><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="3"/><image resource="hd_ai_backup_b"/><placement x="70" y="1526"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="3"/><font resource="font_m"/><placement x="214" y="1522" placement="5"/><text>Back up</text></text>
 			<button><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="3"/><highlight color="#FFFFFF1A"/><placement x="356" y="1494"/><image resource="hd_act_out"/><actions><action function="page">mount</action></actions></button>
-			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="3"/><font resource="font_m"/><placement x="506" y="1522" placement="5"/><text>Mount</text></text>
+			<image><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="3"/><image resource="hd_ai_mount_b"/><placement x="386" y="1526"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="3"/><font resource="font_m"/><placement x="530" y="1522" placement="5"/><text>Mount</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><font resource="font_lbl"/><placement x="40" y="1430"/><text>ACTIONS</text></text>
 			<text color="#B48CFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><font resource="font_lbl"/><placement x="240" y="1430"/><text>userdata</text></text>
 			<button><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><condition var1="tw_is_encrypted" var2="1"/><highlight color="#FFFFFF1A"/><placement x="40" y="1494"/><image resource="hd_act_pri"/><actions><action function="page">decrypt</action></actions></button>
-			<text color="#FFFFFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><condition var1="tw_is_encrypted" var2="1"/><font resource="font_m"/><placement x="190" y="1522" placement="5"/><text>Decrypt</text></text>
+			<image><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><condition var1="tw_is_encrypted" var2="1"/><image resource="hd_ai_lock_w"/><placement x="70" y="1526"/></image>
+			<text color="#FFFFFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><condition var1="tw_is_encrypted" var2="1"/><font resource="font_m"/><placement x="214" y="1522" placement="5"/><text>Decrypt</text></text>
 			<button><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><condition var1="tw_is_encrypted" var2="0"/><highlight color="#FFFFFF1A"/><placement x="40" y="1494"/><image resource="hd_act_out"/><actions><action function="page">filemanagerlist</action></actions></button>
-			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><condition var1="tw_is_encrypted" var2="0"/><font resource="font_m"/><placement x="190" y="1522" placement="5"/><text>Browse files</text></text>
+			<image><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><condition var1="tw_is_encrypted" var2="0"/><image resource="hd_ai_folder_b"/><placement x="70" y="1526"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><condition var1="tw_is_encrypted" var2="0"/><font resource="font_m"/><placement x="214" y="1522" placement="5"/><text>Browse</text></text>
 			<button><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><highlight color="#FFFFFF1A"/><placement x="356" y="1494"/><image resource="hd_act_out"/><actions><action function="page">backup</action></actions></button>
-			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><font resource="font_m"/><placement x="506" y="1522" placement="5"/><text>Back up</text></text>
+			<image><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><image resource="hd_ai_backup_b"/><placement x="386" y="1526"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><font resource="font_m"/><placement x="530" y="1522" placement="5"/><text>Back up</text></text>
 			<button><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><highlight color="#FFFFFF1A"/><placement x="672" y="1494"/><image resource="hd_act_dng"/><actions><action function="page">wipe</action></actions></button>
-			<text color="#FF4D6A"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><font resource="font_m"/><placement x="822" y="1522" placement="5"/><text>Wipe</text></text>
+			<image><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><image resource="hd_ai_wipe_r"/><placement x="702" y="1526"/></image>
+			<text color="#FF4D6A"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><font resource="font_m"/><placement x="846" y="1522" placement="5"/><text>Wipe</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="5"/><font resource="font_lbl"/><placement x="40" y="1430"/><text>ACTIONS</text></text>
 			<text color="#B48CFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="5"/><font resource="font_lbl"/><placement x="240" y="1430"/><text>metadata</text></text>
 			<button><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="5"/><highlight color="#FFFFFF1A"/><placement x="40" y="1494"/><image resource="hd_act_out"/><actions><action function="page">mount</action></actions></button>
-			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="5"/><font resource="font_m"/><placement x="190" y="1522" placement="5"/><text>Mount</text></text>
+			<image><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="5"/><image resource="hd_ai_mount_b"/><placement x="70" y="1526"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="5"/><font resource="font_m"/><placement x="214" y="1522" placement="5"/><text>Mount</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="6"/><font resource="font_lbl"/><placement x="40" y="1430"/><text>ACTIONS</text></text>
 			<text color="#B48CFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="6"/><font resource="font_lbl"/><placement x="240" y="1430"/><text>efs</text></text>
 			<button><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="6"/><highlight color="#FFFFFF1A"/><placement x="40" y="1494"/><image resource="hd_act_pri"/><actions><action function="page">backup</action></actions></button>
-			<text color="#FFFFFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="6"/><font resource="font_m"/><placement x="190" y="1522" placement="5"/><text>Back up EFS</text></text>
-			<image><condition var1="hd_tab" var2="1"/><image resource="hd_ic_backup"/><placement x="40" y="388"/></image>
-			<text color="#ECEFF6"><condition var1="hd_tab" var2="1"/><font resource="font_m"/><placement x="132" y="368"/><text>Updates</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><font resource="font_xs"/><placement x="132" y="426"/><text>H-Death OTA: check, download, flash</text></text>
-			<image><condition var1="hd_tab" var2="1"/><image resource="hd_chev"/><placement x="1000" y="394"/></image>
-			<button><condition var1="hd_tab" var2="1"/><highlight color="#FFFFFF1A"/><placement x="0" y="344"/><image resource="hd_row"/><actions><action function="page">hd_ota</action></actions></button>
-			<image><condition var1="hd_tab" var2="1"/><image resource="hd_ic_install"/><placement x="40" y="528"/></image>
-			<text color="#ECEFF6"><condition var1="hd_tab" var2="1"/><font resource="font_m"/><placement x="132" y="508"/><text>Install zip</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><font resource="font_xs"/><placement x="132" y="566"/><text>ROM, Magisk, KernelSU</text></text>
-			<image><condition var1="hd_tab" var2="1"/><image resource="hd_chev"/><placement x="1000" y="534"/></image>
-			<button><condition var1="hd_tab" var2="1"/><highlight color="#FFFFFF1A"/><placement x="0" y="484"/><image resource="hd_row"/><actions><action function="queueclear"></action><action function="set">tw_selectimage=0</action><action function="page">install</action></actions></button>
-			<image><condition var1="hd_tab" var2="1"/><image resource="hd_ic_folder"/><placement x="40" y="668"/></image>
-			<text color="#ECEFF6"><condition var1="hd_tab" var2="1"/><font resource="font_m"/><placement x="132" y="648"/><text>Install image</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><font resource="font_xs"/><placement x="132" y="706"/><text>boot, vendor_boot, vbmeta</text></text>
-			<image><condition var1="hd_tab" var2="1"/><image resource="hd_chev"/><placement x="1000" y="674"/></image>
-			<button><condition var1="hd_tab" var2="1"/><highlight color="#FFFFFF1A"/><placement x="0" y="624"/><image resource="hd_row"/><actions><action function="queueclear"></action><action function="set">tw_selectimage=1</action><action function="page">install</action></actions></button>
-			<image><condition var1="hd_tab" var2="1"/><image resource="hd_ic_console"/><placement x="40" y="808"/></image>
-			<text color="#ECEFF6"><condition var1="hd_tab" var2="1"/><font resource="font_m"/><placement x="132" y="788"/><text>ADB sideload</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><font resource="font_xs"/><placement x="132" y="846"/><text>from a PC over USB</text></text>
-			<image><condition var1="hd_tab" var2="1"/><image resource="hd_chev"/><placement x="1000" y="814"/></image>
-			<button><condition var1="hd_tab" var2="1"/><highlight color="#FFFFFF1A"/><placement x="0" y="764"/><image resource="hd_row"/><actions><action function="page">sideload</action></actions></button>
+			<image><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="6"/><image resource="hd_ai_backup_w"/><placement x="70" y="1526"/></image>
+			<text color="#FFFFFF"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="6"/><font resource="font_m"/><placement x="214" y="1522" placement="5"/><text>Back up EFS</text></text>
+			<image><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><image resource="hd_ic_backup"/><placement x="40" y="388"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><font resource="font_m"/><placement x="132" y="368"/><text>Update ready</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><font resource="font_xs"/><placement x="132" y="426"/><text>Staged by the system updater</text></text>
+			<image><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><image resource="hd_chev"/><placement x="1000" y="394"/></image>
+			<button><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><highlight color="#FFFFFF1A"/><placement x="0" y="344"/><image resource="hd_row"/><actions><action function="page">hd_ota</action><action function="terminalcommand">/system/bin/hdeath-ota status</action></actions></button>
+			<image><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><image resource="hd_ic_install"/><placement x="40" y="528"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><font resource="font_m"/><placement x="132" y="508"/><text>Install zip</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><font resource="font_xs"/><placement x="132" y="566"/><text>ROM, Magisk, KernelSU</text></text>
+			<image><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><image resource="hd_chev"/><placement x="1000" y="534"/></image>
+			<button><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><highlight color="#FFFFFF1A"/><placement x="0" y="484"/><image resource="hd_row"/><actions><action function="queueclear"></action><action function="set">tw_selectimage=0</action><action function="page">install</action></actions></button>
+			<image><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><image resource="hd_ic_folder"/><placement x="40" y="668"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><font resource="font_m"/><placement x="132" y="648"/><text>Install image</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><font resource="font_xs"/><placement x="132" y="706"/><text>boot, vendor_boot, vbmeta</text></text>
+			<image><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><image resource="hd_chev"/><placement x="1000" y="674"/></image>
+			<button><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><highlight color="#FFFFFF1A"/><placement x="0" y="624"/><image resource="hd_row"/><actions><action function="queueclear"></action><action function="set">tw_selectimage=1</action><action function="page">install</action></actions></button>
+			<image><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><image resource="hd_ic_console"/><placement x="40" y="808"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><font resource="font_m"/><placement x="132" y="788"/><text>ADB sideload</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><font resource="font_xs"/><placement x="132" y="846"/><text>from a PC over USB</text></text>
+			<image><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><image resource="hd_chev"/><placement x="1000" y="814"/></image>
+			<button><condition var1="hd_tab" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><highlight color="#FFFFFF1A"/><placement x="0" y="764"/><image resource="hd_row"/><actions><action function="page">sideload</action></actions></button>
+			<image><condition var1="hd_tab" var2="1"/><condition var1="fileexists" op="!=" var2="/sdcard/H-Death/ota/update.json"/><image resource="hd_ic_install"/><placement x="40" y="388"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="1"/><condition var1="fileexists" op="!=" var2="/sdcard/H-Death/ota/update.json"/><font resource="font_m"/><placement x="132" y="368"/><text>Install zip</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><condition var1="fileexists" op="!=" var2="/sdcard/H-Death/ota/update.json"/><font resource="font_xs"/><placement x="132" y="426"/><text>ROM, Magisk, KernelSU</text></text>
+			<image><condition var1="hd_tab" var2="1"/><condition var1="fileexists" op="!=" var2="/sdcard/H-Death/ota/update.json"/><image resource="hd_chev"/><placement x="1000" y="394"/></image>
+			<button><condition var1="hd_tab" var2="1"/><condition var1="fileexists" op="!=" var2="/sdcard/H-Death/ota/update.json"/><highlight color="#FFFFFF1A"/><placement x="0" y="344"/><image resource="hd_row"/><actions><action function="queueclear"></action><action function="set">tw_selectimage=0</action><action function="page">install</action></actions></button>
+			<image><condition var1="hd_tab" var2="1"/><condition var1="fileexists" op="!=" var2="/sdcard/H-Death/ota/update.json"/><image resource="hd_ic_folder"/><placement x="40" y="528"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="1"/><condition var1="fileexists" op="!=" var2="/sdcard/H-Death/ota/update.json"/><font resource="font_m"/><placement x="132" y="508"/><text>Install image</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><condition var1="fileexists" op="!=" var2="/sdcard/H-Death/ota/update.json"/><font resource="font_xs"/><placement x="132" y="566"/><text>boot, vendor_boot, vbmeta</text></text>
+			<image><condition var1="hd_tab" var2="1"/><condition var1="fileexists" op="!=" var2="/sdcard/H-Death/ota/update.json"/><image resource="hd_chev"/><placement x="1000" y="534"/></image>
+			<button><condition var1="hd_tab" var2="1"/><condition var1="fileexists" op="!=" var2="/sdcard/H-Death/ota/update.json"/><highlight color="#FFFFFF1A"/><placement x="0" y="484"/><image resource="hd_row"/><actions><action function="queueclear"></action><action function="set">tw_selectimage=1</action><action function="page">install</action></actions></button>
+			<image><condition var1="hd_tab" var2="1"/><condition var1="fileexists" op="!=" var2="/sdcard/H-Death/ota/update.json"/><image resource="hd_ic_console"/><placement x="40" y="668"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="1"/><condition var1="fileexists" op="!=" var2="/sdcard/H-Death/ota/update.json"/><font resource="font_m"/><placement x="132" y="648"/><text>ADB sideload</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><condition var1="fileexists" op="!=" var2="/sdcard/H-Death/ota/update.json"/><font resource="font_xs"/><placement x="132" y="706"/><text>from a PC over USB</text></text>
+			<image><condition var1="hd_tab" var2="1"/><condition var1="fileexists" op="!=" var2="/sdcard/H-Death/ota/update.json"/><image resource="hd_chev"/><placement x="1000" y="674"/></image>
+			<button><condition var1="hd_tab" var2="1"/><condition var1="fileexists" op="!=" var2="/sdcard/H-Death/ota/update.json"/><highlight color="#FFFFFF1A"/><placement x="0" y="624"/><image resource="hd_row"/><actions><action function="page">sideload</action></actions></button>
 			<image><condition var1="hd_tab" var2="2"/><image resource="hd_ic_backup"/><placement x="40" y="388"/></image>
 			<text color="#ECEFF6"><condition var1="hd_tab" var2="2"/><font resource="font_m"/><placement x="132" y="368"/><text>Create backup</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="2"/><font resource="font_xs"/><placement x="132" y="426"/><text>choose partitions</text></text>
@@ -348,7 +378,8 @@
 			<image><condition var1="hd_tab" var2="3"/><image resource="hd_chev"/><placement x="1000" y="466"/></image>
 			<button><condition var1="hd_tab" var2="3"/><highlight color="#FFFFFF1A"/><placement x="0" y="416"/><image resource="hd_row"/><actions><action function="page">terminalcommand</action></actions></button>
 			<image><condition var1="hd_tab" var2="3"/><image resource="hd_ic_folder"/><placement x="40" y="600"/></image>
-			<text color="#ECEFF6"><condition var1="hd_tab" var2="3"/><font resource="font_m"/><placement x="132" y="602"/><text>File manager</text></text>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="3"/><font resource="font_m"/><placement x="132" y="580"/><text>File manager</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="132" y="638"/><text>browse and edit files</text></text>
 			<image><condition var1="hd_tab" var2="3"/><image resource="hd_chev"/><placement x="1000" y="606"/></image>
 			<button><condition var1="hd_tab" var2="3"/><highlight color="#FFFFFF1A"/><placement x="0" y="556"/><image resource="hd_row"/><actions><action function="page">filemanagerlist</action></actions></button>
 			<image><condition var1="hd_tab" var2="3"/><image resource="hd_ic_mount"/><placement x="40" y="740"/></image>
@@ -363,60 +394,115 @@
 			<button><condition var1="hd_tab" var2="3"/><highlight color="#FFFFFF1A"/><placement x="0" y="836"/><image resource="hd_row"/><actions><action function="page">settings</action></actions></button>
 			<image><condition var1="hd_tab" var2="3"/><image resource="hd_ic_advanced"/><placement x="40" y="1020"/></image>
 			<text color="#ECEFF6"><condition var1="hd_tab" var2="3"/><font resource="font_m"/><placement x="132" y="1000"/><text>Advanced</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="132" y="1058"/><text>log copy, partitions</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="132" y="1058"/><text>partitions, ADB, more</text></text>
 			<image><condition var1="hd_tab" var2="3"/><image resource="hd_chev"/><placement x="1000" y="1026"/></image>
 			<button><condition var1="hd_tab" var2="3"/><highlight color="#FFFFFF1A"/><placement x="0" y="976"/><image resource="hd_row"/><actions><action function="page">advanced</action></actions></button>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_lbl"/><placement x="40" y="1138"/><text>DANGER</text></text>
-			<image><condition var1="hd_tab" var2="3"/><image resource="hd_ic_wipe_red"/><placement x="40" y="1232"/></image>
-			<text color="#FF4D6A"><condition var1="hd_tab" var2="3"/><font resource="font_m"/><placement x="132" y="1212"/><text>Wipe</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="132" y="1270"/><text>cache, data, internal</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_lbl"/><placement x="40" y="1138"/><text>UTILITIES</text></text>
+			<image><condition var1="hd_tab" var2="3"/><image resource="hd_ic_file"/><placement x="40" y="1232"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="3"/><font resource="font_m"/><placement x="132" y="1212"/><text>Copy log</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="132" y="1270"/><text>save the recovery log to /sdcard</text></text>
 			<image><condition var1="hd_tab" var2="3"/><image resource="hd_chev"/><placement x="1000" y="1238"/></image>
-			<button><condition var1="hd_tab" var2="3"/><highlight color="#FFFFFF1A"/><placement x="0" y="1188"/><image resource="hd_row"/><actions><action function="page">wipe</action></actions></button>
+			<button><condition var1="hd_tab" var2="3"/><highlight color="#FFFFFF1A"/><placement x="0" y="1188"/><image resource="hd_row"/><actions><action function="page">copylog</action></actions></button>
+			<image><condition var1="hd_tab" var2="3"/><image resource="hd_ic_lock"/><placement x="40" y="1372"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="3"/><font resource="font_m"/><placement x="132" y="1352"/><text>Fix contexts</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="132" y="1410"/><text>restore SELinux labels</text></text>
+			<image><condition var1="hd_tab" var2="3"/><image resource="hd_chev"/><placement x="1000" y="1378"/></image>
+			<button><condition var1="hd_tab" var2="3"/><highlight color="#FFFFFF1A"/><placement x="0" y="1328"/><image resource="hd_row"/><actions><action function="page">fixcontexts</action></actions></button>
+			<image><condition var1="hd_tab" var2="3"/><image resource="hd_ic_console"/><placement x="40" y="1512"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="3"/><font resource="font_m"/><placement x="132" y="1492"/><text>Screenshot</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="132" y="1550"/><text>saved to Pictures</text></text>
+			<image><condition var1="hd_tab" var2="3"/><image resource="hd_chev"/><placement x="1000" y="1518"/></image>
+			<button><condition var1="hd_tab" var2="3"/><highlight color="#FFFFFF1A"/><placement x="0" y="1468"/><image resource="hd_row"/><actions><action function="screenshot"></action></actions></button>
+			<image><condition var1="hd_tab" var2="3"/><image resource="hd_ic_restore"/><placement x="40" y="1652"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="3"/><font resource="font_m"/><placement x="132" y="1632"/><text>Reload theme</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="132" y="1690"/><text>apply theme changes</text></text>
+			<image><condition var1="hd_tab" var2="3"/><image resource="hd_chev"/><placement x="1000" y="1658"/></image>
+			<button><condition var1="hd_tab" var2="3"/><highlight color="#FFFFFF1A"/><placement x="0" y="1608"/><image resource="hd_row"/><actions><action function="reload"></action></actions></button>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_lbl"/><placement x="40" y="1770"/><text>DANGER</text></text>
+			<image><condition var1="hd_tab" var2="3"/><image resource="hd_ic_wipe_red"/><placement x="40" y="1864"/></image>
+			<text color="#FF4D6A"><condition var1="hd_tab" var2="3"/><font resource="font_m"/><placement x="132" y="1844"/><text>Wipe</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="132" y="1902"/><text>cache, data, internal</text></text>
+			<image><condition var1="hd_tab" var2="3"/><image resource="hd_chev"/><placement x="1000" y="1870"/></image>
+			<button><condition var1="hd_tab" var2="3"/><highlight color="#FFFFFF1A"/><placement x="0" y="1820"/><image resource="hd_row"/><actions><action function="page">wipe</action></actions></button>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="4"/><font resource="font_lbl"/><placement x="40" y="372"/><text>REBOOT TO</text></text>
+			<button><condition var1="hd_tab" var2="4"/><highlight color="#FFFFFF1A"/><placement x="40" y="436"/><image resource="hd_rb_system"/><actions><action function="set">tw_back=main2</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=system</action><action function="set">tw_reboot_param=system</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Reboot to system?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Rebooting...</action><action function="set">tw_complete_text1=Rebooting...</action><action function="set">tw_slider_text=Swipe to Reboot</action><action function="page">confirm_action</action></actions></button>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="4"/><font resource="font_m"/><placement x="70" y="596"/><text>System</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="4"/><font resource="font_xs"/><placement x="70" y="654"/><text>Boot Android</text></text>
+			<button><condition var1="hd_tab" var2="4"/><highlight color="#FFFFFF1A"/><placement x="552" y="436"/><image resource="hd_rb_recovery"/><actions><action function="set">tw_back=main2</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=recovery</action><action function="set">tw_reboot_param=recovery</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Reboot to recovery?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Rebooting...</action><action function="set">tw_complete_text1=Rebooting...</action><action function="set">tw_slider_text=Swipe to Reboot</action><action function="page">confirm_action</action></actions></button>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="4"/><font resource="font_m"/><placement x="582" y="596"/><text>Recovery</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="4"/><font resource="font_xs"/><placement x="582" y="654"/><text>Restart this recovery</text></text>
+			<button><condition var1="hd_tab" var2="4"/><highlight color="#FFFFFF1A"/><placement x="40" y="758"/><image resource="hd_rb_download"/><actions><action function="set">tw_back=main2</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=download</action><action function="set">tw_reboot_param=download</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Reboot to download mode?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Rebooting...</action><action function="set">tw_complete_text1=Rebooting...</action><action function="set">tw_slider_text=Swipe to Reboot</action><action function="page">confirm_action</action></actions></button>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="4"/><font resource="font_m"/><placement x="70" y="918"/><text>Download</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="4"/><font resource="font_xs"/><placement x="70" y="976"/><text>Odin mode</text></text>
+			<button><condition var1="hd_tab" var2="4"/><highlight color="#FFFFFF1A"/><placement x="552" y="758"/><image resource="hd_rb_poweroff"/><actions><action function="set">tw_back=main2</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=poweroff</action><action function="set">tw_reboot_param=poweroff</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Power off the phone?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Turning Off...</action><action function="set">tw_complete_text1=Turning Off...</action><action function="set">tw_slider_text=Swipe to Power Off</action><action function="page">confirm_action</action></actions></button>
+			<text color="#FF4D6A"><condition var1="hd_tab" var2="4"/><font resource="font_m"/><placement x="582" y="918"/><text>Power off</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="4"/><font resource="font_xs"/><placement x="582" y="976"/><text>Shut the phone down</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="4"/><font resource="font_xs"/><placement x="40" y="1094"/><text>Every reboot asks for a swipe to confirm.</text></text>
 			<button><condition var1="hd_tab" var2="0"/><placement x="740" y="1892"/><image resource="hd_fab"/><actions><action function="queueclear"></action><action function="set">tw_selectimage=0</action><action function="page">install</action></actions></button>
 			<button><condition var1="hd_tab" var2="1"/><placement x="740" y="1892"/><image resource="hd_fab"/><actions><action function="queueclear"></action><action function="set">tw_selectimage=0</action><action function="page">install</action></actions></button>
 			<button><condition var1="hd_tab" var2="2"/><placement x="740" y="1892"/><image resource="hd_fab"/><actions><action function="queueclear"></action><action function="set">tw_selectimage=0</action><action function="page">install</action></actions></button>
 			<fill color="#0D1017"><placement x="0" y="2072" w="1080" h="176"/></fill>
 			<fill color="#222735"><placement x="0" y="2072" w="1080" h="2"/></fill>
-			<fill color="#8A4BFF"><condition var1="hd_tab" var2="0"/><placement x="0" y="2070" w="270" h="6"/></fill>
-			<image><condition var1="hd_tab" var2="0"/><image resource="hd_tab_mount_on"/><placement x="106" y="2092"/></image>
-			<image><condition var1="hd_tab" var2="1"/><image resource="hd_tab_mount_off"/><placement x="106" y="2092"/></image>
-			<image><condition var1="hd_tab" var2="2"/><image resource="hd_tab_mount_off"/><placement x="106" y="2092"/></image>
-			<image><condition var1="hd_tab" var2="3"/><image resource="hd_tab_mount_off"/><placement x="106" y="2092"/></image>
-			<text color="#B48CFF"><condition var1="hd_tab" var2="0"/><font resource="font_xs"/><placement x="135" y="2158" placement="5"/><text>MAP</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><font resource="font_xs"/><placement x="135" y="2158" placement="5"/><text>MAP</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="2"/><font resource="font_xs"/><placement x="135" y="2158" placement="5"/><text>MAP</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="135" y="2158" placement="5"/><text>MAP</text></text>
+			<image><condition var1="hd_tab" var2="0"/><image resource="hd_tab_pill"/><placement x="44" y="2092"/></image>
+			<image><condition var1="hd_tab" var2="0"/><image resource="hd_tab_mount_on"/><placement x="79" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="1"/><image resource="hd_tab_mount_off"/><placement x="79" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="2"/><image resource="hd_tab_mount_off"/><placement x="79" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="3"/><image resource="hd_tab_mount_off"/><placement x="79" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="4"/><image resource="hd_tab_mount_off"/><placement x="79" y="2095"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><font resource="font_xs"/><placement x="108" y="2170" placement="5"/><text>HOME</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><font resource="font_xs"/><placement x="108" y="2170" placement="5"/><text>HOME</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="2"/><font resource="font_xs"/><placement x="108" y="2170" placement="5"/><text>HOME</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="108" y="2170" placement="5"/><text>HOME</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="4"/><font resource="font_xs"/><placement x="108" y="2170" placement="5"/><text>HOME</text></text>
 			<button><placement x="0" y="2072"/><image resource="hd_tab_hit"/><actions><action function="set">hd_tab=0</action></actions></button>
-			<fill color="#8A4BFF"><condition var1="hd_tab" var2="1"/><placement x="270" y="2070" w="270" h="6"/></fill>
-			<image><condition var1="hd_tab" var2="1"/><image resource="hd_tab_install_on"/><placement x="376" y="2092"/></image>
-			<image><condition var1="hd_tab" var2="0"/><image resource="hd_tab_install_off"/><placement x="376" y="2092"/></image>
-			<image><condition var1="hd_tab" var2="2"/><image resource="hd_tab_install_off"/><placement x="376" y="2092"/></image>
-			<image><condition var1="hd_tab" var2="3"/><image resource="hd_tab_install_off"/><placement x="376" y="2092"/></image>
-			<text color="#B48CFF"><condition var1="hd_tab" var2="1"/><font resource="font_xs"/><placement x="405" y="2158" placement="5"/><text>FLASH</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><font resource="font_xs"/><placement x="405" y="2158" placement="5"/><text>FLASH</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="2"/><font resource="font_xs"/><placement x="405" y="2158" placement="5"/><text>FLASH</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="405" y="2158" placement="5"/><text>FLASH</text></text>
-			<button><placement x="270" y="2072"/><image resource="hd_tab_hit"/><actions><action function="set">hd_tab=1</action></actions></button>
-			<fill color="#8A4BFF"><condition var1="hd_tab" var2="2"/><placement x="540" y="2070" w="270" h="6"/></fill>
-			<image><condition var1="hd_tab" var2="2"/><image resource="hd_tab_backup_on"/><placement x="646" y="2092"/></image>
-			<image><condition var1="hd_tab" var2="0"/><image resource="hd_tab_backup_off"/><placement x="646" y="2092"/></image>
-			<image><condition var1="hd_tab" var2="1"/><image resource="hd_tab_backup_off"/><placement x="646" y="2092"/></image>
-			<image><condition var1="hd_tab" var2="3"/><image resource="hd_tab_backup_off"/><placement x="646" y="2092"/></image>
-			<text color="#B48CFF"><condition var1="hd_tab" var2="2"/><font resource="font_xs"/><placement x="675" y="2158" placement="5"/><text>BACKUP</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><font resource="font_xs"/><placement x="675" y="2158" placement="5"/><text>BACKUP</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><font resource="font_xs"/><placement x="675" y="2158" placement="5"/><text>BACKUP</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="675" y="2158" placement="5"/><text>BACKUP</text></text>
-			<button><placement x="540" y="2072"/><image resource="hd_tab_hit"/><actions><action function="set">hd_tab=2</action></actions></button>
-			<fill color="#8A4BFF"><condition var1="hd_tab" var2="3"/><placement x="810" y="2070" w="270" h="6"/></fill>
-			<image><condition var1="hd_tab" var2="3"/><image resource="hd_tab_advanced_on"/><placement x="916" y="2092"/></image>
-			<image><condition var1="hd_tab" var2="0"/><image resource="hd_tab_advanced_off"/><placement x="916" y="2092"/></image>
-			<image><condition var1="hd_tab" var2="1"/><image resource="hd_tab_advanced_off"/><placement x="916" y="2092"/></image>
-			<image><condition var1="hd_tab" var2="2"/><image resource="hd_tab_advanced_off"/><placement x="916" y="2092"/></image>
-			<text color="#B48CFF"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="945" y="2158" placement="5"/><text>TOOLS</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><font resource="font_xs"/><placement x="945" y="2158" placement="5"/><text>TOOLS</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><font resource="font_xs"/><placement x="945" y="2158" placement="5"/><text>TOOLS</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="2"/><font resource="font_xs"/><placement x="945" y="2158" placement="5"/><text>TOOLS</text></text>
-			<button><placement x="810" y="2072"/><image resource="hd_tab_hit"/><actions><action function="set">hd_tab=3</action></actions></button>
+			<image><condition var1="hd_tab" var2="1"/><image resource="hd_tab_pill"/><placement x="260" y="2092"/></image>
+			<image><condition var1="hd_tab" var2="1"/><image resource="hd_tab_install_on"/><placement x="295" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="0"/><image resource="hd_tab_install_off"/><placement x="295" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="2"/><image resource="hd_tab_install_off"/><placement x="295" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="3"/><image resource="hd_tab_install_off"/><placement x="295" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="4"/><image resource="hd_tab_install_off"/><placement x="295" y="2095"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="1"/><font resource="font_xs"/><placement x="324" y="2170" placement="5"/><text>FLASH</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><font resource="font_xs"/><placement x="324" y="2170" placement="5"/><text>FLASH</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="2"/><font resource="font_xs"/><placement x="324" y="2170" placement="5"/><text>FLASH</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="324" y="2170" placement="5"/><text>FLASH</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="4"/><font resource="font_xs"/><placement x="324" y="2170" placement="5"/><text>FLASH</text></text>
+			<button><placement x="216" y="2072"/><image resource="hd_tab_hit"/><actions><action function="set">hd_tab=1</action></actions></button>
+			<image><condition var1="hd_tab" var2="2"/><image resource="hd_tab_pill"/><placement x="476" y="2092"/></image>
+			<image><condition var1="hd_tab" var2="2"/><image resource="hd_tab_backup_on"/><placement x="511" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="0"/><image resource="hd_tab_backup_off"/><placement x="511" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="1"/><image resource="hd_tab_backup_off"/><placement x="511" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="3"/><image resource="hd_tab_backup_off"/><placement x="511" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="4"/><image resource="hd_tab_backup_off"/><placement x="511" y="2095"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="2"/><font resource="font_xs"/><placement x="540" y="2170" placement="5"/><text>BACKUP</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><font resource="font_xs"/><placement x="540" y="2170" placement="5"/><text>BACKUP</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><font resource="font_xs"/><placement x="540" y="2170" placement="5"/><text>BACKUP</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="540" y="2170" placement="5"/><text>BACKUP</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="4"/><font resource="font_xs"/><placement x="540" y="2170" placement="5"/><text>BACKUP</text></text>
+			<button><placement x="432" y="2072"/><image resource="hd_tab_hit"/><actions><action function="set">hd_tab=2</action></actions></button>
+			<image><condition var1="hd_tab" var2="3"/><image resource="hd_tab_pill"/><placement x="692" y="2092"/></image>
+			<image><condition var1="hd_tab" var2="3"/><image resource="hd_tab_advanced_on"/><placement x="727" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="0"/><image resource="hd_tab_advanced_off"/><placement x="727" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="1"/><image resource="hd_tab_advanced_off"/><placement x="727" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="2"/><image resource="hd_tab_advanced_off"/><placement x="727" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="4"/><image resource="hd_tab_advanced_off"/><placement x="727" y="2095"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="756" y="2170" placement="5"/><text>TOOLS</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><font resource="font_xs"/><placement x="756" y="2170" placement="5"/><text>TOOLS</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><font resource="font_xs"/><placement x="756" y="2170" placement="5"/><text>TOOLS</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="2"/><font resource="font_xs"/><placement x="756" y="2170" placement="5"/><text>TOOLS</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="4"/><font resource="font_xs"/><placement x="756" y="2170" placement="5"/><text>TOOLS</text></text>
+			<button><placement x="648" y="2072"/><image resource="hd_tab_hit"/><actions><action function="set">hd_tab=3</action></actions></button>
+			<image><condition var1="hd_tab" var2="4"/><image resource="hd_tab_pill"/><placement x="908" y="2092"/></image>
+			<image><condition var1="hd_tab" var2="4"/><image resource="hd_tab_reboot_on"/><placement x="943" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="0"/><image resource="hd_tab_reboot_off"/><placement x="943" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="1"/><image resource="hd_tab_reboot_off"/><placement x="943" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="2"/><image resource="hd_tab_reboot_off"/><placement x="943" y="2095"/></image>
+			<image><condition var1="hd_tab" var2="3"/><image resource="hd_tab_reboot_off"/><placement x="943" y="2095"/></image>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="4"/><font resource="font_xs"/><placement x="972" y="2170" placement="5"/><text>REBOOT</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><font resource="font_xs"/><placement x="972" y="2170" placement="5"/><text>REBOOT</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="1"/><font resource="font_xs"/><placement x="972" y="2170" placement="5"/><text>REBOOT</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="2"/><font resource="font_xs"/><placement x="972" y="2170" placement="5"/><text>REBOOT</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="972" y="2170" placement="5"/><text>REBOOT</text></text>
+			<button><placement x="864" y="2072"/><image resource="hd_tab_hit"/><actions><action function="set">hd_tab=4</action></actions></button>
 			<action><touch key="power+voldown"/><action function="screenshot"/></action>
 		</page>
 
@@ -5116,6 +5202,10 @@
 			</button>
 
 			<template name="keyboardtemplate"/>
+			<!--hd-dec--><fill color="%surface_color%"><placement x="0" y="84" w="%screen_width%" h="212"/></fill>
+			<fill color="%accent_color%"><placement x="0" y="294" w="%screen_width%" h="4"/></fill>
+			<image><image resource="hd_mark_big"/><placement x="540" y="172" placement="4"/></image>
+			<text color="%text_muted%"><font resource="font_xs"/><placement x="540" y="256" placement="5"/><text>Unlock data</text></text>
 		</page>
 
 		<page name="decrypt_pattern">
@@ -5192,6 +5282,10 @@
 				<text>{@sel_lang_btn=Select Language}</text>
 				<action function="overlay">select_language</action>
 			</button>
+			<!--hd-dec--><fill color="%surface_color%"><placement x="0" y="84" w="%screen_width%" h="212"/></fill>
+			<fill color="%accent_color%"><placement x="0" y="294" w="%screen_width%" h="4"/></fill>
+			<image><image resource="hd_mark_big"/><placement x="540" y="172" placement="4"/></image>
+			<text color="%text_muted%"><font resource="font_xs"/><placement x="540" y="256" placement="5"/><text>Unlock data</text></text>
 		</page>
 
 		<page name="decrypt_pin">
@@ -5255,6 +5349,10 @@
 			</button>
 
 			<template name="keyboardnum"/>
+			<!--hd-dec--><fill color="%surface_color%"><placement x="0" y="84" w="%screen_width%" h="212"/></fill>
+			<fill color="%accent_color%"><placement x="0" y="294" w="%screen_width%" h="4"/></fill>
+			<image><image resource="hd_mark_big"/><placement x="540" y="172" placement="4"/></image>
+			<text color="%text_muted%"><font resource="font_xs"/><placement x="540" y="256" placement="5"/><text>Unlock data</text></text>
 		</page>
 
 		<page name="trydecrypt">
@@ -5299,6 +5397,10 @@
 					<action function="page">main</action>
 				</actions>
 			</action>
+			<!--hd-dec--><fill color="%surface_color%"><placement x="0" y="84" w="%screen_width%" h="212"/></fill>
+			<fill color="%accent_color%"><placement x="0" y="294" w="%screen_width%" h="4"/></fill>
+			<image><image resource="hd_mark_big"/><placement x="540" y="172" placement="4"/></image>
+			<text color="%text_muted%"><font resource="font_xs"/><placement x="540" y="256" placement="5"/><text>Unlock data</text></text>
 		</page>
 
 		<page name="canceldecrypt">
@@ -6014,24 +6116,35 @@
 			</action>
 		</page>
 		<page name="hd_ota">
-			<template name="page"/>
-			<text style="text_l"><placement x="%col1_x_header%" y="%row3_header_y%"/><text>Updates</text></text>
-			<text color="%accent_bright%"><font resource="font_m"/><placement x="%col1_x_header%" y="%row4_header_y%"/><text>H-Death OTA  |  recovery builds</text></text>
-			<template name="console"/>
-			<template name="progress_bar"/>
-			<button><condition var1="tw_busy" var2="0"/><highlight color="#FFFFFF1A"/><placement x="40" y="1640"/><image resource="hd_act_pri"/><actions><action function="terminalcommand">/system/bin/hdeath-ota check</action></actions></button>
-			<text color="#FFFFFF"><font resource="font_m"/><placement x="190" y="1668" placement="5"/><text>Check</text></text>
-			<button><condition var1="tw_busy" var2="0"/><highlight color="#FFFFFF1A"/><placement x="356" y="1640"/><image resource="hd_act_out"/><actions><action function="terminalcommand">/system/bin/hdeath-ota fetch</action></actions></button>
-			<text color="#ECEFF6"><font resource="font_m"/><placement x="506" y="1668" placement="5"/><text>Download</text></text>
-			<button><condition var1="tw_busy" var2="0"/><highlight color="#FFFFFF1A"/><placement x="672" y="1640"/><image resource="hd_act_pri"/><actions><action function="queueclear"></action><action function="set">tw_filename=/sdcard/H-Death/ota/update.zip</action><action function="queuezip"></action><action function="page">flash_confirm</action></actions></button>
-			<text color="#FFFFFF"><font resource="font_m"/><placement x="822" y="1668" placement="5"/><text>Flash</text></text>
-			<button><condition var1="tw_busy" var2="0"/><highlight color="#FFFFFF1A"/><placement x="40" y="1770"/><image resource="hd_act_out"/><actions><action function="terminalcommand">/system/bin/hdeath-ota verify</action></actions></button>
-			<text color="#ECEFF6"><font resource="font_m"/><placement x="190" y="1798" placement="5"/><text>Verify</text></text>
-			<button><condition var1="tw_busy" var2="0"/><highlight color="#FFFFFF1A"/><placement x="356" y="1770"/><image resource="hd_act_out"/><actions><action function="terminalcommand">/system/bin/hdeath-ota status</action></actions></button>
-			<text color="#ECEFF6"><font resource="font_m"/><placement x="506" y="1798" placement="5"/><text>Status</text></text>
-			<button><condition var1="tw_busy" var2="0"/><highlight color="#FFFFFF1A"/><placement x="672" y="1770"/><image resource="hd_act_dng"/><actions><action function="terminalcommand">/system/bin/hdeath-ota clean</action></actions></button>
-			<text color="#FF4D6A"><font resource="font_m"/><placement x="822" y="1798" placement="5"/><text>Clean</text></text>
-			<action><touch key="power+voldown"/><action function="screenshot"/></action>
+			<fill color="#0B0D12"><placement x="0" y="0" w="1080" h="2248"/></fill>
+			<fill color="#07080C"><placement x="0" y="0" w="1080" h="84"/></fill>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="40" y="20"/><text>%tw_time%</text></text>
+			<image><image resource="hd_batt"/><placement x="872" y="28"/></image>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="928" y="20"/><text>%tw_battery%</text></text>
+			<fill color="#222735"><placement x="495" y="70" w="90" h="6"/></fill>
+			<button><placement x="0" y="0"/><image resource="hd_hit_status"/><actions><action function="overlay">console</action></actions></button>
+			<button><highlight color="#FFFFFF1A"/><placement x="24" y="112"/><image resource="hd_hit_96"/><actions><action function="page">main2</action></actions></button>
+			<image><image resource="hd_back"/><placement x="44" y="132"/></image>
+			<text color="#ECEFF6"><font resource="font_brand"/><placement x="150" y="118"/><text>UPDATES</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="150" y="176"/><text>Staged by the system updater</text></text>
+			<fill color="#222735"><placement x="0" y="252" w="1080" h="2"/></fill>
+			<image><image resource="hd_card_ota"/><placement x="40" y="300"/></image>
+			<image><image resource="hd_ic_backup"/><placement x="72" y="336"/></image>
+			<text color="#ECEFF6"><font resource="font_m"/><placement x="150" y="330"/><text>H-Death Recovery update</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="150" y="388"/><text>Checked before anything is flashed</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="72" y="480"/><text>1  Verify checks the size and sha256</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="72" y="530"/><text>2  Install writes both vendor_boot slots</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="72" y="580"/><text>3  Recovery reboots into the new version</text></text>
+			<image><image resource="hd_con_box"/><placement x="40" y="660"/></image>
+			<console><placement x="64" y="684" w="952" h="650"/></console>
+			<action><touch key="back"/><action function="page">main2</action></action>
+			
+			<button><condition var1="tw_busy" var2="0"/><highlight color="#FFFFFF1A"/><placement x="40" y="1420"/><image resource="hd_wide_pri"/><actions><action function="queueclear"></action><action function="set">tw_filename=/sdcard/H-Death/ota/update.zip</action><action function="queuezip"></action><action function="page">flash_confirm</action></actions></button>
+			<text color="#FFFFFF"><condition var1="tw_busy" var2="0"/><font resource="font_m"/><placement x="540" y="1450" placement="5"/><text>Install update</text></text>
+			<button><condition var1="tw_busy" var2="0"/><highlight color="#FFFFFF1A"/><placement x="40" y="1556"/><image resource="hd_wide_out"/><actions><action function="terminalcommand">/system/bin/hdeath-ota verify</action></actions></button>
+			<text color="#ECEFF6"><condition var1="tw_busy" var2="0"/><font resource="font_m"/><placement x="540" y="1586" placement="5"/><text>Verify files</text></text>
+			<button><condition var1="tw_busy" var2="0"/><highlight color="#FFFFFF1A"/><placement x="40" y="1692"/><image resource="hd_wide_dng"/><actions><action function="terminalcommand">/system/bin/hdeath-ota clean</action><action function="page">main2</action></actions></button>
+			<text color="#FF4D6A"><condition var1="tw_busy" var2="0"/><font resource="font_m"/><placement x="540" y="1722" placement="5"/><text>Discard update</text></text>
 		</page>
 	</pages>
 </recovery>

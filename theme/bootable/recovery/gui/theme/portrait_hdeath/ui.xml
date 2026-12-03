@@ -67,6 +67,42 @@
 		<image name="hd_tab_mount_off" filename="hd_tab_mount_off"/>
 		<image name="hd_tab_mount_on" filename="hd_tab_mount_on"/>
 		<image name="hd_batt" filename="hd_batt"/>
+		<image name="hd_ai_backup_b" filename="hd_ai_backup_b"/>
+		<image name="hd_ai_backup_r" filename="hd_ai_backup_r"/>
+		<image name="hd_ai_backup_w" filename="hd_ai_backup_w"/>
+		<image name="hd_ai_folder_b" filename="hd_ai_folder_b"/>
+		<image name="hd_ai_folder_r" filename="hd_ai_folder_r"/>
+		<image name="hd_ai_folder_w" filename="hd_ai_folder_w"/>
+		<image name="hd_ai_install_b" filename="hd_ai_install_b"/>
+		<image name="hd_ai_install_r" filename="hd_ai_install_r"/>
+		<image name="hd_ai_install_w" filename="hd_ai_install_w"/>
+		<image name="hd_ai_lock_b" filename="hd_ai_lock_b"/>
+		<image name="hd_ai_lock_r" filename="hd_ai_lock_r"/>
+		<image name="hd_ai_lock_w" filename="hd_ai_lock_w"/>
+		<image name="hd_ai_mount_b" filename="hd_ai_mount_b"/>
+		<image name="hd_ai_mount_r" filename="hd_ai_mount_r"/>
+		<image name="hd_ai_mount_w" filename="hd_ai_mount_w"/>
+		<image name="hd_ai_restore_b" filename="hd_ai_restore_b"/>
+		<image name="hd_ai_restore_r" filename="hd_ai_restore_r"/>
+		<image name="hd_ai_restore_w" filename="hd_ai_restore_w"/>
+		<image name="hd_ai_wipe_b" filename="hd_ai_wipe_b"/>
+		<image name="hd_ai_wipe_r" filename="hd_ai_wipe_r"/>
+		<image name="hd_ai_wipe_w" filename="hd_ai_wipe_w"/>
+		<image name="hd_back" filename="hd_back"/>
+		<image name="hd_card_ota" filename="hd_card_ota"/>
+		<image name="hd_con_box" filename="hd_con_box"/>
+		<image name="hd_mark_big" filename="hd_mark_big"/>
+		<image name="hd_rb_download" filename="hd_rb_download"/>
+		<image name="hd_rb_poweroff" filename="hd_rb_poweroff"/>
+		<image name="hd_rb_recovery" filename="hd_rb_recovery"/>
+		<image name="hd_rb_system" filename="hd_rb_system"/>
+		<image name="hd_tab_pill" filename="hd_tab_pill"/>
+		<image name="hd_tab_reboot_off" filename="hd_tab_reboot_off"/>
+		<image name="hd_tab_reboot_on" filename="hd_tab_reboot_on"/>
+		<image name="hd_wide_dng" filename="hd_wide_dng"/>
+		<image name="hd_wide_out" filename="hd_wide_out"/>
+		<image name="hd_wide_pri" filename="hd_wide_pri"/>
+		<animation name="hdsplash" filename="hdsplash"/>
 		<image name="logo" filename="logo" retainaspect="1"/>
 		<image name="main_button" filename="main_button"/>
 		<image name="main_button_half_height" filename="main_button_half_height"/>
@@ -126,6 +162,7 @@
 	<variables>
 		<variable name="tw_samsung_navbar" value="0" persist="1"/>
 		<variable name="hd_tab" value="0"/>
+		<variable name="hd_intro_done" value="0"/>
 		<variable name="hd_sel" value="4"/>
 
 		<variable name="tw_hide_kb" value="0"/>

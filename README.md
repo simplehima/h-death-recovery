@@ -11,7 +11,7 @@ Support group: https://t.me/GalaxyA55Global
 
 ## Screenshots
 
-Design previews rendered from the same layout data that generates the TWRP theme.
+Design previews rendered from the same layout data that generates the TWRP theme: Home, Flash (with a staged update), Tools, Reboot and the Updates page.
 
 ![Map home, Flash, Backup and Tools tabs](docs/screenshots/map_sheet.png)
 
@@ -31,7 +31,7 @@ Back up before using any build. Decrypt depends on your device keeping its TEE s
 
 ## UI
 
-The theme is called `portrait_hdeath`. It is a partition map: the home tab lists partitions with their live state (locked, mounted, protected), tapping one shows its actions, and the slot A/B switch sits at the top. Flash, Backup and Tools tabs sit under a bottom bar, with an Install button always in reach. The boot logo is a 48 frame animation.
+The theme is called `portrait_hdeath`. It is a partition map: the home tab lists partitions with their live state (locked, mounted, protected), tapping one shows its actions, and the slot A/B switch sits at the top. Home, Flash, Backup, Tools and Reboot tabs sit in a bottom bar, with an Install button always in reach. The Updates row on the Flash tab appears only when the ROM updater has staged an update. The Reboot tab has four tiles, each asking for a swipe to confirm. The Tools tab adds copy log, fix contexts, screenshot and reload theme. The boot logo is a 48 frame animation.
 
 The theme files live in `theme/` and install into a TWRP tree with `theme/install_theme.sh`. `BoardConfig.mk` sets `TW_THEME := portrait_hdeath`. The generators (layout, icons, splash, banner) are in `docs/ui-tools/`. Run `build_map.py` to regenerate the theme XML and previews.
 
