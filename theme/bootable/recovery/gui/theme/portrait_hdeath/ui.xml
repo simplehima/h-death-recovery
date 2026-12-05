@@ -17,10 +17,10 @@
 		<font name="font_l" filename="Orbitron.ttf" size="48"/>
 		<font name="font_m" filename="Rajdhani-SemiBold.ttf" size="46"/>
 		<font name="font_s" filename="Rajdhani-SemiBold.ttf" size="38"/>
+		<font name="font_xl" filename="Orbitron.ttf" size="92"/>
 		<font name="font_brand" filename="Orbitron.ttf" size="42"/>
 		<font name="font_lbl" filename="Orbitron.ttf" size="28"/>
 		<font name="font_xs" filename="Rajdhani-SemiBold.ttf" size="32"/>
-		<font name="font_xl" filename="Orbitron.ttf" size="110"/>
 		<font name="fixed" filename="DroidSansMono.ttf" size="30"/>
 
 		<font name="keylabel" filename="Orbitron.ttf" size="52"/>
@@ -30,44 +30,6 @@
 		<image name="hd_act_dng" filename="hd_act_dng"/>
 		<image name="hd_act_out" filename="hd_act_out"/>
 		<image name="hd_act_pri" filename="hd_act_pri"/>
-		<image name="hd_chev" filename="hd_chev"/>
-		<image name="hd_fab" filename="hd_fab"/>
-		<image name="hd_hit_96" filename="hd_hit_96"/>
-		<image name="hd_hit_note" filename="hd_hit_note"/>
-		<image name="hd_hit_slot" filename="hd_hit_slot"/>
-		<image name="hd_hit_status" filename="hd_hit_status"/>
-		<image name="hd_ic_advanced" filename="hd_ic_advanced"/>
-		<image name="hd_ic_backup" filename="hd_ic_backup"/>
-		<image name="hd_ic_console" filename="hd_ic_console"/>
-		<image name="hd_ic_file" filename="hd_ic_file"/>
-		<image name="hd_ic_folder" filename="hd_ic_folder"/>
-		<image name="hd_ic_install" filename="hd_ic_install"/>
-		<image name="hd_ic_lock" filename="hd_ic_lock"/>
-		<image name="hd_ic_mount" filename="hd_ic_mount"/>
-		<image name="hd_ic_reboot" filename="hd_ic_reboot"/>
-		<image name="hd_ic_restore" filename="hd_ic_restore"/>
-		<image name="hd_ic_settings" filename="hd_ic_settings"/>
-		<image name="hd_ic_wipe_red" filename="hd_ic_wipe_red"/>
-		<image name="hd_mark" filename="hd_mark"/>
-		<image name="hd_prow" filename="hd_prow"/>
-		<image name="hd_pwr" filename="hd_pwr"/>
-		<image name="hd_row" filename="hd_row"/>
-		<image name="hd_slot_a" filename="hd_slot_a"/>
-		<image name="hd_slot_b" filename="hd_slot_b"/>
-		<image name="hd_sq_bad" filename="hd_sq_bad"/>
-		<image name="hd_sq_mute" filename="hd_sq_mute"/>
-		<image name="hd_sq_ok" filename="hd_sq_ok"/>
-		<image name="hd_sq_warn" filename="hd_sq_warn"/>
-		<image name="hd_tab_advanced_off" filename="hd_tab_advanced_off"/>
-		<image name="hd_tab_advanced_on" filename="hd_tab_advanced_on"/>
-		<image name="hd_tab_backup_off" filename="hd_tab_backup_off"/>
-		<image name="hd_tab_backup_on" filename="hd_tab_backup_on"/>
-		<image name="hd_tab_hit" filename="hd_tab_hit"/>
-		<image name="hd_tab_install_off" filename="hd_tab_install_off"/>
-		<image name="hd_tab_install_on" filename="hd_tab_install_on"/>
-		<image name="hd_tab_mount_off" filename="hd_tab_mount_off"/>
-		<image name="hd_tab_mount_on" filename="hd_tab_mount_on"/>
-		<image name="hd_batt" filename="hd_batt"/>
 		<image name="hd_ai_backup_b" filename="hd_ai_backup_b"/>
 		<image name="hd_ai_backup_r" filename="hd_ai_backup_r"/>
 		<image name="hd_ai_backup_w" filename="hd_ai_backup_w"/>
@@ -89,34 +51,139 @@
 		<image name="hd_ai_wipe_b" filename="hd_ai_wipe_b"/>
 		<image name="hd_ai_wipe_r" filename="hd_ai_wipe_r"/>
 		<image name="hd_ai_wipe_w" filename="hd_ai_wipe_w"/>
-		<image name="hd_back" filename="hd_back"/>
-		<image name="hd_card_ota" filename="hd_card_ota"/>
-		<image name="hd_con_box" filename="hd_con_box"/>
-		<image name="hd_mark_big" filename="hd_mark_big"/>
-		<image name="hd_rb_download" filename="hd_rb_download"/>
-		<image name="hd_rb_poweroff" filename="hd_rb_poweroff"/>
-		<image name="hd_rb_recovery" filename="hd_rb_recovery"/>
-		<image name="hd_rb_system" filename="hd_rb_system"/>
-		<image name="hd_tab_pill" filename="hd_tab_pill"/>
-		<image name="hd_tab_reboot_off" filename="hd_tab_reboot_off"/>
-		<image name="hd_tab_reboot_on" filename="hd_tab_reboot_on"/>
-		<image name="hd_wide_dng" filename="hd_wide_dng"/>
-		<image name="hd_wide_out" filename="hd_wide_out"/>
-		<image name="hd_wide_pri" filename="hd_wide_pri"/>
-		<animation name="hdsplash" filename="hdsplash"/>
 		<image name="hd_b_dng_wipe_wipe" filename="hd_b_dng_wipe_wipe"/>
 		<image name="hd_b_out_back_up_backup" filename="hd_b_out_back_up_backup"/>
 		<image name="hd_b_out_browse_folder" filename="hd_b_out_browse_folder"/>
+		<image name="hd_b_out_encrypt" filename="hd_b_out_encrypt"/>
 		<image name="hd_b_out_mount_mount" filename="hd_b_out_mount_mount"/>
+		<image name="hd_b_out_refresh_sizes" filename="hd_b_out_refresh_sizes"/>
+		<image name="hd_b_out_select_storage" filename="hd_b_out_select_storage"/>
 		<image name="hd_b_pri_back_up_efs_backup" filename="hd_b_pri_back_up_efs_backup"/>
 		<image name="hd_b_pri_decrypt_lock" filename="hd_b_pri_decrypt_lock"/>
 		<image name="hd_b_pri_flash_image_install" filename="hd_b_pri_flash_image_install"/>
 		<image name="hd_b_pri_flash_rom_install" filename="hd_b_pri_flash_rom_install"/>
+		<image name="hd_back" filename="hd_back"/>
+		<image name="hd_batt" filename="hd_batt"/>
+		<image name="hd_card_name" filename="hd_card_name"/>
+		<image name="hd_card_ota" filename="hd_card_ota"/>
+		<image name="hd_cd_1008x330_11141C" filename="hd_cd_1008x330_11141C"/>
+		<image name="hd_cd_1008x520_11141C" filename="hd_cd_1008x520_11141C"/>
+		<image name="hd_cd_1008x540_11141C" filename="hd_cd_1008x540_11141C"/>
+		<image name="hd_cd_1008x560_11141C" filename="hd_cd_1008x560_11141C"/>
+		<image name="hd_cd_1008x600_11141C" filename="hd_cd_1008x600_11141C"/>
+		<image name="hd_cf_download" filename="hd_cf_download"/>
+		<image name="hd_cf_fastboot" filename="hd_cf_fastboot"/>
+		<image name="hd_cf_poweroff" filename="hd_cf_poweroff"/>
+		<image name="hd_cf_recovery" filename="hd_cf_recovery"/>
+		<image name="hd_cf_system" filename="hd_cf_system"/>
+		<image name="hd_cf_warn" filename="hd_cf_warn"/>
+		<image name="hd_chev" filename="hd_chev"/>
+		<image name="hd_con_big" filename="hd_con_big"/>
+		<image name="hd_con_box" filename="hd_con_box"/>
 		<image name="hd_con_box2" filename="hd_con_box2"/>
+		<image name="hd_fab" filename="hd_fab"/>
+		<image name="hd_fr_1000x1190" filename="hd_fr_1000x1190"/>
+		<image name="hd_fr_1008x1258" filename="hd_fr_1008x1258"/>
+		<image name="hd_fr_1008x1332" filename="hd_fr_1008x1332"/>
+		<image name="hd_fr_1008x1591" filename="hd_fr_1008x1591"/>
+		<image name="hd_fr_1008x629" filename="hd_fr_1008x629"/>
+		<image name="hd_fr_1008x888" filename="hd_fr_1008x888"/>
+		<image name="hd_fr_1008x962" filename="hd_fr_1008x962"/>
+		<image name="hd_fr_1008x990" filename="hd_fr_1008x990"/>
+		<image name="hd_g_dng_clear_zip_queue" filename="hd_g_dng_clear_zip_queue"/>
+		<image name="hd_g_dng_delete" filename="hd_g_dng_delete"/>
+		<image name="hd_g_dng_delete_backup" filename="hd_g_dng_delete_backup"/>
+		<image name="hd_g_dng_format_data" filename="hd_g_dng_format_data"/>
+		<image name="hd_g_dng_wipe_cache_dalvik" filename="hd_g_dng_wipe_cache_dalvik"/>
+		<image name="hd_g_dng_wipe_dalvik" filename="hd_g_dng_wipe_dalvik"/>
+		<image name="hd_g_dng_wipe_encryption" filename="hd_g_dng_wipe_encryption"/>
+		<image name="hd_g_out_adb_sideload" filename="hd_g_out_adb_sideload"/>
+		<image name="hd_g_out_add_more_zips" filename="hd_g_out_add_more_zips"/>
+		<image name="hd_g_out_advanced_wipe" filename="hd_g_out_advanced_wipe"/>
+		<image name="hd_g_out_append_date" filename="hd_g_out_append_date"/>
+		<image name="hd_g_out_back" filename="hd_g_out_back"/>
+		<image name="hd_g_out_cancel" filename="hd_g_out_cancel"/>
+		<image name="hd_g_out_change_file_system" filename="hd_g_out_change_file_system"/>
+		<image name="hd_g_out_chmod" filename="hd_g_out_chmod"/>
+		<image name="hd_g_out_chmod_755" filename="hd_g_out_chmod_755"/>
+		<image name="hd_g_out_copy_file" filename="hd_g_out_copy_file"/>
+		<image name="hd_g_out_copy_folder" filename="hd_g_out_copy_folder"/>
+		<image name="hd_g_out_copy_log" filename="hd_g_out_copy_log"/>
+		<image name="hd_g_out_decrypt_data" filename="hd_g_out_decrypt_data"/>
+		<image name="hd_g_out_decrypt_users" filename="hd_g_out_decrypt_users"/>
+		<image name="hd_g_out_disable_mtp" filename="hd_g_out_disable_mtp"/>
+		<image name="hd_g_out_do_not_install" filename="hd_g_out_do_not_install"/>
+		<image name="hd_g_out_edit_file" filename="hd_g_out_edit_file"/>
+		<image name="hd_g_out_enable_adb" filename="hd_g_out_enable_adb"/>
+		<image name="hd_g_out_enable_fastboot" filename="hd_g_out_enable_fastboot"/>
+		<image name="hd_g_out_enable_mtp" filename="hd_g_out_enable_mtp"/>
+		<image name="hd_g_out_exfat" filename="hd_g_out_exfat"/>
+		<image name="hd_g_out_ext2" filename="hd_g_out_ext2"/>
+		<image name="hd_g_out_ext3" filename="hd_g_out_ext3"/>
+		<image name="hd_g_out_ext4" filename="hd_g_out_ext4"/>
+		<image name="hd_g_out_f2fs" filename="hd_g_out_f2fs"/>
+		<image name="hd_g_out_fat" filename="hd_g_out_fat"/>
+		<image name="hd_g_out_file_manager" filename="hd_g_out_file_manager"/>
+		<image name="hd_g_out_install_image" filename="hd_g_out_install_image"/>
+		<image name="hd_g_out_install_zip" filename="hd_g_out_install_zip"/>
+		<image name="hd_g_out_keep_read_only" filename="hd_g_out_keep_read_only"/>
+		<image name="hd_g_out_mount_usb_storage" filename="hd_g_out_mount_usb_storage"/>
+		<image name="hd_g_out_move" filename="hd_g_out_move"/>
+		<image name="hd_g_out_ok" filename="hd_g_out_ok"/>
+		<image name="hd_g_out_open_terminal_here" filename="hd_g_out_open_terminal_here"/>
+		<image name="hd_g_out_refresh_sizes" filename="hd_g_out_refresh_sizes"/>
+		<image name="hd_g_out_rename_file" filename="hd_g_out_rename_file"/>
+		<image name="hd_g_out_rename_folder" filename="hd_g_out_rename_folder"/>
+		<image name="hd_g_out_repair_file_system" filename="hd_g_out_repair_file_system"/>
+		<image name="hd_g_out_repair_or_change_file_system" filename="hd_g_out_repair_or_change_file_system"/>
+		<image name="hd_g_out_resize_file_system" filename="hd_g_out_resize_file_system"/>
+		<image name="hd_g_out_restore_defaults" filename="hd_g_out_restore_defaults"/>
+		<image name="hd_g_out_select_language" filename="hd_g_out_select_language"/>
+		<image name="hd_g_out_select_storage" filename="hd_g_out_select_storage"/>
+		<image name="hd_g_out_set_language" filename="hd_g_out_set_language"/>
+		<image name="hd_g_out_slot_a" filename="hd_g_out_slot_a"/>
+		<image name="hd_g_out_slot_b" filename="hd_g_out_slot_b"/>
+		<image name="hd_g_out_terminal" filename="hd_g_out_terminal"/>
+		<image name="hd_g_out_unmount" filename="hd_g_out_unmount"/>
+		<image name="hd_g_out_wipe_cache_dalvik" filename="hd_g_out_wipe_cache_dalvik"/>
+		<image name="hd_g_out_wipe_dalvik" filename="hd_g_out_wipe_dalvik"/>
+		<image name="hd_g_pri_copy_log" filename="hd_g_pri_copy_log"/>
+		<image name="hd_g_pri_reboot" filename="hd_g_pri_reboot"/>
+		<image name="hd_g_pri_reboot_system" filename="hd_g_pri_reboot_system"/>
+		<image name="hd_hit_96" filename="hd_hit_96"/>
 		<image name="hd_hit_back" filename="hd_hit_back"/>
+		<image name="hd_hit_full" filename="hd_hit_full"/>
+		<image name="hd_hit_name" filename="hd_hit_name"/>
+		<image name="hd_hit_note" filename="hd_hit_note"/>
+		<image name="hd_hit_slot" filename="hd_hit_slot"/>
+		<image name="hd_hit_status" filename="hd_hit_status"/>
+		<image name="hd_ic_advanced" filename="hd_ic_advanced"/>
+		<image name="hd_ic_backup" filename="hd_ic_backup"/>
+		<image name="hd_ic_console" filename="hd_ic_console"/>
+		<image name="hd_ic_file" filename="hd_ic_file"/>
+		<image name="hd_ic_folder" filename="hd_ic_folder"/>
+		<image name="hd_ic_install" filename="hd_ic_install"/>
+		<image name="hd_ic_lock" filename="hd_ic_lock"/>
+		<image name="hd_ic_mount" filename="hd_ic_mount"/>
+		<image name="hd_ic_reboot" filename="hd_ic_reboot"/>
+		<image name="hd_ic_restore" filename="hd_ic_restore"/>
+		<image name="hd_ic_settings" filename="hd_ic_settings"/>
+		<image name="hd_ic_wipe_red" filename="hd_ic_wipe_red"/>
+		<image name="hd_mark" filename="hd_mark"/>
+		<image name="hd_mark_big" filename="hd_mark_big"/>
 		<image name="hd_nv_back" filename="hd_nv_back"/>
 		<image name="hd_nv_console" filename="hd_nv_console"/>
 		<image name="hd_nv_home" filename="hd_nv_home"/>
+		<image name="hd_prow" filename="hd_prow"/>
+		<image name="hd_pwr" filename="hd_pwr"/>
+		<image name="hd_rb_download" filename="hd_rb_download"/>
+		<image name="hd_rb_fastboot" filename="hd_rb_fastboot"/>
+		<image name="hd_rb_poweroff" filename="hd_rb_poweroff"/>
+		<image name="hd_rb_poweroff_w" filename="hd_rb_poweroff_w"/>
+		<image name="hd_rb_recovery" filename="hd_rb_recovery"/>
+		<image name="hd_rb_system" filename="hd_rb_system"/>
+		<image name="hd_res_fail" filename="hd_res_fail"/>
+		<image name="hd_res_ok" filename="hd_res_ok"/>
 		<image name="hd_ring_00" filename="hd_ring_00"/>
 		<image name="hd_ring_01" filename="hd_ring_01"/>
 		<image name="hd_ring_02" filename="hd_ring_02"/>
@@ -138,85 +205,39 @@
 		<image name="hd_ring_18" filename="hd_ring_18"/>
 		<image name="hd_ring_19" filename="hd_ring_19"/>
 		<image name="hd_ring_20" filename="hd_ring_20"/>
+		<image name="hd_row" filename="hd_row"/>
+		<image name="hd_slider_touch_dng" filename="hd_slider_touch_dng"/>
+		<image name="hd_slider_used_dng" filename="hd_slider_used_dng"/>
+		<image name="hd_slot_a" filename="hd_slot_a"/>
+		<image name="hd_slot_b" filename="hd_slot_b"/>
+		<image name="hd_sq_bad" filename="hd_sq_bad"/>
+		<image name="hd_sq_mute" filename="hd_sq_mute"/>
+		<image name="hd_sq_ok" filename="hd_sq_ok"/>
+		<image name="hd_sq_warn" filename="hd_sq_warn"/>
+		<image name="hd_tab_advanced_off" filename="hd_tab_advanced_off"/>
+		<image name="hd_tab_advanced_on" filename="hd_tab_advanced_on"/>
+		<image name="hd_tab_backup_off" filename="hd_tab_backup_off"/>
+		<image name="hd_tab_backup_on" filename="hd_tab_backup_on"/>
+		<image name="hd_tab_hit" filename="hd_tab_hit"/>
+		<image name="hd_tab_install_off" filename="hd_tab_install_off"/>
+		<image name="hd_tab_install_on" filename="hd_tab_install_on"/>
+		<image name="hd_tab_mount_off" filename="hd_tab_mount_off"/>
+		<image name="hd_tab_mount_on" filename="hd_tab_mount_on"/>
+		<image name="hd_tab_pill" filename="hd_tab_pill"/>
+		<image name="hd_tab_reboot_off" filename="hd_tab_reboot_off"/>
+		<image name="hd_tab_reboot_on" filename="hd_tab_reboot_on"/>
 		<image name="hd_w_dng_discard_update" filename="hd_w_dng_discard_update"/>
-		<image name="hd_w_out_verify_files" filename="hd_w_out_verify_files"/>
-		<image name="hd_w_pri_install_update" filename="hd_w_pri_install_update"/>
 		<image name="hd_w_out_cancel" filename="hd_w_out_cancel"/>
+		<image name="hd_w_out_verify_files" filename="hd_w_out_verify_files"/>
+		<image name="hd_w_pri_close" filename="hd_w_pri_close"/>
+		<image name="hd_w_pri_install_update" filename="hd_w_pri_install_update"/>
 		<image name="hd_w_pri_switch_to_slot_a" filename="hd_w_pri_switch_to_slot_a"/>
 		<image name="hd_w_pri_switch_to_slot_b" filename="hd_w_pri_switch_to_slot_b"/>
-		<image name="hd_card_name" filename="hd_card_name"/>
-		<image name="hd_con_big" filename="hd_con_big"/>
-		<image name="hd_hit_name" filename="hd_hit_name"/>
-		<image name="hd_b_out_encrypt" filename="hd_b_out_encrypt"/>
-		<image name="hd_b_out_refresh_sizes" filename="hd_b_out_refresh_sizes"/>
-		<image name="hd_b_out_select_storage" filename="hd_b_out_select_storage"/>
-		<image name="hd_w_pri_close" filename="hd_w_pri_close"/>
-		<image name="hd_cd_1008x520_11141C" filename="hd_cd_1008x520_11141C"/>
-		<image name="hd_cd_1008x540_11141C" filename="hd_cd_1008x540_11141C"/>
-		<image name="hd_cd_1008x600_11141C" filename="hd_cd_1008x600_11141C"/>
-		<image name="hd_fr_1000x1190" filename="hd_fr_1000x1190"/>
-		<image name="hd_fr_1008x1258" filename="hd_fr_1008x1258"/>
-		<image name="hd_fr_1008x1332" filename="hd_fr_1008x1332"/>
-		<image name="hd_fr_1008x1591" filename="hd_fr_1008x1591"/>
-		<image name="hd_fr_1008x629" filename="hd_fr_1008x629"/>
-		<image name="hd_fr_1008x962" filename="hd_fr_1008x962"/>
-		<image name="hd_fr_1008x990" filename="hd_fr_1008x990"/>
-		<image name="hd_g_dng_clear_zip_queue" filename="hd_g_dng_clear_zip_queue"/>
-		<image name="hd_g_dng_delete" filename="hd_g_dng_delete"/>
-		<image name="hd_g_dng_delete_backup" filename="hd_g_dng_delete_backup"/>
-		<image name="hd_g_dng_format_data" filename="hd_g_dng_format_data"/>
-		<image name="hd_g_dng_wipe_cache_dalvik" filename="hd_g_dng_wipe_cache_dalvik"/>
-		<image name="hd_g_dng_wipe_dalvik" filename="hd_g_dng_wipe_dalvik"/>
-		<image name="hd_g_dng_wipe_encryption" filename="hd_g_dng_wipe_encryption"/>
-		<image name="hd_g_out_add_more_zips" filename="hd_g_out_add_more_zips"/>
-		<image name="hd_g_out_advanced_wipe" filename="hd_g_out_advanced_wipe"/>
-		<image name="hd_g_out_append_date" filename="hd_g_out_append_date"/>
-		<image name="hd_g_out_back" filename="hd_g_out_back"/>
-		<image name="hd_g_out_cancel" filename="hd_g_out_cancel"/>
-		<image name="hd_g_out_change_file_system" filename="hd_g_out_change_file_system"/>
-		<image name="hd_g_out_chmod" filename="hd_g_out_chmod"/>
-		<image name="hd_g_out_chmod_755" filename="hd_g_out_chmod_755"/>
-		<image name="hd_g_out_copy_file" filename="hd_g_out_copy_file"/>
-		<image name="hd_g_out_copy_folder" filename="hd_g_out_copy_folder"/>
-		<image name="hd_g_out_decrypt_data" filename="hd_g_out_decrypt_data"/>
-		<image name="hd_g_out_decrypt_users" filename="hd_g_out_decrypt_users"/>
-		<image name="hd_g_out_disable_mtp" filename="hd_g_out_disable_mtp"/>
-		<image name="hd_g_out_do_not_install" filename="hd_g_out_do_not_install"/>
-		<image name="hd_g_out_edit_file" filename="hd_g_out_edit_file"/>
-		<image name="hd_g_out_enable_adb" filename="hd_g_out_enable_adb"/>
-		<image name="hd_g_out_enable_fastboot" filename="hd_g_out_enable_fastboot"/>
-		<image name="hd_g_out_enable_mtp" filename="hd_g_out_enable_mtp"/>
-		<image name="hd_g_out_exfat" filename="hd_g_out_exfat"/>
-		<image name="hd_g_out_ext2" filename="hd_g_out_ext2"/>
-		<image name="hd_g_out_ext3" filename="hd_g_out_ext3"/>
-		<image name="hd_g_out_ext4" filename="hd_g_out_ext4"/>
-		<image name="hd_g_out_f2fs" filename="hd_g_out_f2fs"/>
-		<image name="hd_g_out_fat" filename="hd_g_out_fat"/>
-		<image name="hd_g_out_install_image" filename="hd_g_out_install_image"/>
-		<image name="hd_g_out_install_zip" filename="hd_g_out_install_zip"/>
-		<image name="hd_g_out_keep_read_only" filename="hd_g_out_keep_read_only"/>
-		<image name="hd_g_out_mount_usb_storage" filename="hd_g_out_mount_usb_storage"/>
-		<image name="hd_g_out_move" filename="hd_g_out_move"/>
-		<image name="hd_g_out_ok" filename="hd_g_out_ok"/>
-		<image name="hd_g_out_open_terminal_here" filename="hd_g_out_open_terminal_here"/>
-		<image name="hd_g_out_rename_file" filename="hd_g_out_rename_file"/>
-		<image name="hd_g_out_rename_folder" filename="hd_g_out_rename_folder"/>
-		<image name="hd_g_out_repair_file_system" filename="hd_g_out_repair_file_system"/>
-		<image name="hd_g_out_repair_or_change_file_system" filename="hd_g_out_repair_or_change_file_system"/>
-		<image name="hd_g_out_resize_file_system" filename="hd_g_out_resize_file_system"/>
-		<image name="hd_g_out_restore_defaults" filename="hd_g_out_restore_defaults"/>
-		<image name="hd_g_out_select_language" filename="hd_g_out_select_language"/>
-		<image name="hd_g_out_select_storage" filename="hd_g_out_select_storage"/>
-		<image name="hd_g_out_set_language" filename="hd_g_out_set_language"/>
-		<image name="hd_g_out_slot_a" filename="hd_g_out_slot_a"/>
-		<image name="hd_g_out_slot_b" filename="hd_g_out_slot_b"/>
-		<image name="hd_g_out_unmount" filename="hd_g_out_unmount"/>
-		<image name="hd_g_pri_reboot" filename="hd_g_pri_reboot"/>
-		<image name="hd_g_pri_reboot_system" filename="hd_g_pri_reboot_system"/>
-		<image name="hd_res_fail" filename="hd_res_fail"/>
-		<image name="hd_res_ok" filename="hd_res_ok"/>
-		<image name="hd_cd_1008x330_11141C" filename="hd_cd_1008x330_11141C"/>
-		<image name="hd_cd_1008x560_11141C" filename="hd_cd_1008x560_11141C"/>
+		<image name="hd_wide_dng" filename="hd_wide_dng"/>
+		<image name="hd_wide_out" filename="hd_wide_out"/>
+		<image name="hd_wide_pri" filename="hd_wide_pri"/>
+		<animation name="hdsplash" filename="hdsplash"/>
+		<animation name="hdcomet" filename="hdcomet"/>
 		<image name="logo" filename="logo" retainaspect="1"/>
 		<image name="main_button" filename="main_button"/>
 		<image name="main_button_half_height" filename="main_button_half_height"/>
@@ -275,6 +296,8 @@
 
 	<variables>
 		<variable name="tw_samsung_navbar" value="0" persist="1"/>
+		<variable name="hd_intro_t" value="0"/>
+		<variable name="hd_cf_dng" value="0"/>
 		<variable name="hd_tab" value="0"/>
 		<variable name="hd_intro_done" value="0"/>
 		<variable name="hd_sel" value="4"/>
@@ -383,7 +406,7 @@
 		<variable name="navbar_btn_y" value="2160"/>
 		<variable name="keyboard_y" value="1328"/>
 		<variable name="keyboard_terminal_y" value="1218"/>
-		<variable name="background_color" value="#0A0C11"/>
+		<variable name="background_color" value="#0B0D12"/>
 		<variable name="accent_color" value="#8A4BFF"/>
 		<variable name="accent_color_semitransparent" value="#8A4BFF30"/>
 		<variable name="text_color" value="#ECEFF6"/>
@@ -398,6 +421,8 @@
 		<variable name="status_bg" value="#07080C"/>
 		<variable name="nav_bg" value="#0F1219"/>
 		<variable name="text_muted" value="#8D96AA"/>
+		<variable name="button_text_color" value="#FFFFFF"/>
+		<variable name="fileselector_highlight_font_color" value="#ECEFF6"/>
 		<variable name="accent_bright" value="#B48CFF"/>
 		<variable name="danger_color" value="#FF4D6A"/>
 		<variable name="line_color" value="#262D3E"/>
@@ -461,7 +486,7 @@
 			<text color="%text_muted%"><font resource="font_xs"/><placement x="40" y="20"/><text>%tw_time%</text></text>
 			<image><image resource="hd_batt"/><placement x="872" y="28"/></image>
 			<text color="%text_muted%"><font resource="font_xs"/><placement x="928" y="20"/><text>%tw_battery%</text></text>
-			<image><image resource="hd_back"/><placement x="52" y="164"/></image>
+			<image><condition var1="tw_busy" var2="0"/><image resource="hd_back"/><placement x="52" y="164"/></image>
 			<button><condition var1="tw_busy" var2="0"/><placement x="0" y="96"/><image resource="hd_hit_back"/><action function="key">back</action></button>
 			<fill color="%nav_bg%"><condition var1="tw_busy" var2="0"/><placement x="0" y="%navbar_y%" w="%screen_width%" h="176"/></fill>
 			<fill color="%line_color%"><condition var1="tw_busy" var2="0"/><placement x="0" y="%navbar_y%" w="%screen_width%" h="2"/></fill>
@@ -495,7 +520,9 @@
 			<image><condition var1="ui_progress" op="&gt;=" var2="95"/><condition var1="ui_progress" op="&lt;" var2="100"/><image resource="hd_ring_19"/><placement x="280" y="330"/></image>
 			<image><condition var1="ui_progress" op="&gt;=" var2="100"/><image resource="hd_ring_20"/><placement x="280" y="330"/></image>
 			<progressbar><placement x="0" y="0"/><resource empty="hd_hit_96" full="hd_hit_96"/><data name="ui_progress"/></progressbar>
-			<text color="%text_color%"><font resource="font_xl"/><placement x="540" y="525" placement="5"/><text>%ui_progress%%</text></text>
+			<animation><condition var1="tw_operation_state" var2="0"/><placement x="280" y="330"/><resource name="hdcomet"/><speed fps="24" render="1"/><loop frame="1"/></animation>
+			<text color="%text_color%"><font resource="font_xl"/><placement x="540" y="540" placement="5"/><text>%ui_progress%%</text></text>
+			<text color="%text_muted%"><condition var1="tw_operation_state" var2="0"/><font resource="font_xs"/><placement x="540" y="1640" placement="5"/><text>Working. Do not reboot until this finishes.</text></text>
 			</template>
 
 		<template name="sort_options">
@@ -616,7 +643,7 @@
 
 		<template name="tabs_backup">
 			<fill color="%surface_color%">
-				<placement x="0" y="row1_y" w="%screen_width%" h="tab_height"/>
+				<placement x="0" y="%row1_y%" w="%screen_width%" h="%tab_height%"/>
 			</fill>
 
 			<button style="tab">
@@ -634,7 +661,7 @@
 
 		<template name="tabs_settings">
 			<fill color="%surface_color%">
-				<placement x="0" y="row1_y" w="%screen_width%" h="tab_height"/>
+				<placement x="0" y="%row1_y%" w="%screen_width%" h="%tab_height%"/>
 			</fill>
 
 			<button style="tab">

@@ -62,6 +62,14 @@ TWRP_INCLUDE_LOGCAT := true
 TARGET_RECOVERY_DEVICE_MODULES += debuggerd
 TW_RECOVERY_ADDITIONAL_RELINK_FILES += $(TARGET_OUT_EXECUTABLES)/debuggerd
 
+# The recovery binary links android.hardware.weaver@1.0.so, and the weaver shim needs the AIDL NDK library.
+# TWRP only copies weaver@1.0 when hardware/interfaces/weaver is in the tree, which the minimal manifest lacks,
+# so relink both into the recovery explicitly. Without them the recovery cannot start.
+TARGET_RECOVERY_DEVICE_MODULES += android.hardware.weaver@1.0
+TW_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += \
+    $(TARGET_OUT_SHARED_LIBRARIES)/android.hardware.weaver@1.0.so \
+    $(TARGET_OUT_SHARED_LIBRARIES)/android.hardware.weaver-V1-ndk_platform.so
+
 # Display
 TARGET_SCREEN_DENSITY := 390
 TARGET_SCREEN_HEIGHT := 2340

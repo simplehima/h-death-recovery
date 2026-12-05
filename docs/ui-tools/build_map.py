@@ -37,7 +37,7 @@ def gen_assets():
     line = G.hx("222735")
     for name, h in (("hd_prow", 148), ("hd_row", 140)):
         im = Image.new("RGBA", (W, h), (0, 0, 0, 0)); ImageDraw.Draw(im).rectangle((0, h - 2, W, h), fill=line); save(im, name)
-    solid(W, 84, "hd_hit_status"); solid(W, 92, "hd_hit_note"); solid(270, 176, "hd_tab_hit"); solid(96, 96, "hd_hit_96"); solid(96, 96, "hd_hit_slot")
+    solid(W, H, "hd_hit_full"); solid(W, 84, "hd_hit_status"); solid(W, 92, "hd_hit_note"); solid(270, 176, "hd_tab_hit"); solid(96, 96, "hd_hit_96"); solid(96, 96, "hd_hit_slot")
     for n, c in (("ok", "3DDC97"), ("warn", "FFC857"), ("mute", "8D96AA"), ("bad", "FF4D6A")):
         im, d = G.canvas(22, 22); G.rr(d, (0, 0, 22, 22), 5, fill=G.hx(c)); G.done(im, 22, 22, "hd_sq_" + n)
     for ic in ("mount", "install", "backup", "advanced"):
@@ -148,9 +148,13 @@ def gen_assets2():
     save(G.icon_img("back", 56, G.hx("ECEFF6"), 8), "hd_back")
     TW, TH = 488, 290
     for key, icon, tint, fg, border in (("system", "home", "261A4B", "B48CFF", "262D3E"), ("recovery", "restore", "261A4B", "B48CFF", "262D3E"),
-                                         ("download", "arrow_d", "261A4B", "B48CFF", "262D3E"), ("poweroff", "reboot", "3F1C28", "FF4D6A", "5A2634")):
+                                         ("download", "arrow_d", "261A4B", "B48CFF", "262D3E"), ("fastboot", "advanced", "261A4B", "B48CFF", "262D3E"), ("poweroff", "reboot", "3F1C28", "FF4D6A", "5A2634")):
         im, d = G.canvas(TW, TH); G.rr(d, (0, 0, TW, TH), 34, fill=G.hx("11141C"), outline=G.hx(border), width=2)
         G.rr(d, (28, 28, 132, 132), 28, fill=G.hx(tint)); G.draw_icon(icon, G.Ico(d, 52, 52, 56, G.hx(fg), 8)); G.done(im, TW, TH, "hd_rb_" + key)
+    # power off is a full-width bar under the 2x2 grid, so the grid stays even
+    im, d = G.canvas(1000, 170); G.rr(d, (0, 0, 1000, 170), 34, fill=G.hx("11141C"), outline=G.hx("5A2634"), width=2)
+    G.rr(d, (28, 28, 142, 142), 28, fill=G.hx("3F1C28")); G.draw_icon("reboot", G.Ico(d, 57, 57, 56, G.hx("FF4D6A"), 8))
+    G.draw_icon("chev_r", G.Ico(d, 920, 61, 48, G.hx("8D96AA"), 8)); G.done(im, 1000, 170, "hd_rb_poweroff_w")
     im, d = G.canvas(1000, 330); G.rr(d, (0, 0, 1000, 330), 34, fill=G.hx("11141C"), outline=G.hx("262D3E"), width=2); G.done(im, 1000, 330, "hd_card_ota")
     im, d = G.canvas(1000, 700); G.rr(d, (0, 0, 1000, 700), 30, fill=G.hx("06070B"), outline=G.hx("222735"), width=2); G.done(im, 1000, 700, "hd_con_box")
     im, d = G.canvas(160, 160)
@@ -189,6 +193,7 @@ def rb(param, t1, text, slider, done):
 REBOOT_TILES = [
     ("system", "System", "Boot Android", rb("system", "Reboot to system?", "", "Swipe to Reboot", "Rebooting...")),
     ("recovery", "Recovery", "Restart this recovery", rb("recovery", "Reboot to recovery?", "", "Swipe to Reboot", "Rebooting...")),
+    ("fastboot", "Fastboot", "fastbootd, USB commands", rb("fastboot", "Reboot to fastboot?", "", "Swipe to Reboot", "Rebooting...")),
     ("download", "Download", "Odin mode", rb("download", "Reboot to download mode?", "", "Swipe to Reboot", "Rebooting...")),
     ("poweroff", "Power off", "Shut the phone down", rb("poweroff", "Power off the phone?", "", "Swipe to Power Off", "Turning Off...")),
 ]
@@ -198,7 +203,7 @@ ROWS = {
     2: [("row", "backup", "Create backup", "choose partitions", [A("page", "backup")]), ("row", "restore", "Restore", "pick a saved backup", [A("page", "restore")])],
     3: [("lbl", "TOOLS"), ("row", "console", "Terminal", "root shell", [A("page", "terminalcommand")]), ("row", "folder", "File manager", "browse and edit files", [A("page", "filemanagerlist")]),
         ("row", "mount", "Mount", "system, vendor, data", [A("page", "mount")]), ("row", "settings", "Settings", "haptics, display, time", [A("page", "settings")]),
-        ("row", "advanced", "Advanced", "partitions, ADB, more", [A("page", "advanced")]),
+        ("row", "advanced", "Advanced", "logs, contexts, sideload", [A("page", "advanced")]),
         ("lbl", "UTILITIES"), ("row", "file", "Copy log", "save the recovery log to /sdcard", [A("page", "copylog")]), ("row", "lock", "Fix contexts", "restore SELinux labels", [A("page", "fixcontexts")]),
         ("row", "console", "Screenshot", "saved to Pictures", [A("screenshot")]), ("row", "restore", "Reload theme", "apply theme changes", [A("reload")]),
         ("lbl", "DANGER"), ("row", "wipe_red", "Wipe", "cache, data, internal", [A("page", "wipe")])],
@@ -225,7 +230,7 @@ def build_page():
     status_bar()
     img(40, 120, "hd_mark")
     txt(160, 112, "H-DEATH", "font_brand", TEXT)
-    txt(160, 172, "Recovery 2.4  ·  SM-A556E", "font_xs", MUTED)
+    txt(160, 172, "Recovery 2.5  ·  SM-A556E", "font_xs", MUTED)
     img(840, 120, "hd_slot_a", [("tw_active_slot", "A")]); img(840, 120, "hd_slot_b", [("tw_active_slot", "B")])
     btn(840, 120, "hd_hit_slot", [A("page", "hd_slot_a")], c=[("tw_active_slot", "B")], hl=False); btn(936, 120, "hd_hit_slot", [A("page", "hd_slot_b")], c=[("tw_active_slot", "A")], hl=False)
     fill(0, 252, W, 2, LINE); fill(0, 254, W, 90, SURF)
@@ -239,7 +244,7 @@ def build_page():
     for i, (nm, sfx, desc, state, fs) in enumerate(PARTS):
         y = Y0 + i * RH; c0 = T(0)
         sel = [("hd_sel", str(i))]
-        fill(0, y, W, RH - 2, SURF, c0 + sel)
+        fill(0, y, W, RH - 2, "#1B1730", c0 + sel)
         if i == 4:
             img(40, y + 63, "hd_sq_bad", c0 + enc); img(40, y + 63, "hd_sq_ok", c0 + dec)
         else:
@@ -282,12 +287,19 @@ def build_page():
         emit_rows(t, ROWS[t], Y0, T(t))
     # --- tab 4: reboot ---
     txt(40, Y0 + 28, "REBOOT TO", "font_lbl", MUTED, c=T(4))
-    for k, (key, label, sub, ax) in enumerate(REBOOT_TILES):
+    grid = [t for t in REBOOT_TILES if t[0] != "poweroff"]
+    for k, (key, label, sub, ax) in enumerate(grid):
         x = 40 + (k % 2) * 512; y = Y0 + 92 + (k // 2) * 322
         btn(x, y, "hd_rb_" + key, ax, c=T(4))
-        txt(x + 30, y + 160, label, "font_m", DNG if key == "poweroff" else TEXT, c=T(4))
+        txt(x + 30, y + 160, label, "font_m", TEXT, c=T(4))
         txt(x + 30, y + 218, sub, "font_xs", MUTED, c=T(4))
-    txt(40, Y0 + 92 + 2 * 322 + 14, "Every reboot asks for a swipe to confirm.", "font_xs", MUTED, c=T(4))
+    yp = Y0 + 92 + ((len(grid) + 1) // 2) * 322
+    for key, label, sub, ax in REBOOT_TILES:
+        if key == "poweroff":
+            btn(40, yp, "hd_rb_poweroff_w", ax, c=T(4))
+            txt(200, yp + 34, label, "font_m", DNG, c=T(4))
+            txt(200, yp + 98, sub, "font_xs", MUTED, c=T(4))
+    txt(40, yp + 170 + 32, "Every reboot asks for a swipe to confirm.", "font_xs", MUTED, c=T(4))
     # --- fab ---
     for t in (0, 1, 2):
         btn(740, 1892, "hd_fab", INST_ZIP, c=T(t), hl=False)
@@ -306,6 +318,11 @@ def build_page():
         btn(216 * i, 2072, "hd_tab_hit", [A("set", "hd_tab=%d" % i)], hl=False)
     return to_xml() + SHOT
 
+
+DISCARD = [A("set", "tw_back=main2"), A("set", "tw_action=terminalcommand"), A("set", "tw_action_param=/system/bin/hdeath-ota clean"),
+           A("set", "tw_has_action2=0"), A("set", "hd_cf_dng=1"), A("set", "tw_text1=Discard the staged update?"),
+           A("set", "tw_text2=The downloaded files are deleted."), A("set", "tw_action_text1=Discarding update..."),
+           A("set", "tw_complete_text1=Update discarded"), A("set", "tw_slider_text=Swipe to Discard"), A("page", "confirm_action")]
 
 def ota_page():
     EL.clear()
@@ -327,7 +344,7 @@ def ota_page():
     ys = (1420, 1556, 1692)
     for (lab, kind, ax), y in zip((("Install update", "pri", [A("queueclear"), A("set", "tw_filename=/sdcard/H-Death/ota/update.zip"), A("queuezip"), A("page", "flash_confirm")]),
                                    ("Verify files", "out", [A("terminalcommand", "/system/bin/hdeath-ota verify")]),
-                                   ("Discard update", "dng", [A("terminalcommand", "/system/bin/hdeath-ota clean"), A("page", "main2")])), ys):
+                                   ("Discard update", "dng", DISCARD)), ys):
         btn(40, y, X.bake(lab, kind, None, 1000, 116, 46, "hd_w_"), ax, c=[("tw_busy", "0")])
     body = to_xml()
     NL = chr(10) + chr(9) * 3
@@ -345,7 +362,10 @@ INTRO_PAGES = (
     '<action><condition var1="hd_intro_done" var2="1"/><condition var1="fileexists" var2="/sdcard/H-Death/ota/update.json"/><actions><action function="set">tw_clear_destination=hd_ota</action><action function="page">clear_vars</action></actions></action>' + chr(10) + chr(9) * 2 + '</page>' + chr(10) + chr(9) * 2 +
     '<page name="hd_intro">' + chr(10) + chr(9) * 3 + '<background color="#0A0C11"/>' + chr(10) + chr(9) * 3 +
     '<animation><placement x="290" y="850"/><resource name="hdsplash"/><speed fps="20" render="1"/><loop frame="25"/></animation>' + chr(10) + chr(9) * 3 +
-    '<action><actions><action function="set">hd_intro_done=1</action><action function="sleep">2600000</action><action function="page">main</action></actions></action>' + chr(10) + chr(9) * 2 + '</page>')
+    '<text color="#8D96AA"><font resource="font_xs"/><placement x="540" y="2120" placement="5"/><text>Tap to skip</text></text>' + chr(10) + chr(9) * 3 +
+    '<button><placement x="0" y="0"/><image resource="hd_hit_full"/><action function="page">main</action></button>' + chr(10) + chr(9) * 3 +
+    '<action><actions><action function="set">hd_intro_done=1</action><action function="set">hd_intro_t=0</action><action function="sleep">4800000</action><action function="set">hd_intro_t=1</action></actions></action>' + chr(10) + chr(9) * 3 +
+    '<action><condition var1="hd_intro_t" var2="1"/><action function="page">main</action></action>' + chr(10) + chr(9) * 2 + '</page>')
 
 ADV_ROWS = [
     ("lbl", "SYSTEM"),
@@ -412,13 +432,58 @@ def slideout_page():
     return ('<page name="slideout">' + NL + body + NL + '<action><touch key="power"/><action function="togglebacklight"/></action>' + NL +
             '<action><touch key="back"/><action function="overlay"/></action>' + chr(10) + chr(9) * 2 + "</page>")
 
+def fastboot_reboot_page(name="fastbootreboot", back_page="fastboot"):
+    """A Reboot menu drawn like the Reboot tab: 2x2 tiles and the power-off bar. Back returns to back_page."""
+    EL.clear()
+    fb = lambda ax: [A("set", "tw_back=" + name) if a == A("set", "tw_back=main2") else a for a in ax]
+    txt(40, Y0 + 28, "REBOOT TO", "font_lbl", MUTED)
+    grid = [t for t in REBOOT_TILES if t[0] != "poweroff"]
+    for k, (key, label, sub, ax) in enumerate(grid):
+        x = 40 + (k % 2) * 512; y = Y0 + 92 + (k // 2) * 322
+        btn(x, y, "hd_rb_" + key, fb(ax))
+        txt(x + 30, y + 160, label, "font_m", TEXT)
+        txt(x + 30, y + 218, sub, "font_xs", MUTED)
+    yp = Y0 + 92 + ((len(grid) + 1) // 2) * 322
+    for key, label, sub, ax in REBOOT_TILES:
+        if key == "poweroff":
+            btn(40, yp, "hd_rb_poweroff_w", fb(ax))
+            txt(200, yp + 34, label, "font_m", DNG)
+            txt(200, yp + 98, sub, "font_xs", MUTED)
+    txt(40, yp + 170 + 32, "Every reboot asks for a swipe to confirm.", "font_xs", MUTED)
+    NLp = chr(10) + chr(9) * 3
+    return ('<page name="' + name + '">' + NLp + '<template name="page"/>' + NLp +
+            '<text style="text_l"><placement x="%col1_x_header%" y="%row3_header_y%"/><text>{@reboot_hdr=Reboot}</text></text>' + NLp +
+            to_xml() + NLp +
+            '<action><touch key="back"/><action function="page">' + back_page + '</action></action>' + NLp +
+            '<action><touch key="home"/><action function="page">main</action></action>' + chr(10) + chr(9) * 2 + '</page>')
+
 def swap_page(s, name, new):
     s2, n = re.subn(r'<page name="%s">.*?</page>' % name, lambda m: new, s, count=1, flags=re.S)
     assert n == 1, name
     return s2
 
+UI_FONTS = (('<font name="font_l" filename="RobotoCondensed-Regular.ttf" size="60"/>', '<font name="font_l" filename="Orbitron.ttf" size="48"/>'),
+            ('<font name="font_m" filename="RobotoCondensed-Regular.ttf" size="42"/>', '<font name="font_m" filename="Rajdhani-SemiBold.ttf" size="46"/>'),
+            ('<font name="font_s" filename="RobotoCondensed-Regular.ttf" size="34"/>', '<font name="font_s" filename="Rajdhani-SemiBold.ttf" size="38"/>'),
+            ('<font name="keylabel" filename="RobotoCondensed-Regular.ttf" size="64"/>', '<font name="keylabel" filename="Orbitron.ttf" size="52"/>'),
+            ('<font name="keylabel-small" filename="RobotoCondensed-Regular.ttf" size="46"/>', '<font name="keylabel-small" filename="Rajdhani-SemiBold.ttf" size="48"/>'),
+            ('<font name="keylabel-longpress" filename="RobotoCondensed-Regular.ttf" size="32"/>', '<font name="keylabel-longpress" filename="Rajdhani-SemiBold.ttf" size="34"/>'))
+UI_VARS = (('<variable name="background_color" value="#0A0C11"/>', '<variable name="background_color" value="#0B0D12"/>'),
+           ('<placement x="0" y="row1_y" w="%screen_width%" h="tab_height"/>', '<placement x="0" y="%row1_y%" w="%screen_width%" h="%tab_height%"/>'))
+
+def patch_ui_text(s):
+    for a, b in UI_FONTS + UI_VARS:
+        s = s.replace(a, b)
+    if 'name="button_text_color"' not in s:   # used by stock styles but never defined
+        s = s.replace('<variable name="accent_bright"', '<variable name="button_text_color" value="#FFFFFF"/>\n\t\t<variable name="fileselector_highlight_font_color" value="#ECEFF6"/>\n\t\t<variable name="accent_bright"', 1)
+    return s
+
 def patch_splash():
     p = os.path.join(THEME, "splash.xml"); s = open(p, encoding="utf-8").read()
+    s = s.replace('<font name="font_l" filename="RobotoCondensed-Regular.ttf" size="52"/>', '<font name="font_l" filename="Orbitron.ttf" size="40"/>')
+    if '<animation name="hdsplash"' not in s:
+        s = s.replace('<font name="font_l" filename="Orbitron.ttf" size="40"/>', '<font name="font_l" filename="Orbitron.ttf" size="40"/>\n\t\t<animation name="hdsplash" filename="hdsplash"/>', 1)
+    s = s.replace('<placement x="540" y="1320" placement="4"/>', '<placement x="540" y="1420" placement="4"/>').replace('<placement x="540" y="1390" placement="5"/>', '<placement x="540" y="1500" placement="5"/>')
     anim = '<animation><placement x="290" y="850"/><resource name="hdsplash"/><speed fps="20" render="1"/><loop frame="25"/></animation>'
     s = re.sub(r'<animation>.*?</animation>', lambda m: anim, s, flags=re.S)
     s = re.sub(r'<image>\s*<image resource="splashlogo"/>.*?</image>', lambda m: anim, s, flags=re.S)
@@ -436,6 +501,7 @@ def patch():
     S.restyle(open(os.path.join(ROOT, "common", "portrait.xml"), encoding="utf-8").read())   # bake its images too
     p = os.path.join(THEME, "ui.xml"); s = open(p, encoding="utf-8").read()
     s = X.patch_templates(s)
+    s = patch_ui_text(s)
     if "font_brand" not in s:
         s = s.replace('<font name="fixed"', '<font name="font_brand" filename="Orbitron.ttf" size="42"/>\n\t\t<font name="font_lbl" filename="Orbitron.ttf" size="28"/>\n\t\t<font name="font_xs" filename="Rajdhani-SemiBold.ttf" size="32"/>\n\t\t<font name="fixed"', 1)
     names = sorted(f[:-4] for f in os.listdir(IMG) if f.startswith("hd_") and f.endswith(".png"))
@@ -443,10 +509,14 @@ def patch():
     res = "".join(TT + '<image name="%s" filename="%s"/>' % (n, n) + NLC for n in names if 'name="%s"' % n not in s)
     if 'name="hdsplash"' not in s:
         res += TT + '<animation name="hdsplash" filename="hdsplash"/>' + NLC
+    if '<animation name="hdcomet"' not in s:   # the template's resource="hdcomet" must not count as registered
+        res += TT + '<animation name="hdcomet" filename="hdcomet"/>' + NLC
     if res:
         s = s.replace(TT + '<image name="logo"', res + TT + '<image name="logo"', 1)
     if 'name="hd_tab"' not in s:
         s = s.replace('<variable name="tw_samsung_navbar" value="0" persist="1"/>', '<variable name="tw_samsung_navbar" value="0" persist="1"/>\n\t\t<variable name="hd_tab" value="0"/>\n\t\t<variable name="hd_sel" value="4"/>', 1)
+    if 'name="hd_intro_t"' not in s:
+        s = s.replace('<variable name="tw_samsung_navbar" value="0" persist="1"/>', '<variable name="tw_samsung_navbar" value="0" persist="1"/>\n\t\t<variable name="hd_intro_t" value="0"/>\n\t\t<variable name="hd_cf_dng" value="0"/>', 1)
     if 'name="hd_intro_done"' not in s:
         s = s.replace('<variable name="hd_tab" value="0"/>', '<variable name="hd_tab" value="0"/>\n\t\t<variable name="hd_intro_done" value="0"/>', 1)
     open(p, "w", encoding="utf-8", newline="\n").write(s)
@@ -464,6 +534,8 @@ def patch():
     s2 = swap_page(s2, "advanced", adv_page())
     s2 = swap_page(s2, "backup", backup_page())
     s2 = swap_page(s2, "slideout", slideout_page())
+    s2 = swap_page(s2, "fastbootreboot", fastboot_reboot_page())
+    s2 = swap_page(s2, "reboot", fastboot_reboot_page("reboot", "main2"))
     # centred brand mark on the unlock pages
     for pg in ("decrypt", "decrypt_pin", "decrypt_pattern", "trydecrypt"):
         m = re.search(r'<page name="%s">.*?</page>' % pg, s2, flags=re.S)

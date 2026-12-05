@@ -11,15 +11,16 @@ Support group: https://t.me/GalaxyA55Global
 
 ## Screenshots
 
-These are mock-ups, not photos of the phone. They are composed from the theme's own images, fonts and layout numbers, so positions and artwork match the build.
+Taken on a Galaxy A55 running v2.5, with the recovery's own screenshot key (Power + Volume Down).
 
-Home, Flash, Backup and Tools tabs:
+<p align="center">
+<img src="docs/screenshots/device/01-home.png" width="24%"> <img src="docs/screenshots/device/02-flash.png" width="24%"> <img src="docs/screenshots/device/03-backup.png" width="24%"> <img src="docs/screenshots/device/04-tools.png" width="24%">
+</p>
+<p align="center">
+<img src="docs/screenshots/device/05-reboot.png" width="24%"> <img src="docs/screenshots/device/06-install-zip.png" width="24%"> <img src="docs/screenshots/device/07-wipe.png" width="24%"> <img src="docs/screenshots/device/08-confirm-reboot.png" width="24%">
+</p>
 
-![Map home, Flash, Backup and Tools tabs](docs/screenshots/map_sheet.png)
-
-Wipe, confirm, install progress and install result, with the new swipe slider:
-
-![Wipe, confirm, install progress and result pages](docs/screenshots/pages_sheet.png)
+Home (partition map), Flash, Backup, Tools, Reboot, the zip picker, Factory reset with the red swipe, and a reboot confirm. Mock-ups of the install progress and result pages are in [docs/screenshots/pages_sheet.png](docs/screenshots/pages_sheet.png).
 
 ## Download
 
@@ -27,9 +28,9 @@ Get the files from the [latest release](https://github.com/simplehima/h-death-re
 
 | File | Use |
 |---|---|
-| `H-Death_Recovery_v2.4_odin.tar` | Odin: put it in the **AP** slot (Auto Reboot off), flash, then boot straight into recovery with Power + Volume Up |
-| `H-Death_Recovery_v2.4_installer.zip` | Flash from an already installed TWRP or H-Death Recovery. It checks the image hash, writes both vendor_boot slots and reads them back |
-| `H-Death_Recovery_v2.4_vendor_boot.img` | Raw image for `fastboot flash vendor_boot` or `dd` |
+| `H-Death_Recovery_v2.5_odin.tar` | Odin: put it in the **AP** slot (Auto Reboot off), flash, then boot straight into recovery with Power + Volume Up |
+| `H-Death_Recovery_v2.5_installer.zip` | Flash from an already installed TWRP or H-Death Recovery. It checks the image hash, writes both vendor_boot slots and reads them back |
+| `H-Death_Recovery_v2.5_vendor_boot.img` | Raw image for `fastboot flash vendor_boot` or `dd` |
 | `SHA256SUMS.txt` | Hashes of the three files |
 
 An unlocked bootloader is required. Back up first.
@@ -44,10 +45,11 @@ Flashing recoveries, firmware and bootloaders can permanently brick a phone, era
 |---|---|
 | Boots, touch, USB/adb, MTP | Working |
 | Crypto / FBE code built in (`keystore2`, `Decrypt_*`) | Working |
-| Data decrypt through TEEGRIS (keymint, gatekeeper, Weaver bridge) | Working on v2.3 |
+| Data decrypt through TEEGRIS (keymint, gatekeeper, Weaver bridge) | Working, checked on v2.5 |
 | Branded animated splash and credits | Working |
-| Partition map UI (`portrait_hdeath` theme) | In v2.4, needs wider device testing |
-| In-recovery OTA client and Updates screen | Done in v2.4, see [docs/OTA.md](docs/OTA.md) |
+| Partition map UI (`portrait_hdeath` theme) | Working, checked on the phone in v2.5 |
+| In-recovery OTA client and Updates screen | Done, see [docs/OTA.md](docs/OTA.md) |
+| Shell tools in recovery (`ls`, `getprop`, `reboot`, busybox applets) | Fixed in v2.5. Earlier builds had a broken `toybox` |
 | ROM-side Updater integration (stages the update, reboots to recovery) | Open, owned by the ROM developer |
 
 Back up before using any build. Decrypt depends on your device keeping its TEE state intact.
@@ -79,6 +81,8 @@ export ALLOW_MISSING_DEPENDENCIES=true
 lunch twrp_a55x-eng
 mka vendorbootimage
 ```
+
+Clone on Linux, or on Windows with `git config core.symlinks true`. The busybox applets in `recovery/root/system/bin` are symlinks. If they are checked out as small text files, the build copies them through the `toybox` links and overwrites `toybox`, and every shell command in recovery breaks.
 
 Or run the **build** workflow under the Actions tab (`workflow_dispatch`). It uploads the `hdeath-recovery` artifact.
 

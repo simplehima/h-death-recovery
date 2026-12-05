@@ -7,7 +7,7 @@
 
 
 1. Splash animation: stock TWRP draws the splash page once and releases it, so an
-   animation can never play. This loops Update/Render/flip for about 2.6 seconds.
+   animation can never play. This loops Update/Render/flip for about 5 seconds.
 2. Pull-down console: a drag that starts in the top strip and moves down opens the
    "slideout" console overlay.
 
@@ -32,7 +32,7 @@ rep("""		PageManager::SelectPackage("splash");
 		PageManager::ReleasePackage("splash");""",
 """		PageManager::SelectPackage("splash");
 		// HDEATH_PATCH: run the splash animation instead of drawing one frame
-		for (int hd_i = 0; hd_i < 80; hd_i++) {
+		for (int hd_i = 0; hd_i < 150; hd_i++) {
 			PageManager::Update();
 			PageManager::Render();
 			flip();
@@ -62,6 +62,8 @@ rep("""		prevx = x;
 		}
 		if (PageManager::NotifyTouch(TOUCH_DRAG, x, y) > 0)""")
 
+if gui_done and "hd_i < 80;" in s:   # older patch: lengthen the splash to about 5 seconds
+    s = s.replace("hd_i < 80;", "hd_i < 150;", 1); gui_done = False
 if not gui_done:
     open(p, "w", encoding="utf-8").write(s)
     print("gui.cpp patched")

@@ -54,6 +54,17 @@ def gen_slider():
     ic.line([(26, 28), (54, 50), (26, 72)])
     ic.line([(48, 28), (76, 50), (48, 72)])
     G.done(im, TW, H, "slider_touch")
+    # red variant for swipes that erase data (registered as hd_ images)
+    g = _gradient(W, H, (122, 26, 46), (255, 77, 106))
+    g.putalpha(_pill_mask(W, H, 70))
+    _save(g, "hd_slider_used_dng")
+    im, d = G.canvas(TW, H)
+    d.ellipse((0, 0, TW * G.SS - 1, H * G.SS - 1), fill=_hx("FF4D6A"))
+    d.ellipse((5 * G.SS, 5 * G.SS, (TW - 5) * G.SS, (H - 5) * G.SS), fill=_hx("FF7A90"))
+    ic = G.Ico(d, 26, 26, 88, _hx("FFFFFF"), 8)
+    ic.line([(26, 28), (54, 50), (26, 72)])
+    ic.line([(48, 28), (76, 50), (48, 72)])
+    G.done(im, TW, H, "hd_slider_touch_dng")
 
 def gen_results():
     """Hexagon result badges for the finished pages: green check, red cross (520x520)."""
@@ -104,9 +115,27 @@ def frame(w, h, r=28):
     _save(im.resize((w, h), Image.LANCZOS), name)
     return name
 
+CF_BADGES = (("system", "home", "B48CFF"), ("recovery", "restore", "B48CFF"), ("fastboot", "advanced", "B48CFF"),
+             ("download", "arrow_d", "B48CFF"), ("poweroff", "reboot", "FF4D6A"))
+HEXP = [(50, 6), (88, 28), (88, 72), (50, 94), (12, 72), (12, 28)]
+
+def gen_confirm_badges():
+    """Hex badges for the confirm page: one per reboot target, plus an amber '!' for every other action (300x300)."""
+    G = B.G
+    for key, icon, col in CF_BADGES + (("warn", None, "FFC857"),):
+        im, d = G.canvas(300, 300)
+        G.Ico(d, 10, 10, 280, G.hx(col), 3.2).line(HEXP, close=True)
+        ico = G.Ico(d, 90, 90, 120, G.hx(col), 8)
+        if icon:
+            G.draw_icon(icon, ico)
+        else:
+            ico.sw = 9; ico.line([(50, 16), (50, 60)]); ico.circle(50, 82, 6, fill=True)
+        G.done(im, 300, 300, "hd_cf_" + key)
+
 def gen_assets():
     gen_slider()
     gen_results()
+    gen_confirm_badges()
 
 # ------------------------------------------------------------------ helpers
 _VARS = None
@@ -131,7 +160,7 @@ def _default_text(t):
     t = m.group(1) if m else t
     return html.unescape(t).strip()
 
-WARN_BTN = ("Format Data", "Delete", "Wipe Encryption", "Wipe Cache", "Wipe Dalvik", "Clear")
+WARN_BTN = ("Format Data", "Delete", "Wipe Encryption", "Clear")   # cache/Dalvik wipes are routine, not red
 def _kind(label):
     if any(k in label for k in WARN_BTN):
         return "dng"
@@ -181,6 +210,8 @@ def add_frames(s):
         i = body.find("<placement")
         conds = body[:i]
         name = frame(w, h)
+        if m.string[m.end():m.end() + 80].lstrip().startswith('<image>') and "hd_fr_" in m.string[m.end():m.end() + 120]:
+            return m.group(0)   # frame already added on an earlier run
         return m.group(0) + '<image>%s<image resource="%s"/><placement x="%d" y="%d"/></image>' % (conds, name, x, y)
     return re.sub(r"<(fileselector|partitionlist)>(.*?)</\1>", one, s, flags=re.S)
 
@@ -212,7 +243,7 @@ def _card_block(x, y, w, h, bar=None, fill="11141C"):
 # ------------------------------------------------------------------ pages
 def wipe_block():
     def build():
-        _card_block(36, 330, 1008, 560, B.DNG)
+        _card_block(36, 330, 1008, 560)
         B.txt(100, 366, "FACTORY RESET", "font_lbl", B.DNG)
         B.txt(100, 420, "Erases apps, settings and cache", "font_m", B.TEXT)
         B.txt(100, 486, "Data, cache and Dalvik are wiped.", "font_xs", B.MUTED)
@@ -225,18 +256,21 @@ def wipe_block():
     return _xml(build)
 
 def confirm_block():
+    """Centered hero: a hex badge showing what the swipe will do, then the question. No side accent bar."""
     def build():
-        _card_block(36, 330, 1008, 330, B.WARN)
-        B.txt(100, 372, "%tw_text1%", "font_m", B.TEXT)
-        B.txt(100, 446, "%tw_text2%", "font_xs", B.WARN)
-        B.txt(100, 508, "%tw_text3%", "font_xs", B.MUTED)
-        B.txt(100, 570, "%tw_text4%", "font_xs", B.DNG)
+        for key, _, _ in CF_BADGES:
+            B.img(390, 380, "hd_cf_" + key, c=[("tw_action", "reboot"), ("tw_reboot_param", key)])
+        B.img(390, 380, "hd_cf_warn", c=[("tw_action", "reboot", "!=")])
+        B.txt(540, 760, "%tw_text1%", "font_m", B.TEXT, place=5)
+        B.txt(540, 836, "%tw_text2%", "font_xs", B.WARN, place=5)
+        B.txt(540, 892, "%tw_text3%", "font_xs", B.MUTED, place=5)
+        B.txt(540, 948, "%tw_text4%", "font_xs", B.DNG, place=5)
         B.txt(540, 1792, "Swipe to confirm, or press back to cancel", "font_xs", B.MUTED, place=5)
     return _xml(build)
 
 def flash_block():
     def build():
-        _card_block(36, 330, 1008, 540, B.WARN)
+        _card_block(36, 330, 1008, 540)
         B.txt(100, 364, "ZIP INSTALL", "font_lbl", B.WARN)
         B.txt(100, 412, "This can install incompatible software", "font_xs", B.TEXT)
         B.txt(100, 456, "and make the phone unusable.", "font_xs", B.TEXT)
@@ -271,7 +305,11 @@ def restyle(s):
     s = _page(s, "wipe", wipe)
 
     def confirm(p):
-        if 'hd_cd_' in p or 'hd_card_name' in p: return p   # already restyled
+        if 'hd_cf_' in p: return p   # already on the hero design
+        if 'hd_cd_' in p:            # first restyle (card + side bar): swap it for the hero block
+            p2, n = re.subn(r'<image><image resource="hd_cd_.*?press back to cancel</text></text>', lambda m: confirm_block().strip(), p, count=1, flags=re.S)
+            if n != 1: print("stock_extra: confirm upgrade skipped")
+            return p2
         p2, n = re.subn(r'<text style="text_m_accent">\s*<placement x="%center_x%" y="%row2_y%" placement="5"/>.*?(?=<slider>)',
                         lambda m: confirm_block() + NL, p, count=1, flags=re.S)
         if n != 1: print("stock_extra: page edit skipped (already applied?):", "confirm")
@@ -301,4 +339,109 @@ def restyle(s):
 
     s = restyle_buttons(s)
     s = add_frames(s)
+    s = fixes(s)
+    return s
+
+# ------------------------------------------------------------------ review fixes (all idempotent)
+SL_RED = '<resource base="slider" used="hd_slider_used_dng" touch="hd_slider_touch_dng"/>'
+FAIL_HINT = "Nothing was rebooted. Copy the log, then go back."
+OK_COND = '<condition var1="tw_operation_status" var2="0"/>'
+FAIL_COND = '<condition var1="tw_operation_status" op="!=" var2="0"/>'
+
+def _sub(s, old, new, tag):
+    if new in s:
+        return s
+    if old not in s:
+        print("stock_extra: fix skipped:", tag); return s
+    return s.replace(old, new, 1)
+
+def _fail_buttons(back_actions):
+    """Back (outline) and Copy log (primary) for a failed operation, plus a plain hint above them."""
+    X = B.X
+    back = X.bake("Back", "out", None, 488, 104, 44, "hd_g_")
+    copy = X.bake("Copy log", "pri", None, 488, 104, 44, "hd_g_")
+    acts = "".join('<action function="%s">%s</action>' % a for a in back_actions)
+    return (NL + '<text color="#8D96AA">%s<font resource="font_xs"/><placement x="540" y="1800" placement="5"/><text>%s</text></text>' % (FAIL_COND, FAIL_HINT) +
+            NL + '<button>%s<highlight color="#FFFFFF1A"/><placement x="36" y="1872"/><image resource="%s"/><actions>%s</actions></button>' % (FAIL_COND, back, acts) +
+            NL + '<button>%s<highlight color="#FFFFFF1A"/><placement x="556" y="1872"/><image resource="%s"/><actions>'
+                 '<action function="set">tw_back=main2</action><action function="set">tw_action=copylog</action>'
+                 '<action function="set">tw_action_param=</action><action function="set">tw_has_action2=0</action>'
+                 '<action function="set">tw_action_text1=Copying log...</action><action function="set">tw_action_text2=</action>'
+                 '<action function="set">tw_complete_text1=Log saved to internal storage</action>'
+                 '<action function="page">action_page</action></actions></button>' % (FAIL_COND, copy))
+
+def fixes(s):
+    T4, T5 = "\n" + "\t" * 4, "\n" + "\t" * 5
+    # reboot_system_routine never set tw_reboot_param, so rebootcheck rebooted to whatever was picked last
+    s = _page(s, "reboot_system_routine", lambda p: _sub(p, '<action function="set">tw_action_param=system</action>',
+              '<action function="set">tw_action_param=system</action>' + T4 + '<action function="set">tw_reboot_param=system</action>', "reboot_param"))
+    s = _page(s, "clear_vars", lambda p: _sub(p, '<action function="set">tw_action_param=</action>',
+              '<action function="set">tw_action_param=</action>' + T4 + '<action function="set">tw_reboot_param=</action>' + T4 + '<action function="set">hd_cf_dng=0</action>', "clear_vars"))
+    # one sentence per line on the "no OS" confirm
+    s = s.replace("tw_text1={@no_os1=No OS Installed! Are you}", "tw_text1=No OS is installed")
+    s = s.replace("tw_text2={@no_osrb=sure you wish to reboot?}", "tw_text2=The phone may not start. Reboot anyway?")
+    s = s.replace("tw_text2={@no_ospo=sure you wish to power off?}", "tw_text2=Power off anyway?")
+
+    # failure pages: no reboot or wipe offered; Back + Copy log instead
+    def flash_done(p):
+        if FAIL_HINT in p: return p
+        p = re.sub(r'(<button>\s*<condition var1="tw_ab_device" var2="[01]"/>)', lambda m: m.group(1) + OK_COND, p)
+        p = p.replace('<action function="set">tw_back=main2</action>' + T5 + '<action function="page">reboot</action>',
+                      '<action function="set">hd_tab=4</action>' + T5 + '<action function="page">main2</action>')
+        i = p.index('<action>' + T4 + '<touch key="back"/>')
+        return p[:i] + _fail_buttons([("set", "tw_clear_destination=install"), ("page", "clear_vars")]).lstrip() + NL + p[i:]
+    s = _page(s, "flash_done", flash_done)
+
+    def action_complete(p):
+        if FAIL_HINT in p: return p
+        p = p.replace('<text style="text_l">' + T4 + '<placement x="%col1_x_header%" y="%row3_header_y%"/>' + T4 + '<text>%tw_complete_text1%</text>',
+                      '<text style="text_l">' + OK_COND + T4 + '<placement x="%col1_x_header%" y="%row3_header_y%"/>' + T4 + '<text>%tw_complete_text1%</text>', 1)
+        p = p.replace('<text>{@failed=Failed}</text>', '<text>See the log below</text>', 1)
+        head = '<text style="text_l">%s<placement x="%%col1_x_header%%" y="%%row3_header_y%%"/><text>Failed</text></text>' % FAIL_COND
+        p = p.replace('<template name="page"/>', '<template name="page"/>' + NL + head, 1)
+        for res, x in (("hd_g_out_back", 36), ("hd_g_pri_reboot_system", 556)):
+            p = p.replace('<button>' + T4 + '<highlight color="#FFFFFF1A"/><placement x="%d" y="1872"/><image resource="%s"/>' % (x, res),
+                          '<button>' + OK_COND + T4 + '<highlight color="#FFFFFF1A"/><placement x="%d" y="1872"/><image resource="%s"/>' % (x, res), 1)
+        i = p.index('<action>' + T4 + '<touch key="home"/>')
+        return p[:i] + _fail_buttons([("set", "tw_clear_destination=%tw_back%"), ("page", "clear_vars")]).lstrip() + NL + p[i:]
+    s = _page(s, "action_complete", action_complete)
+
+    # confirm: red swipe when the action erases data
+    def confirm(p):
+        if "hd_slider_used_dng" in p: return p
+        old = re.search(r'<slider>\s*<text>%tw_slider_text%</text>\s*<action function="page">action_page</action>\s*</slider>', p)
+        if not old:
+            print("stock_extra: fix skipped: confirm slider"); return p
+        mk = lambda conds, res: '<slider>%s%s<text>%%tw_slider_text%%</text><action function="page">action_page</action></slider>' % (conds, res)
+        new = NL.join((mk('<condition var1="tw_action" var2="wipe"/>', SL_RED),
+                       mk('<condition var1="tw_action" op="!=" var2="wipe"/><condition var1="hd_cf_dng" var2="1"/>', SL_RED),
+                       mk('<condition var1="tw_action" op="!=" var2="wipe"/><condition var1="hd_cf_dng" op="!=" var2="1"/>', "")))
+        return p.replace(old.group(0), new, 1)
+    s = _page(s, "confirm_action", confirm)
+    for pg, txt in (("wipe", "{@swipe_factory_reset=Swipe to Factory Reset}"), ("advancedwipe", "{@swipe_wipe=Swipe to Wipe}")):
+        s = _page(s, pg, lambda p, t=txt: _sub(p, '<slider>' + T4 + '<text>%s</text>' % t, '<slider>' + SL_RED + T4 + '<text>%s</text>' % t, "red slider"))
+
+    # advanced wipe: the selection error replaces the subtitle instead of sitting on the list
+    def adv(p):
+        if 'partitionlisterror" op="!="' in p: return p
+        p = p.replace('<text style="text_m">' + T4 + '<placement x="%col1_x_header%" y="%row4_header_y%"/>' + T4 + '<text>{@advanced_wipe_hdr=Advanced Wipe}</text>',
+                      '<text style="text_m"><condition var1="partitionlisterror" op="!=" var2="1"/>' + T4 + '<placement x="%col1_x_header%" y="%row4_header_y%"/>' + T4 + '<text>{@advanced_wipe_hdr=Advanced Wipe}</text>', 1)
+        return p.replace('<placement x="%center_x%" y="%row17_y%" placement="5"/>' + T4 + '<text>{@invalid_part_sel=Invalid partition selection}</text>',
+                         '<placement x="%col1_x_header%" y="%row4_header_y%"/>' + T4 + '<text>Select at least one partition</text>', 1)
+    s = _page(s, "advancedwipe", adv)
+
+    # zip install header: the file name in the small face so long names fit
+    s = _page(s, "flash_zip", lambda p: _sub(p, '<text style="text_m">' + T4 + '<placement x="%col1_x_header%" y="%row4_header_y%"/>' + T4 + '<text>%tw_file%</text>',
+              '<text color="%text_muted%"><font resource="font_xs"/>' + T4 + '<placement x="%col1_x_header%" y="200"/>' + T4 + '<text>%tw_file%</text>', "flash_zip file"))
+    # fastboot reports no progress, so no ring
+    s = _page(s, "fastboot", lambda p: p.replace('\n\t\t\t<template name="progress_bar"/>\n', '\n', 1))
+    # stock bug: stray page action to a page that does not exist
+    s = s.replace('\t\t\t\t<action function="page">partsdcardaction</action>\n', '')
+    # accent text: the bright tint passes contrast on the dark surfaces
+    s = s.replace('<style name="text_m_accent">\n\t\t\t<font resource="font_m" color="%accent_color%"/>',
+                  '<style name="text_m_accent">\n\t\t\t<font resource="font_m" color="%accent_bright%"/>', 1)
+    # restore header: shorter sentence so a large free-space number still fits
+    s = s.replace("{@restore_sel_store_hdr=Select Backup from %tw_storage_display_name% (%tw_storage_free_size% MB)}", "From %tw_storage_display_name% (%tw_storage_free_size% MB)")
+    # settings: the nav bar layout option does nothing in this theme
+    s = re.sub(r'\s*<listitem name="\{@rev_navbar_chk=Reversed navbar layout\}">\s*<data variable="tw_samsung_navbar"/>\s*</listitem>', '', s, count=1)
     return s

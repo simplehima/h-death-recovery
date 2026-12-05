@@ -10,7 +10,7 @@
 		</style>
 
 		<style name="text_m_accent">
-			<font resource="font_m" color="%accent_color%"/>
+			<font resource="font_m" color="%accent_bright%"/>
 		</style>
 
 		<style name="text_m_fail">
@@ -182,7 +182,10 @@
 		<page name="hd_intro">
 			<background color="#0A0C11"/>
 			<animation><placement x="290" y="850"/><resource name="hdsplash"/><speed fps="20" render="1"/><loop frame="25"/></animation>
-			<action><actions><action function="set">hd_intro_done=1</action><action function="sleep">2600000</action><action function="page">main</action></actions></action>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="540" y="2120" placement="5"/><text>Tap to skip</text></text>
+			<button><placement x="0" y="0"/><image resource="hd_hit_full"/><action function="page">main</action></button>
+			<action><actions><action function="set">hd_intro_done=1</action><action function="set">hd_intro_t=0</action><action function="sleep">4800000</action><action function="set">hd_intro_t=1</action></actions></action>
+			<action><condition var1="hd_intro_t" var2="1"/><action function="page">main</action></action>
 		</page>
 
 		<page name="main2">
@@ -195,7 +198,7 @@
 			<button><placement x="0" y="0"/><image resource="hd_hit_status"/><actions><action function="overlay">slideout</action></actions></button>
 			<image><image resource="hd_mark"/><placement x="40" y="120"/></image>
 			<text color="#ECEFF6"><font resource="font_brand"/><placement x="160" y="112"/><text>H-DEATH</text></text>
-			<text color="#8D96AA"><font resource="font_xs"/><placement x="160" y="172"/><text>Recovery 2.4  ·  SM-A556E</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="160" y="172"/><text>Recovery 2.5  ·  SM-A556E</text></text>
 			<image><condition var1="tw_active_slot" var2="A"/><image resource="hd_slot_a"/><placement x="840" y="120"/></image>
 			<image><condition var1="tw_active_slot" var2="B"/><image resource="hd_slot_b"/><placement x="840" y="120"/></image>
 			<button><condition var1="tw_active_slot" var2="B"/><placement x="840" y="120"/><image resource="hd_hit_slot"/><actions><action function="page">hd_slot_a</action></actions></button>
@@ -208,7 +211,7 @@
 			<image><condition var1="tw_is_encrypted" var2="1"/><image resource="hd_chev"/><placement x="1008" y="282"/></image>
 			<button><condition var1="tw_is_encrypted" var2="1"/><placement x="0" y="252"/><image resource="hd_hit_note"/><actions><action function="page">decrypt</action></actions></button>
 			<text color="#3DDC97"><condition var1="tw_is_encrypted" var2="0"/><font resource="font_m"/><placement x="40" y="276"/><text>userdata is decrypted</text></text>
-			<fill color="#11141C"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="0"/><placement x="0" y="344" w="1080" h="146"/></fill>
+			<fill color="#1B1730"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="0"/><placement x="0" y="344" w="1080" h="146"/></fill>
 			<image><condition var1="hd_tab" var2="0"/><image resource="hd_sq_mute"/><placement x="40" y="407"/></image>
 			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="tw_active_slot" var2="A"/><font resource="font_m"/><placement x="92" y="366"/><text>boot_a</text></text>
 			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="tw_active_slot" var2="B"/><font resource="font_m"/><placement x="92" y="366"/><text>boot_b</text></text>
@@ -216,7 +219,7 @@
 			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><font resource="font_m"/><placement x="1040" y="366" placement="1"/><text>kernel</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><font resource="font_xs"/><placement x="1040" y="426" placement="1"/><text>raw</text></text>
 			<button><condition var1="hd_tab" var2="0"/><highlight color="#FFFFFF1A"/><placement x="0" y="344"/><image resource="hd_prow"/><actions><action function="set">hd_sel=0</action></actions></button>
-			<fill color="#11141C"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="1"/><placement x="0" y="492" w="1080" h="146"/></fill>
+			<fill color="#1B1730"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="1"/><placement x="0" y="492" w="1080" h="146"/></fill>
 			<image><condition var1="hd_tab" var2="0"/><image resource="hd_sq_mute"/><placement x="40" y="555"/></image>
 			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="tw_active_slot" var2="A"/><font resource="font_m"/><placement x="92" y="514"/><text>vendor_boot_a</text></text>
 			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="tw_active_slot" var2="B"/><font resource="font_m"/><placement x="92" y="514"/><text>vendor_boot_b</text></text>
@@ -224,7 +227,7 @@
 			<text color="#B48CFF"><condition var1="hd_tab" var2="0"/><font resource="font_m"/><placement x="1040" y="514" placement="1"/><text>this</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><font resource="font_xs"/><placement x="1040" y="574" placement="1"/><text>raw</text></text>
 			<button><condition var1="hd_tab" var2="0"/><highlight color="#FFFFFF1A"/><placement x="0" y="492"/><image resource="hd_prow"/><actions><action function="set">hd_sel=1</action></actions></button>
-			<fill color="#11141C"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="2"/><placement x="0" y="640" w="1080" h="146"/></fill>
+			<fill color="#1B1730"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="2"/><placement x="0" y="640" w="1080" h="146"/></fill>
 			<image><condition var1="hd_tab" var2="0"/><image resource="hd_sq_ok"/><placement x="40" y="703"/></image>
 			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="tw_active_slot" var2="A"/><font resource="font_m"/><placement x="92" y="662"/><text>system_a</text></text>
 			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="tw_active_slot" var2="B"/><font resource="font_m"/><placement x="92" y="662"/><text>system_b</text></text>
@@ -232,7 +235,7 @@
 			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><font resource="font_m"/><placement x="1040" y="662" placement="1"/><text>dynamic</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><font resource="font_xs"/><placement x="1040" y="722" placement="1"/><text>erofs</text></text>
 			<button><condition var1="hd_tab" var2="0"/><highlight color="#FFFFFF1A"/><placement x="0" y="640"/><image resource="hd_prow"/><actions><action function="set">hd_sel=2</action></actions></button>
-			<fill color="#11141C"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="3"/><placement x="0" y="788" w="1080" h="146"/></fill>
+			<fill color="#1B1730"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="3"/><placement x="0" y="788" w="1080" h="146"/></fill>
 			<image><condition var1="hd_tab" var2="0"/><image resource="hd_sq_ok"/><placement x="40" y="851"/></image>
 			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="tw_active_slot" var2="A"/><font resource="font_m"/><placement x="92" y="810"/><text>vendor_a</text></text>
 			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><condition var1="tw_active_slot" var2="B"/><font resource="font_m"/><placement x="92" y="810"/><text>vendor_b</text></text>
@@ -240,7 +243,7 @@
 			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><font resource="font_m"/><placement x="1040" y="810" placement="1"/><text>dynamic</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><font resource="font_xs"/><placement x="1040" y="870" placement="1"/><text>erofs</text></text>
 			<button><condition var1="hd_tab" var2="0"/><highlight color="#FFFFFF1A"/><placement x="0" y="788"/><image resource="hd_prow"/><actions><action function="set">hd_sel=3</action></actions></button>
-			<fill color="#11141C"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><placement x="0" y="936" w="1080" h="146"/></fill>
+			<fill color="#1B1730"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="4"/><placement x="0" y="936" w="1080" h="146"/></fill>
 			<image><condition var1="hd_tab" var2="0"/><condition var1="tw_is_encrypted" var2="1"/><image resource="hd_sq_bad"/><placement x="40" y="999"/></image>
 			<image><condition var1="hd_tab" var2="0"/><condition var1="tw_is_encrypted" var2="0"/><image resource="hd_sq_ok"/><placement x="40" y="999"/></image>
 			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><font resource="font_m"/><placement x="92" y="958"/><text>userdata</text></text>
@@ -249,14 +252,14 @@
 			<text color="#3DDC97"><condition var1="hd_tab" var2="0"/><condition var1="tw_is_encrypted" var2="0"/><font resource="font_m"/><placement x="1040" y="958" placement="1"/><text>decrypted</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><font resource="font_xs"/><placement x="1040" y="1018" placement="1"/><text>f2fs</text></text>
 			<button><condition var1="hd_tab" var2="0"/><highlight color="#FFFFFF1A"/><placement x="0" y="936"/><image resource="hd_prow"/><actions><action function="set">hd_sel=4</action></actions></button>
-			<fill color="#11141C"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="5"/><placement x="0" y="1084" w="1080" h="146"/></fill>
+			<fill color="#1B1730"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="5"/><placement x="0" y="1084" w="1080" h="146"/></fill>
 			<image><condition var1="hd_tab" var2="0"/><image resource="hd_sq_ok"/><placement x="40" y="1147"/></image>
 			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><font resource="font_m"/><placement x="92" y="1106"/><text>metadata</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><font resource="font_xs"/><placement x="92" y="1166"/><text>dm-default-key</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><font resource="font_m"/><placement x="1040" y="1106" placement="1"/><text>ok</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><font resource="font_xs"/><placement x="1040" y="1166" placement="1"/><text>ext4</text></text>
 			<button><condition var1="hd_tab" var2="0"/><highlight color="#FFFFFF1A"/><placement x="0" y="1084"/><image resource="hd_prow"/><actions><action function="set">hd_sel=5</action></actions></button>
-			<fill color="#11141C"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="6"/><placement x="0" y="1232" w="1080" h="146"/></fill>
+			<fill color="#1B1730"><condition var1="hd_tab" var2="0"/><condition var1="hd_sel" var2="6"/><placement x="0" y="1232" w="1080" h="146"/></fill>
 			<image><condition var1="hd_tab" var2="0"/><image resource="hd_sq_mute"/><placement x="40" y="1295"/></image>
 			<text color="#ECEFF6"><condition var1="hd_tab" var2="0"/><font resource="font_m"/><placement x="92" y="1254"/><text>efs</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="0"/><font resource="font_xs"/><placement x="92" y="1314"/><text>sec_efs, IMEI and Wi-Fi</text></text>
@@ -365,7 +368,7 @@
 			<button><condition var1="hd_tab" var2="3"/><highlight color="#FFFFFF1A"/><placement x="0" y="836"/><image resource="hd_row"/><actions><action function="page">settings</action></actions></button>
 			<image><condition var1="hd_tab" var2="3"/><image resource="hd_ic_advanced"/><placement x="40" y="1020"/></image>
 			<text color="#ECEFF6"><condition var1="hd_tab" var2="3"/><font resource="font_m"/><placement x="132" y="1000"/><text>Advanced</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="132" y="1058"/><text>partitions, ADB, more</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_xs"/><placement x="132" y="1058"/><text>logs, contexts, sideload</text></text>
 			<image><condition var1="hd_tab" var2="3"/><image resource="hd_chev"/><placement x="1000" y="1026"/></image>
 			<button><condition var1="hd_tab" var2="3"/><highlight color="#FFFFFF1A"/><placement x="0" y="976"/><image resource="hd_row"/><actions><action function="page">advanced</action></actions></button>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="3"/><font resource="font_lbl"/><placement x="40" y="1138"/><text>UTILITIES</text></text>
@@ -402,13 +405,16 @@
 			<button><condition var1="hd_tab" var2="4"/><highlight color="#FFFFFF1A"/><placement x="552" y="436"/><image resource="hd_rb_recovery"/><actions><action function="set">tw_back=main2</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=recovery</action><action function="set">tw_reboot_param=recovery</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Reboot to recovery?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Rebooting...</action><action function="set">tw_complete_text1=Rebooting...</action><action function="set">tw_slider_text=Swipe to Reboot</action><action function="page">confirm_action</action></actions></button>
 			<text color="#ECEFF6"><condition var1="hd_tab" var2="4"/><font resource="font_m"/><placement x="582" y="596"/><text>Recovery</text></text>
 			<text color="#8D96AA"><condition var1="hd_tab" var2="4"/><font resource="font_xs"/><placement x="582" y="654"/><text>Restart this recovery</text></text>
-			<button><condition var1="hd_tab" var2="4"/><highlight color="#FFFFFF1A"/><placement x="40" y="758"/><image resource="hd_rb_download"/><actions><action function="set">tw_back=main2</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=download</action><action function="set">tw_reboot_param=download</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Reboot to download mode?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Rebooting...</action><action function="set">tw_complete_text1=Rebooting...</action><action function="set">tw_slider_text=Swipe to Reboot</action><action function="page">confirm_action</action></actions></button>
-			<text color="#ECEFF6"><condition var1="hd_tab" var2="4"/><font resource="font_m"/><placement x="70" y="918"/><text>Download</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="4"/><font resource="font_xs"/><placement x="70" y="976"/><text>Odin mode</text></text>
-			<button><condition var1="hd_tab" var2="4"/><highlight color="#FFFFFF1A"/><placement x="552" y="758"/><image resource="hd_rb_poweroff"/><actions><action function="set">tw_back=main2</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=poweroff</action><action function="set">tw_reboot_param=poweroff</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Power off the phone?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Turning Off...</action><action function="set">tw_complete_text1=Turning Off...</action><action function="set">tw_slider_text=Swipe to Power Off</action><action function="page">confirm_action</action></actions></button>
-			<text color="#FF4D6A"><condition var1="hd_tab" var2="4"/><font resource="font_m"/><placement x="582" y="918"/><text>Power off</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="4"/><font resource="font_xs"/><placement x="582" y="976"/><text>Shut the phone down</text></text>
-			<text color="#8D96AA"><condition var1="hd_tab" var2="4"/><font resource="font_xs"/><placement x="40" y="1094"/><text>Every reboot asks for a swipe to confirm.</text></text>
+			<button><condition var1="hd_tab" var2="4"/><highlight color="#FFFFFF1A"/><placement x="40" y="758"/><image resource="hd_rb_fastboot"/><actions><action function="set">tw_back=main2</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=fastboot</action><action function="set">tw_reboot_param=fastboot</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Reboot to fastboot?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Rebooting...</action><action function="set">tw_complete_text1=Rebooting...</action><action function="set">tw_slider_text=Swipe to Reboot</action><action function="page">confirm_action</action></actions></button>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="4"/><font resource="font_m"/><placement x="70" y="918"/><text>Fastboot</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="4"/><font resource="font_xs"/><placement x="70" y="976"/><text>fastbootd, USB commands</text></text>
+			<button><condition var1="hd_tab" var2="4"/><highlight color="#FFFFFF1A"/><placement x="552" y="758"/><image resource="hd_rb_download"/><actions><action function="set">tw_back=main2</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=download</action><action function="set">tw_reboot_param=download</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Reboot to download mode?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Rebooting...</action><action function="set">tw_complete_text1=Rebooting...</action><action function="set">tw_slider_text=Swipe to Reboot</action><action function="page">confirm_action</action></actions></button>
+			<text color="#ECEFF6"><condition var1="hd_tab" var2="4"/><font resource="font_m"/><placement x="582" y="918"/><text>Download</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="4"/><font resource="font_xs"/><placement x="582" y="976"/><text>Odin mode</text></text>
+			<button><condition var1="hd_tab" var2="4"/><highlight color="#FFFFFF1A"/><placement x="40" y="1080"/><image resource="hd_rb_poweroff_w"/><actions><action function="set">tw_back=main2</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=poweroff</action><action function="set">tw_reboot_param=poweroff</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Power off the phone?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Turning Off...</action><action function="set">tw_complete_text1=Turning Off...</action><action function="set">tw_slider_text=Swipe to Power Off</action><action function="page">confirm_action</action></actions></button>
+			<text color="#FF4D6A"><condition var1="hd_tab" var2="4"/><font resource="font_m"/><placement x="200" y="1114"/><text>Power off</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="4"/><font resource="font_xs"/><placement x="200" y="1178"/><text>Shut the phone down</text></text>
+			<text color="#8D96AA"><condition var1="hd_tab" var2="4"/><font resource="font_xs"/><placement x="40" y="1282"/><text>Every reboot asks for a swipe to confirm.</text></text>
 			<button><condition var1="hd_tab" var2="0"/><placement x="740" y="1892"/><image resource="hd_fab"/><actions><action function="queueclear"></action><action function="set">tw_selectimage=0</action><action function="page">install</action></actions></button>
 			<button><condition var1="hd_tab" var2="1"/><placement x="740" y="1892"/><image resource="hd_fab"/><actions><action function="queueclear"></action><action function="set">tw_selectimage=0</action><action function="page">install</action></actions></button>
 			<button><condition var1="hd_tab" var2="2"/><placement x="740" y="1892"/><image resource="hd_fab"/><actions><action function="queueclear"></action><action function="set">tw_selectimage=0</action><action function="page">install</action></actions></button>
@@ -510,10 +516,6 @@
 				<selection name="tw_file"/>
 			</fileselector><image>
 				<condition var1="tw_selectimage" var2="0"/>
-				<image resource="hd_fr_1008x1332"/><placement x="36" y="444"/></image><image>
-				<condition var1="tw_selectimage" var2="0"/>
-				<image resource="hd_fr_1008x1332"/><placement x="36" y="444"/></image><image>
-				<condition var1="tw_selectimage" var2="0"/>
 				<image resource="hd_fr_1008x1332"/><placement x="36" y="444"/></image>
 
 			<fileselector>
@@ -525,10 +527,6 @@
 				<data name="tw_filename"/>
 				<selection name="tw_file"/>
 			</fileselector><image>
-				<condition var1="tw_selectimage" var2="1"/>
-				<image resource="hd_fr_1008x1332"/><placement x="36" y="444"/></image><image>
-				<condition var1="tw_selectimage" var2="1"/>
-				<image resource="hd_fr_1008x1332"/><placement x="36" y="444"/></image><image>
 				<condition var1="tw_selectimage" var2="1"/>
 				<image resource="hd_fr_1008x1332"/><placement x="36" y="444"/></image>
 
@@ -605,7 +603,6 @@
 			</text>
 
 			<image><image resource="hd_cd_1008x540_11141C"/><placement x="36" y="330"/></image>
-			<fill color="#FFC857"><placement x="60" y="358" w="8" h="484"/></fill>
 			<text color="#FFC857"><font resource="font_lbl"/><placement x="100" y="364"/><text>ZIP INSTALL</text></text>
 			<text color="#ECEFF6"><font resource="font_xs"/><placement x="100" y="412"/><text>This can install incompatible software</text></text>
 			<text color="#ECEFF6"><font resource="font_xs"/><placement x="100" y="456"/><text>and make the phone unusable.</text></text>
@@ -680,8 +677,8 @@
 				<text>{@install_zip_count_hdr=Install Zip %tw_zip_index% of %tw_zip_queue_count%}</text>
 			</text>
 
-			<text style="text_m">
-				<placement x="%col1_x_header%" y="%row4_header_y%"/>
+			<text color="%text_muted%"><font resource="font_xs"/>
+				<placement x="%col1_x_header%" y="200"/>
 				<text>%tw_file%</text>
 			</text>
 
@@ -720,8 +717,8 @@
 			<template name="console"/>
 
 			<button>
-				<condition var1="tw_ab_device" var2="0"/>
-				<highlight color="#FFFFFF1A"/><placement x="36" y="1872"/><image resource="hd_g_dng_wipe_cache_dalvik"/>
+				<condition var1="tw_ab_device" var2="0"/><condition var1="tw_operation_status" var2="0"/>
+				<highlight color="#FFFFFF1A"/><placement x="36" y="1872"/><image resource="hd_g_out_wipe_cache_dalvik"/>
 				<actions>
 					<action function="set">tw_back=flash_done</action>
 					<action function="set">tw_action=wipe</action>
@@ -738,8 +735,8 @@
 			</button>
 
 			<button>
-				<condition var1="tw_ab_device" var2="1"/>
-				<highlight color="#FFFFFF1A"/><placement x="36" y="1872"/><image resource="hd_g_dng_wipe_dalvik"/>
+				<condition var1="tw_ab_device" var2="1"/><condition var1="tw_operation_status" var2="0"/>
+				<highlight color="#FFFFFF1A"/><placement x="36" y="1872"/><image resource="hd_g_out_wipe_dalvik"/>
 				<actions>
 					<action function="set">tw_back=flash_done</action>
 					<action function="set">tw_action=wipe</action>
@@ -753,7 +750,7 @@
 			</button>
 
 			<button>
-				<condition var1="tw_ab_device" var2="0"/>
+				<condition var1="tw_ab_device" var2="0"/><condition var1="tw_operation_status" var2="0"/>
 				<highlight color="#FFFFFF1A"/><placement x="556" y="1872"/><image resource="hd_g_pri_reboot_system"/>
 				<actions>
 					<action function="set">tw_back=main2</action>
@@ -762,14 +759,17 @@
 			</button>
 
 			<button>
-				<condition var1="tw_ab_device" var2="1"/>
+				<condition var1="tw_ab_device" var2="1"/><condition var1="tw_operation_status" var2="0"/>
 				<highlight color="#FFFFFF1A"/><placement x="556" y="1872"/><image resource="hd_g_pri_reboot"/>
 				<actions>
-					<action function="set">tw_back=main2</action>
-					<action function="page">reboot</action>
+					<action function="set">hd_tab=4</action>
+					<action function="page">main2</action>
 				</actions>
 			</button>
 
+			<text color="#8D96AA"><condition var1="tw_operation_status" op="!=" var2="0"/><font resource="font_xs"/><placement x="540" y="1800" placement="5"/><text>Nothing was rebooted. Copy the log, then go back.</text></text>
+			<button><condition var1="tw_operation_status" op="!=" var2="0"/><highlight color="#FFFFFF1A"/><placement x="36" y="1872"/><image resource="hd_g_out_back"/><actions><action function="set">tw_clear_destination=install</action><action function="page">clear_vars</action></actions></button>
+			<button><condition var1="tw_operation_status" op="!=" var2="0"/><highlight color="#FFFFFF1A"/><placement x="556" y="1872"/><image resource="hd_g_pri_copy_log"/><actions><action function="set">tw_back=main2</action><action function="set">tw_action=copylog</action><action function="set">tw_action_param=</action><action function="set">tw_has_action2=0</action><action function="set">tw_action_text1=Copying log...</action><action function="set">tw_action_text2=</action><action function="set">tw_complete_text1=Log saved to internal storage</action><action function="page">action_page</action></actions></button>
 			<action>
 				<touch key="back"/>
 				<actions>
@@ -886,8 +886,6 @@
 				<data name="tw_flash_partition"/>
 				<listtype name="flashimg"/>
 			</partitionlist><image>
-				<image resource="hd_fr_1008x629"/><placement x="36" y="740"/></image><image>
-				<image resource="hd_fr_1008x629"/><placement x="36" y="740"/></image><image>
 				<image resource="hd_fr_1008x629"/><placement x="36" y="740"/></image>
 
 			<button style="checkbox">
@@ -955,6 +953,8 @@
 				<action function="set">tw_action_text1=</action>
 				<action function="set">tw_action_text2=</action>
 				<action function="set">tw_action_param=</action>
+				<action function="set">tw_reboot_param=</action>
+				<action function="set">hd_cf_dng=0</action>
 				<action function="set">tw_has_action2=0</action>
 				<action function="set">tw_action2=</action>
 				<action function="set">tw_action2_param=</action>
@@ -974,9 +974,10 @@
 			<action>
 				<action function="set">tw_action=reboot</action>
 				<action function="set">tw_action_param=system</action>
+				<action function="set">tw_reboot_param=system</action>
 				<action function="set">tw_has_action2=0</action>
-				<action function="set">tw_text1={@no_os1=No OS Installed! Are you}</action>
-				<action function="set">tw_text2={@no_osrb=sure you wish to reboot?}</action>
+				<action function="set">tw_text1=No OS is installed</action>
+				<action function="set">tw_text2=The phone may not start. Reboot anyway?</action>
 				<action function="set">tw_text3=</action>
 				<action function="set">tw_text4=</action>
 				<action function="set">tw_action_text1={@rebooting=Rebooting...}</action>
@@ -1000,17 +1001,20 @@
 				<text/>
 			</text>
 
-			<image><image resource="hd_cd_1008x330_11141C"/><placement x="36" y="330"/></image>
-			<fill color="#FFC857"><placement x="60" y="358" w="8" h="274"/></fill>
-			<text color="#ECEFF6"><font resource="font_m"/><placement x="100" y="372"/><text>%tw_text1%</text></text>
-			<text color="#FFC857"><font resource="font_xs"/><placement x="100" y="446"/><text>%tw_text2%</text></text>
-			<text color="#8D96AA"><font resource="font_xs"/><placement x="100" y="508"/><text>%tw_text3%</text></text>
-			<text color="#FF4D6A"><font resource="font_xs"/><placement x="100" y="570"/><text>%tw_text4%</text></text>
+			<image><condition var1="tw_action" var2="reboot"/><condition var1="tw_reboot_param" var2="system"/><image resource="hd_cf_system"/><placement x="390" y="380"/></image>
+			<image><condition var1="tw_action" var2="reboot"/><condition var1="tw_reboot_param" var2="recovery"/><image resource="hd_cf_recovery"/><placement x="390" y="380"/></image>
+			<image><condition var1="tw_action" var2="reboot"/><condition var1="tw_reboot_param" var2="fastboot"/><image resource="hd_cf_fastboot"/><placement x="390" y="380"/></image>
+			<image><condition var1="tw_action" var2="reboot"/><condition var1="tw_reboot_param" var2="download"/><image resource="hd_cf_download"/><placement x="390" y="380"/></image>
+			<image><condition var1="tw_action" var2="reboot"/><condition var1="tw_reboot_param" var2="poweroff"/><image resource="hd_cf_poweroff"/><placement x="390" y="380"/></image>
+			<image><condition var1="tw_action" op="!=" var2="reboot"/><image resource="hd_cf_warn"/><placement x="390" y="380"/></image>
+			<text color="#ECEFF6"><font resource="font_m"/><placement x="540" y="760" placement="5"/><text>%tw_text1%</text></text>
+			<text color="#FFC857"><font resource="font_xs"/><placement x="540" y="836" placement="5"/><text>%tw_text2%</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="540" y="892" placement="5"/><text>%tw_text3%</text></text>
+			<text color="#FF4D6A"><font resource="font_xs"/><placement x="540" y="948" placement="5"/><text>%tw_text4%</text></text>
 			<text color="#8D96AA"><font resource="font_xs"/><placement x="540" y="1792" placement="5"/><text>Swipe to confirm, or press back to cancel</text></text>
-			<slider>
-				<text>%tw_slider_text%</text>
-				<action function="page">action_page</action>
-			</slider>
+			<slider><condition var1="tw_action" var2="wipe"/><resource base="slider" used="hd_slider_used_dng" touch="hd_slider_touch_dng"/><text>%tw_slider_text%</text><action function="page">action_page</action></slider>
+			<slider><condition var1="tw_action" op="!=" var2="wipe"/><condition var1="hd_cf_dng" var2="1"/><resource base="slider" used="hd_slider_used_dng" touch="hd_slider_touch_dng"/><text>%tw_slider_text%</text><action function="page">action_page</action></slider>
+			<slider><condition var1="tw_action" op="!=" var2="wipe"/><condition var1="hd_cf_dng" op="!=" var2="1"/><text>%tw_slider_text%</text><action function="page">action_page</action></slider>
 
 			<action>
 				<touch key="back"/>
@@ -1114,10 +1118,11 @@
 
 		<page name="action_complete">
 			<template name="page"/>
+			<text style="text_l"><condition var1="tw_operation_status" op="!=" var2="0"/><placement x="%col1_x_header%" y="%row3_header_y%"/><text>Failed</text></text>
 			<image><condition var1="tw_operation_status" var2="0"/><image resource="hd_res_ok"/><placement x="280" y="330"/></image>
 			<image><condition var1="tw_operation_status" op="!=" var2="0"/><image resource="hd_res_fail"/><placement x="280" y="330"/></image>
 
-			<text style="text_l">
+			<text style="text_l"><condition var1="tw_operation_status" var2="0"/>
 				<placement x="%col1_x_header%" y="%row3_header_y%"/>
 				<text>%tw_complete_text1%</text>
 			</text>
@@ -1125,7 +1130,7 @@
 			<text style="text_m_fail">
 				<condition var1="tw_operation_status" op="!=" var2="0"/>
 				<placement x="%col1_x_header%" y="%row4_header_y%"/>
-				<text>{@failed=Failed}</text>
+				<text>See the log below</text>
 			</text>
 
 			<text style="text_m">
@@ -1136,7 +1141,7 @@
 
 			<template name="console"/>
 
-			<button>
+			<button><condition var1="tw_operation_status" var2="0"/>
 				<highlight color="#FFFFFF1A"/><placement x="36" y="1872"/><image resource="hd_g_out_back"/>
 				<actions>
 					<action function="set">tw_clear_destination=%tw_back%</action>
@@ -1144,7 +1149,7 @@
 				</actions>
 			</button>
 
-			<button>
+			<button><condition var1="tw_operation_status" var2="0"/>
 				<highlight color="#FFFFFF1A"/><placement x="556" y="1872"/><image resource="hd_g_pri_reboot_system"/>
 				<actions>
 					<action function="set">tw_back=main2</action>
@@ -1152,6 +1157,9 @@
 				</actions>
 			</button>
 
+			<text color="#8D96AA"><condition var1="tw_operation_status" op="!=" var2="0"/><font resource="font_xs"/><placement x="540" y="1800" placement="5"/><text>Nothing was rebooted. Copy the log, then go back.</text></text>
+			<button><condition var1="tw_operation_status" op="!=" var2="0"/><highlight color="#FFFFFF1A"/><placement x="36" y="1872"/><image resource="hd_g_out_back"/><actions><action function="set">tw_clear_destination=%tw_back%</action><action function="page">clear_vars</action></actions></button>
+			<button><condition var1="tw_operation_status" op="!=" var2="0"/><highlight color="#FFFFFF1A"/><placement x="556" y="1872"/><image resource="hd_g_pri_copy_log"/><actions><action function="set">tw_back=main2</action><action function="set">tw_action=copylog</action><action function="set">tw_action_param=</action><action function="set">tw_has_action2=0</action><action function="set">tw_action_text1=Copying log...</action><action function="set">tw_action_text2=</action><action function="set">tw_complete_text1=Log saved to internal storage</action><action function="page">action_page</action></actions></button>
 			<action>
 				<touch key="home"/>
 				<actions>
@@ -1222,7 +1230,6 @@
 				<text>{@factory_reset_hdr=Factory Reset}</text>
 			</text>
 			<image><image resource="hd_cd_1008x560_11141C"/><placement x="36" y="330"/></image>
-			<fill color="#FF4D6A"><placement x="60" y="358" w="8" h="504"/></fill>
 			<text color="#FF4D6A"><font resource="font_lbl"/><placement x="100" y="366"/><text>FACTORY RESET</text></text>
 			<text color="#ECEFF6"><font resource="font_m"/><placement x="100" y="420"/><text>Erases apps, settings and cache</text></text>
 			<text color="#8D96AA"><font resource="font_xs"/><placement x="100" y="486"/><text>Data, cache and Dalvik are wiped.</text></text>
@@ -1266,7 +1273,7 @@
 				</actions>
 			</button>
 
-			<slider>
+			<slider><resource base="slider" used="hd_slider_used_dng" touch="hd_slider_touch_dng"/>
 				<text>{@swipe_factory_reset=Swipe to Factory Reset}</text>
 				<actions>
 					<action function="set">tw_back=wipe</action>
@@ -1301,7 +1308,7 @@
 				<text>{@wipe_hdr=Wipe}</text>
 			</text>
 
-			<text style="text_m">
+			<text style="text_m"><condition var1="partitionlisterror" op="!=" var2="1"/>
 				<placement x="%col1_x_header%" y="%row4_header_y%"/>
 				<text>{@advanced_wipe_hdr=Advanced Wipe}</text>
 			</text>
@@ -1312,14 +1319,12 @@
 				<data name="tw_wipe_list"/>
 				<listtype name="wipe"/>
 			</partitionlist><image>
-				<image resource="hd_fr_1008x1258"/><placement x="36" y="333"/></image><image>
-				<image resource="hd_fr_1008x1258"/><placement x="36" y="333"/></image><image>
 				<image resource="hd_fr_1008x1258"/><placement x="36" y="333"/></image>
 
 			<text style="text_m_fail">
 				<condition var1="partitionlisterror" var2="1"/>
-				<placement x="%center_x%" y="%row17_y%" placement="5"/>
-				<text>{@invalid_part_sel=Invalid partition selection}</text>
+				<placement x="%col1_x_header%" y="%row4_header_y%"/>
+				<text>Select at least one partition</text>
 			</text>
 
 			<button>
@@ -1330,7 +1335,7 @@
 				</actions>
 			</button>
 
-			<slider>
+			<slider><resource base="slider" used="hd_slider_used_dng" touch="hd_slider_touch_dng"/>
 				<text>{@swipe_wipe=Swipe to Wipe}</text>
 				<actions>
 					<action function="set">tw_back=advancedwipe</action>
@@ -2363,7 +2368,7 @@
 
 			<text style="text_m">
 				<placement x="%col1_x_header%" y="%row4_header_y%"/>
-				<text>{@restore_sel_store_hdr=Select Backup from %tw_storage_display_name% (%tw_storage_free_size% MB)}</text>
+				<text>From %tw_storage_display_name% (%tw_storage_free_size% MB)</text>
 			</text>
 
 			<template name="sort_options"/>
@@ -2376,8 +2381,6 @@
 				<data name="tw_restore" default=""/>
 				<selection name="tw_restore_name"/>
 			</fileselector><image>
-				<image resource="hd_fr_1008x1332"/><placement x="36" y="444"/></image><image>
-				<image resource="hd_fr_1008x1332"/><placement x="36" y="444"/></image><image>
 				<image resource="hd_fr_1008x1332"/><placement x="36" y="444"/></image>
 
 			<button>
@@ -2437,7 +2440,7 @@
 
 			<text style="text_m">
 				<placement x="%col1_x_header%" y="%row4_header_y%"/>
-				<text>{@restore_sel_store_hdr=Select Backup from %tw_storage_display_name% (%tw_storage_free_size% MB)}</text>
+				<text>From %tw_storage_display_name% (%tw_storage_free_size% MB)</text>
 			</text>
 
 			<template name="sort_options"/>
@@ -2450,8 +2453,6 @@
 				<data name="tw_restore" default=""/>
 				<selection name="tw_restore_name"/>
 			</fileselector><image>
-				<image resource="hd_fr_1008x1332"/><placement x="36" y="444"/></image><image>
-				<image resource="hd_fr_1008x1332"/><placement x="36" y="444"/></image><image>
 				<image resource="hd_fr_1008x1332"/><placement x="36" y="444"/></image>
 
 			<button>
@@ -2644,8 +2645,6 @@
 				<data name="tw_restore_list" selectedlist="tw_restore_selected"/>
 				<listtype name="restore"/>
 			</partitionlist><image>
-				<image resource="hd_fr_1008x990"/><placement x="36" y="470"/></image><image>
-				<image resource="hd_fr_1008x990"/><placement x="36" y="470"/></image><image>
 				<image resource="hd_fr_1008x990"/><placement x="36" y="470"/></image>
 
 			<checkbox>
@@ -2819,8 +2818,6 @@
 				<text>{@mount_sel_part=Select Partitions to Mount:}</text>
 				<listtype name="mount"/>
 			</partitionlist><image>
-				<image resource="hd_fr_1008x962"/><placement x="36" y="333"/></image><image>
-				<image resource="hd_fr_1008x962"/><placement x="36" y="333"/></image><image>
 				<image resource="hd_fr_1008x962"/><placement x="36" y="333"/></image>
 
 			<button style="checkbox">
@@ -2978,299 +2975,50 @@
 
 		<page name="fastbootreboot">
 			<template name="page"/>
-
-			<text style="text_l">
-				<placement x="%col1_x_header%" y="%row3_header_y%"/>
-				<text>{@reboot_hdr=Reboot}</text>
-			</text>
-
-			<listbox style="advanced_listbox">
-				<placement x="%indent%" y="%row2a_y%" w="%content_width%" h="%listbox_advanced_height%"/>
-
-				<listitem name="{@rb_system_btn=System}">
-					<condition var1="tw_reboot_system" var2="1"/>
-					<actions>
-						<action function="set">tw_back=fastbootreboot</action>
-						<action function="set">tw_action=reboot</action>
-						<action function="set">tw_action_param=system</action>
-						<action function="set">tw_reboot_param=system</action>
-						<action function="set">tw_has_action2=0</action>
-						<action function="set">tw_action_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_complete_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
-						<action function="page">confirm_action</action>
-					</actions>
-				</listitem>
-
-				<listitem name="{@rb_poweroff_btn=Power Off}">
-					<condition var1="tw_reboot_poweroff" var2="1"/>
-					<actions>
-						<action function="set">tw_back=fastbootreboot</action>
-						<action function="set">tw_action=reboot</action>
-						<action function="set">tw_action_param=poweroff</action>
-						<action function="set">tw_reboot_param=poweroff</action>
-						<action function="set">tw_has_action2=0</action>
-						<action function="set">tw_action_text1={@turning_off=Turning Off...}</action>
-						<action function="set">tw_complete_text1={@turning_off=Turning Off...}</action>
-						<action function="set">tw_slider_text={@swipe_power_off=Swipe to Power Off}</action>
-						<action function="page">confirm_action</action>
-					</actions>
-				</listitem>
-
-				<listitem name="{@rb_recovery_btn=Recovery}">
-					<condition var1="tw_reboot_recovery" var2="1"/>
-					<actions>
-						<action function="set">tw_back=fastbootreboot</action>
-						<action function="set">tw_action=reboot</action>
-						<action function="set">tw_action_param=recovery</action>
-						<action function="set">tw_reboot_param=recovery</action>
-						<action function="set">tw_has_action2=0</action>
-						<action function="set">tw_action_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_complete_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
-						<action function="page">confirm_action</action>
-					</actions>
-				</listitem>
-
-				<listitem name="{@rb_bootloader_btn=Bootloader}">
-					<condition var1="tw_reboot_bootloader" var2="1"/>
-					<actions>
-						<action function="set">tw_back=fastbootreboot</action>
-						<action function="set">tw_action=reboot</action>
-						<action function="set">tw_action_param=bootloader</action>
-						<action function="set">tw_reboot_param=bootloader</action>
-						<action function="set">tw_has_action2=0</action>
-						<action function="set">tw_action_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_complete_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
-						<action function="page">confirm_action</action>
-					</actions>
-				</listitem>
-
-				<listitem name="{@rb_download_btn=Download}">
-					<condition var1="tw_download_mode" var2="1"/>
-					<actions>
-						<action function="set">tw_back=fastbootreboot</action>
-						<action function="set">tw_action=reboot</action>
-						<action function="set">tw_action_param=download</action>
-						<action function="set">tw_reboot_param=download</action>
-						<action function="set">tw_has_action2=0</action>
-						<action function="set">tw_action_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_complete_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
-						<action function="page">confirm_action</action>
-					</actions>
-				</listitem>
-
-				<listitem name="{@fastboot_button=Fastboot}">
-					<condition var1="tw_fastboot_mode" var2="1"/>
-					<actions>
-						<action function="set">tw_back=fastbootreboot</action>
-						<action function="set">tw_action=reboot</action>
-						<action function="set">tw_action_param=fastboot</action>
-						<action function="set">tw_reboot_param=fastboot</action>
-						<action function="set">tw_has_action2=0</action>
-						<action function="set">tw_action_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_complete_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
-						<action function="page">confirm_action</action>
-					</actions>
-				</listitem>
-
-				<listitem name="{@rb_edl_btn=EDL}">
-					<condition var1="tw_edl_mode" var2="1"/>
-					<actions>
-						<action function="set">tw_back=fastbootreboot</action>
-						<action function="set">tw_action=reboot</action>
-						<action function="set">tw_action_param=edl</action>
-						<action function="set">tw_reboot_param=edl</action>
-						<action function="set">tw_has_action2=0</action>
-						<action function="set">tw_action_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_complete_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
-						<action function="page">confirm_action</action>
-					</actions>
-				</listitem>
-			</listbox>
-
-			<action>
-				<touch key="home"/>
-				<action function="page">fastboot</action>
-			</action>
-
-			<action>
-				<touch key="back"/>
-				<action function="page">fastboot</action>
-			</action>
+			<text style="text_l"><placement x="%col1_x_header%" y="%row3_header_y%"/><text>{@reboot_hdr=Reboot}</text></text>
+			<text color="#8D96AA"><font resource="font_lbl"/><placement x="40" y="372"/><text>REBOOT TO</text></text>
+			<button><highlight color="#FFFFFF1A"/><placement x="40" y="436"/><image resource="hd_rb_system"/><actions><action function="set">tw_back=fastbootreboot</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=system</action><action function="set">tw_reboot_param=system</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Reboot to system?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Rebooting...</action><action function="set">tw_complete_text1=Rebooting...</action><action function="set">tw_slider_text=Swipe to Reboot</action><action function="page">confirm_action</action></actions></button>
+			<text color="#ECEFF6"><font resource="font_m"/><placement x="70" y="596"/><text>System</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="70" y="654"/><text>Boot Android</text></text>
+			<button><highlight color="#FFFFFF1A"/><placement x="552" y="436"/><image resource="hd_rb_recovery"/><actions><action function="set">tw_back=fastbootreboot</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=recovery</action><action function="set">tw_reboot_param=recovery</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Reboot to recovery?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Rebooting...</action><action function="set">tw_complete_text1=Rebooting...</action><action function="set">tw_slider_text=Swipe to Reboot</action><action function="page">confirm_action</action></actions></button>
+			<text color="#ECEFF6"><font resource="font_m"/><placement x="582" y="596"/><text>Recovery</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="582" y="654"/><text>Restart this recovery</text></text>
+			<button><highlight color="#FFFFFF1A"/><placement x="40" y="758"/><image resource="hd_rb_fastboot"/><actions><action function="set">tw_back=fastbootreboot</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=fastboot</action><action function="set">tw_reboot_param=fastboot</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Reboot to fastboot?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Rebooting...</action><action function="set">tw_complete_text1=Rebooting...</action><action function="set">tw_slider_text=Swipe to Reboot</action><action function="page">confirm_action</action></actions></button>
+			<text color="#ECEFF6"><font resource="font_m"/><placement x="70" y="918"/><text>Fastboot</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="70" y="976"/><text>fastbootd, USB commands</text></text>
+			<button><highlight color="#FFFFFF1A"/><placement x="552" y="758"/><image resource="hd_rb_download"/><actions><action function="set">tw_back=fastbootreboot</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=download</action><action function="set">tw_reboot_param=download</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Reboot to download mode?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Rebooting...</action><action function="set">tw_complete_text1=Rebooting...</action><action function="set">tw_slider_text=Swipe to Reboot</action><action function="page">confirm_action</action></actions></button>
+			<text color="#ECEFF6"><font resource="font_m"/><placement x="582" y="918"/><text>Download</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="582" y="976"/><text>Odin mode</text></text>
+			<button><highlight color="#FFFFFF1A"/><placement x="40" y="1080"/><image resource="hd_rb_poweroff_w"/><actions><action function="set">tw_back=fastbootreboot</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=poweroff</action><action function="set">tw_reboot_param=poweroff</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Power off the phone?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Turning Off...</action><action function="set">tw_complete_text1=Turning Off...</action><action function="set">tw_slider_text=Swipe to Power Off</action><action function="page">confirm_action</action></actions></button>
+			<text color="#FF4D6A"><font resource="font_m"/><placement x="200" y="1114"/><text>Power off</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="200" y="1178"/><text>Shut the phone down</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="40" y="1282"/><text>Every reboot asks for a swipe to confirm.</text></text>
+			<action><touch key="back"/><action function="page">fastboot</action></action>
+			<action><touch key="home"/><action function="page">main</action></action>
 		</page>
 
 		<page name="reboot">
 			<template name="page"/>
-
-			<text style="text_l">
-				<placement x="%col1_x_header%" y="%row3_header_y%"/>
-				<text>{@reboot_hdr=Reboot}</text>
-			</text>
-
-			<listbox style="advanced_listbox">
-				<placement x="%indent%" y="%row2a_y%" w="%content_width%" h="%listbox_advanced_height%"/>
-
-				<listitem name="{@rb_system_btn=System}">
-					<condition var1="tw_reboot_system" var2="1"/>
-					<actions>
-						<action function="set">tw_back=reboot</action>
-						<action function="page">reboot_system_routine</action>
-					</actions>
-				</listitem>
-
-				<listitem name="{@rb_poweroff_btn=Power Off}">
-					<condition var1="tw_reboot_poweroff" var2="1"/>
-					<actions>
-						<action function="set">tw_back=reboot</action>
-						<action function="set">tw_action=reboot</action>
-						<action function="set">tw_action_param=poweroff</action>
-						<action function="set">tw_reboot_param=poweroff</action>
-						<action function="set">tw_has_action2=0</action>
-						<action function="set">tw_text1={@no_os1=No OS Installed! Are you}</action>
-						<action function="set">tw_text2={@no_ospo=sure you wish to power off?}</action>
-						<action function="set">tw_action_text1={@turning_off=Turning Off...}</action>
-						<action function="set">tw_complete_text1={@turning_off=Turning Off...}</action>
-						<action function="set">tw_slider_text={@swipe_power_off=Swipe to Power Off}</action>
-						<action function="page">rebootcheck</action>
-					</actions>
-				</listitem>
-
-				<listitem name="{@rb_recovery_btn=Recovery}">
-					<condition var1="tw_reboot_recovery" var2="1"/>
-					<actions>
-						<action function="set">tw_back=reboot</action>
-						<action function="set">tw_action=reboot</action>
-						<action function="set">tw_action_param=recovery</action>
-						<action function="set">tw_reboot_param=recovery</action>
-						<action function="set">tw_has_action2=0</action>
-						<action function="set">tw_text1={@no_os1=No OS Installed! Are you}</action>
-						<action function="set">tw_text2={@no_osrb=sure you wish to reboot?}</action>
-						<action function="set">tw_action_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_complete_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
-						<action function="page">rebootcheck</action>
-					</actions>
-				</listitem>
-
-				<listitem name="{@rb_bootloader_btn=Bootloader}">
-					<condition var1="tw_reboot_bootloader" var2="1"/>
-					<actions>
-						<action function="set">tw_back=reboot</action>
-						<action function="set">tw_action=reboot</action>
-						<action function="set">tw_action_param=bootloader</action>
-						<action function="set">tw_reboot_param=bootloader</action>
-						<action function="set">tw_has_action2=0</action>
-						<action function="set">tw_text1={@no_os1=No OS Installed! Are you}</action>
-						<action function="set">tw_text2={@no_osrb=sure you wish to reboot?}</action>
-						<action function="set">tw_action_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_complete_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
-						<action function="page">rebootcheck</action>
-					</actions>
-				</listitem>
-
-				<listitem name="{@rb_download_btn=Download}">
-					<condition var1="tw_download_mode" var2="1"/>
-					<actions>
-						<action function="set">tw_back=reboot</action>
-						<action function="set">tw_action=reboot</action>
-						<action function="set">tw_action_param=download</action>
-						<action function="set">tw_reboot_param=download</action>
-						<action function="set">tw_has_action2=0</action>
-						<action function="set">tw_text1={@no_os1=No OS Installed! Are you}</action>
-						<action function="set">tw_text2={@no_osrb=sure you wish to reboot?}</action>
-						<action function="set">tw_action_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_complete_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
-						<action function="page">rebootcheck</action>
-					</actions>
-				</listitem>
-
-				<listitem name="{@fastboot_button=Fastboot}">
-					<condition var1="tw_fastboot_mode" var2="1"/>
-					<actions>
-						<action function="set">tw_back=reboot</action>
-						<action function="set">tw_action=reboot</action>
-						<action function="set">tw_action_param=fastboot</action>
-						<action function="set">tw_reboot_param=fastboot</action>
-						<action function="set">tw_has_action2=0</action>
-						<action function="set">tw_text1={@no_os1=No OS Installed! Are you}</action>
-						<action function="set">tw_text2={@no_osrb=sure you wish to reboot?}</action>
-						<action function="set">tw_action_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_complete_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
-						<action function="page">rebootcheck</action>
-					</actions>
-				</listitem>
-
-				<listitem name="{@rb_edl_btn=EDL}">
-					<condition var1="tw_edl_mode" var2="1"/>
-					<actions>
-						<action function="set">tw_back=reboot</action>
-						<action function="set">tw_action=reboot</action>
-						<action function="set">tw_action_param=edl</action>
-						<action function="set">tw_reboot_param=edl</action>
-						<action function="set">tw_has_action2=0</action>
-						<action function="set">tw_text1={@no_os1=No OS Installed! Are you}</action>
-						<action function="set">tw_text2={@no_osrb=sure you wish to reboot?}</action>
-						<action function="set">tw_action_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_complete_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
-						<action function="page">rebootcheck</action>
-					</actions>
-				</listitem>
-			</listbox>
-
-			<text style="text_m">
-				<condition var1="tw_has_boot_slots" var2="1"/>
-				<placement x="%center_x%" y="%row17_y%" placement="5"/>
-				<text>{@current_boot_slot=Current Slot: %tw_active_slot%}</text>
-			</text>
-
-			<button>
-				<condition var1="tw_has_boot_slots" var2="1"/>
-				<highlight color="#FFFFFF1A"/><placement x="36" y="1742"/><image resource="hd_g_out_slot_a"/>
-				<actions>
-					<action function="set">tw_back=reboot</action>
-					<action function="set">tw_action=setbootslot</action>
-					<action function="set">tw_action_param=A</action>
-					<action function="set">tw_has_action2=0</action>
-					<action function="set">tw_action_text1={@changing_boot_slot=Changing Boot Slot}</action>
-					<action function="set">tw_action_text2=</action>
-					<action function="set">tw_complete_text1={@changing_boot_slot_complete=Change Boot Slot Complete}</action>
-					<action function="page">action_page</action>
-				</actions>
-			</button>
-
-			<button>
-				<condition var1="tw_has_boot_slots" var2="1"/>
-				<highlight color="#FFFFFF1A"/><placement x="556" y="1742"/><image resource="hd_g_out_slot_b"/>
-				<actions>
-					<action function="set">tw_back=reboot</action>
-					<action function="set">tw_action=setbootslot</action>
-					<action function="set">tw_action_param=B</action>
-					<action function="set">tw_has_action2=0</action>
-					<action function="set">tw_action_text1={@changing_boot_slot=Changing Boot Slot}</action>
-					<action function="set">tw_action_text2=</action>
-					<action function="set">tw_complete_text1={@changing_boot_slot_complete=Change Boot Slot Complete}</action>
-					<action function="page">action_page</action>
-				</actions>
-			</button>
-
-			<action>
-				<touch key="home"/>
-				<action function="page">main</action>
-			</action>
-
-			<action>
-				<touch key="back"/>
-				<action function="page">main</action>
-			</action>
+			<text style="text_l"><placement x="%col1_x_header%" y="%row3_header_y%"/><text>{@reboot_hdr=Reboot}</text></text>
+			<text color="#8D96AA"><font resource="font_lbl"/><placement x="40" y="372"/><text>REBOOT TO</text></text>
+			<button><highlight color="#FFFFFF1A"/><placement x="40" y="436"/><image resource="hd_rb_system"/><actions><action function="set">tw_back=reboot</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=system</action><action function="set">tw_reboot_param=system</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Reboot to system?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Rebooting...</action><action function="set">tw_complete_text1=Rebooting...</action><action function="set">tw_slider_text=Swipe to Reboot</action><action function="page">confirm_action</action></actions></button>
+			<text color="#ECEFF6"><font resource="font_m"/><placement x="70" y="596"/><text>System</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="70" y="654"/><text>Boot Android</text></text>
+			<button><highlight color="#FFFFFF1A"/><placement x="552" y="436"/><image resource="hd_rb_recovery"/><actions><action function="set">tw_back=reboot</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=recovery</action><action function="set">tw_reboot_param=recovery</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Reboot to recovery?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Rebooting...</action><action function="set">tw_complete_text1=Rebooting...</action><action function="set">tw_slider_text=Swipe to Reboot</action><action function="page">confirm_action</action></actions></button>
+			<text color="#ECEFF6"><font resource="font_m"/><placement x="582" y="596"/><text>Recovery</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="582" y="654"/><text>Restart this recovery</text></text>
+			<button><highlight color="#FFFFFF1A"/><placement x="40" y="758"/><image resource="hd_rb_fastboot"/><actions><action function="set">tw_back=reboot</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=fastboot</action><action function="set">tw_reboot_param=fastboot</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Reboot to fastboot?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Rebooting...</action><action function="set">tw_complete_text1=Rebooting...</action><action function="set">tw_slider_text=Swipe to Reboot</action><action function="page">confirm_action</action></actions></button>
+			<text color="#ECEFF6"><font resource="font_m"/><placement x="70" y="918"/><text>Fastboot</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="70" y="976"/><text>fastbootd, USB commands</text></text>
+			<button><highlight color="#FFFFFF1A"/><placement x="552" y="758"/><image resource="hd_rb_download"/><actions><action function="set">tw_back=reboot</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=download</action><action function="set">tw_reboot_param=download</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Reboot to download mode?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Rebooting...</action><action function="set">tw_complete_text1=Rebooting...</action><action function="set">tw_slider_text=Swipe to Reboot</action><action function="page">confirm_action</action></actions></button>
+			<text color="#ECEFF6"><font resource="font_m"/><placement x="582" y="918"/><text>Download</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="582" y="976"/><text>Odin mode</text></text>
+			<button><highlight color="#FFFFFF1A"/><placement x="40" y="1080"/><image resource="hd_rb_poweroff_w"/><actions><action function="set">tw_back=reboot</action><action function="set">tw_action=reboot</action><action function="set">tw_action_param=poweroff</action><action function="set">tw_reboot_param=poweroff</action><action function="set">tw_has_action2=0</action><action function="set">tw_text1=Power off the phone?</action><action function="set">tw_text2=</action><action function="set">tw_action_text1=Turning Off...</action><action function="set">tw_complete_text1=Turning Off...</action><action function="set">tw_slider_text=Swipe to Power Off</action><action function="page">confirm_action</action></actions></button>
+			<text color="#FF4D6A"><font resource="font_m"/><placement x="200" y="1114"/><text>Power off</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="200" y="1178"/><text>Shut the phone down</text></text>
+			<text color="#8D96AA"><font resource="font_xs"/><placement x="40" y="1282"/><text>Every reboot asks for a swipe to confirm.</text></text>
+			<action><touch key="back"/><action function="page">main2</action></action>
+			<action><touch key="home"/><action function="page">main</action></action>
 		</page>
 
 		<page name="installapp">
@@ -3455,9 +3203,6 @@
 				</listitem>
 				<listitem name="{@use24clock_chk=Use 24-hour clock}">
 					<data variable="tw_military_time"/>
-				</listitem>
-				<listitem name="{@rev_navbar_chk=Reversed navbar layout}">
-					<data variable="tw_samsung_navbar"/>
 				</listitem>
 				<listitem name="{@simact_chk=Simulate actions for theme testing}">
 					<data variable="tw_simulate_actions"/>
@@ -3889,8 +3634,6 @@
 				<data name="tw_storage_path"/>
 				<listtype name="storage"/>
 			</partitionlist><image>
-				<image resource="hd_fr_1008x629"/><placement x="36" y="333"/></image><image>
-				<image resource="hd_fr_1008x629"/><placement x="36" y="333"/></image><image>
 				<image resource="hd_fr_1008x629"/><placement x="36" y="333"/></image>
 
 			<text style="text_m_fail">
@@ -4027,7 +3770,6 @@
 
 			<slider>
 				<text>{@swipe_part_sd=Swipe to Partition}</text>
-				<action function="page">partsdcardaction</action>
 				<actions>
 					<action function="set">tw_back=partsdcard</action>
 					<action function="set">tw_action=partitionsd</action>
@@ -4078,8 +3820,6 @@
 				<data name="tw_filename"/>
 				<selection name="tw_file"/>
 			</fileselector><image>
-				<image resource="hd_fr_1008x1332"/><placement x="36" y="444"/></image><image>
-				<image resource="hd_fr_1008x1332"/><placement x="36" y="444"/></image><image>
 				<image resource="hd_fr_1008x1332"/><placement x="36" y="444"/></image>
 
 			<button>
@@ -4232,8 +3972,6 @@
 				<data name="tw_filename1"/>
 				<selection name="tw_selection1"/>
 			</fileselector><image>
-				<image resource="hd_fr_1008x1591"/><placement x="36" y="444"/></image><image>
-				<image resource="hd_fr_1008x1591"/><placement x="36" y="444"/></image><image>
 				<image resource="hd_fr_1008x1591"/><placement x="36" y="444"/></image>
 
 			<button style="fab">
@@ -4433,8 +4171,6 @@
 				<data name="tw_filename2"/>
 				<selection name="tw_selection2"/>
 			</fileselector><image>
-				<image resource="hd_fr_1008x1591"/><placement x="36" y="444"/></image><image>
-				<image resource="hd_fr_1008x1591"/><placement x="36" y="444"/></image><image>
 				<image resource="hd_fr_1008x1591"/><placement x="36" y="444"/></image>
 
 			<button style="fab">
@@ -5164,7 +4900,6 @@
 
 			<template name="console"/>
 
-			<template name="progress_bar"/>
 
 			<button>
 				<condition var1="tw_enable_fastboot" op="=" var2="1" />
@@ -5718,7 +5453,7 @@
 			
 			<button><condition var1="tw_busy" var2="0"/><highlight color="#FFFFFF1A"/><placement x="40" y="1420"/><image resource="hd_w_pri_install_update"/><actions><action function="queueclear"></action><action function="set">tw_filename=/sdcard/H-Death/ota/update.zip</action><action function="queuezip"></action><action function="page">flash_confirm</action></actions></button>
 			<button><condition var1="tw_busy" var2="0"/><highlight color="#FFFFFF1A"/><placement x="40" y="1556"/><image resource="hd_w_out_verify_files"/><actions><action function="terminalcommand">/system/bin/hdeath-ota verify</action></actions></button>
-			<button><condition var1="tw_busy" var2="0"/><highlight color="#FFFFFF1A"/><placement x="40" y="1692"/><image resource="hd_w_dng_discard_update"/><actions><action function="terminalcommand">/system/bin/hdeath-ota clean</action><action function="page">main2</action></actions></button>
+			<button><condition var1="tw_busy" var2="0"/><highlight color="#FFFFFF1A"/><placement x="40" y="1692"/><image resource="hd_w_dng_discard_update"/><actions><action function="set">tw_back=main2</action><action function="set">tw_action=terminalcommand</action><action function="set">tw_action_param=/system/bin/hdeath-ota clean</action><action function="set">tw_has_action2=0</action><action function="set">hd_cf_dng=1</action><action function="set">tw_text1=Discard the staged update?</action><action function="set">tw_text2=The downloaded files are deleted.</action><action function="set">tw_action_text1=Discarding update...</action><action function="set">tw_complete_text1=Update discarded</action><action function="set">tw_slider_text=Swipe to Discard</action><action function="page">confirm_action</action></actions></button>
 		</page>
 	<page name="hd_slot_a">
 			<background color="%background_color%"/>
@@ -5730,14 +5465,14 @@
 			<button><placement x="0" y="0"/><image resource="hd_hit_status"/><actions><action function="overlay">slideout</action></actions></button>
 			<image><image resource="hd_back"/><placement x="44" y="132"/></image>
 			<button><placement x="24" y="112"/><image resource="hd_hit_96"/><action function="page">main2</action></button>
-			<text color="%text_color%"><font resource="font_brand"/><placement x="150" y="118"/><text>@@TIaE@@</text></text>
+			<text color="%text_color%"><font resource="font_brand"/><placement x="150" y="118"/><text>SWITCH SLOT</text></text>
 			<text color="%text_muted%"><font resource="font_xs"/><placement x="150" y="176"/><text>Slot A becomes the boot slot</text></text>
 			<fill color="%line_color%"><placement x="0" y="252" w="%screen_width%" h="2"/></fill>
-			<fill color="%warning%"><placement x="40" y="330" w="8" h="300"/></fill>
-			<text color="%warning%"><font resource="font_m"/><placement x="80" y="326"/><text>This changes what the phone boots next</text></text>
-			<text color="%text_muted%"><font resource="font_xs"/><placement x="80" y="396"/><text>If slot A has no working ROM, the phone will not</text></text>
-			<text color="%text_muted%"><font resource="font_xs"/><placement x="80" y="440"/><text>start. Flash or restore slot A first.</text></text>
-			<text color="%text_muted%"><font resource="font_xs"/><placement x="80" y="520"/><text>Slot B stays untouched and you can switch back.</text></text>
+			<image><image resource="hd_cf_warn"/><placement x="390" y="330"/></image>
+			<text color="%warning%"><font resource="font_m"/><placement x="540" y="700" placement="5"/><text>This changes what the phone boots next</text></text>
+			<text color="%text_muted%"><font resource="font_xs"/><placement x="540" y="776" placement="5"/><text>If slot A has no working ROM, the phone will not start.</text></text>
+			<text color="%text_muted%"><font resource="font_xs"/><placement x="540" y="822" placement="5"/><text>Flash or restore slot A first.</text></text>
+			<text color="%text_muted%"><font resource="font_xs"/><placement x="540" y="898" placement="5"/><text>Slot B stays untouched and you can switch back.</text></text>
 			<button><placement x="40" y="1700"/><image resource="hd_w_out_cancel"/><action function="page">main2</action></button>
 			<button><placement x="552" y="1700"/><image resource="hd_w_pri_switch_to_slot_a"/><actions><action function="setbootslot">A</action><action function="page">main2</action></actions></button>
 			</page>
@@ -5751,14 +5486,14 @@
 			<button><placement x="0" y="0"/><image resource="hd_hit_status"/><actions><action function="overlay">slideout</action></actions></button>
 			<image><image resource="hd_back"/><placement x="44" y="132"/></image>
 			<button><placement x="24" y="112"/><image resource="hd_hit_96"/><action function="page">main2</action></button>
-			<text color="%text_color%"><font resource="font_brand"/><placement x="150" y="118"/><text>@@TIbE@@</text></text>
+			<text color="%text_color%"><font resource="font_brand"/><placement x="150" y="118"/><text>SWITCH SLOT</text></text>
 			<text color="%text_muted%"><font resource="font_xs"/><placement x="150" y="176"/><text>Slot B becomes the boot slot</text></text>
 			<fill color="%line_color%"><placement x="0" y="252" w="%screen_width%" h="2"/></fill>
-			<fill color="%warning%"><placement x="40" y="330" w="8" h="300"/></fill>
-			<text color="%warning%"><font resource="font_m"/><placement x="80" y="326"/><text>This changes what the phone boots next</text></text>
-			<text color="%text_muted%"><font resource="font_xs"/><placement x="80" y="396"/><text>If slot B has no working ROM, the phone will not</text></text>
-			<text color="%text_muted%"><font resource="font_xs"/><placement x="80" y="440"/><text>start. Flash or restore slot B first.</text></text>
-			<text color="%text_muted%"><font resource="font_xs"/><placement x="80" y="520"/><text>Slot A stays untouched and you can switch back.</text></text>
+			<image><image resource="hd_cf_warn"/><placement x="390" y="330"/></image>
+			<text color="%warning%"><font resource="font_m"/><placement x="540" y="700" placement="5"/><text>This changes what the phone boots next</text></text>
+			<text color="%text_muted%"><font resource="font_xs"/><placement x="540" y="776" placement="5"/><text>If slot B has no working ROM, the phone will not start.</text></text>
+			<text color="%text_muted%"><font resource="font_xs"/><placement x="540" y="822" placement="5"/><text>Flash or restore slot B first.</text></text>
+			<text color="%text_muted%"><font resource="font_xs"/><placement x="540" y="898" placement="5"/><text>Slot A stays untouched and you can switch back.</text></text>
 			<button><placement x="40" y="1700"/><image resource="hd_w_out_cancel"/><action function="page">main2</action></button>
 			<button><placement x="552" y="1700"/><image resource="hd_w_pri_switch_to_slot_b"/><actions><action function="setbootslot">B</action><action function="page">main2</action></actions></button>
 			</page>
